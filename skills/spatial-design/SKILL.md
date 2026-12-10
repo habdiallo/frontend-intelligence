@@ -28,6 +28,6 @@ Les réglages peuvent être des lignes de liste avec séparateurs; une mosaïque
 ## Livrable
 Constat ou décision, contexte, alternative, preuve ou hypothèse, impact, critère de vérification, statut et propriétaire. Pour le protocole détaillé lire [référence opérationnelle](references/operational.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Tokenize reusable spacing, sizes, radius, elevation, density; preserve structural percentages/fr/auto/flex ratios and central breakpoints. No arbitrary literal values.
 See [token integrity protocol](references/token-integrity.md).

@@ -21,16 +21,16 @@ Ne pas modifier pendant audit sauf demande explicite; ne pas confondre préfére
 ## Validation
 Vérifier critères, traces, captures, non-régression, couverture et blockers; verdict PASS/FAIL/UNVERIFIED. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
-Utiliser design-critique et anti-ai-aesthetics selon plan V4.1. Revue indépendante si possible, localiser/étayer findings; ne pas assimiler STRUCTURAL_PASS à qualité.
+## Design Excellence
+Utiliser design-critique et anti-ai-aesthetics selon plan courant. Revue indépendante si possible, localiser/étayer findings; ne pas assimiler STRUCTURAL_PASS à qualité.
 
-## V4.2
-Préparer review packet et rapport V4.1; contrôler contexte, preuves et anomalies; ne pas inventer d’analyse multimodale réalisée.
+## Visual Engineering
+Préparer review packet et rapport courant; contrôler contexte, preuves et anomalies; ne pas inventer d’analyse multimodale réalisée.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Challenge contract coverage, primitive/fallback bypass, theme parity, approved exceptions and runtime proofs; no structural pass mistaken for quality; independent approval only if real.
 See [token integrity protocol](references/token-integrity.md).

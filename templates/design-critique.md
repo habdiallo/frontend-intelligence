@@ -13,4 +13,4 @@ Environnement, écrans, états, plateformes, preuves :
 ## Findings
 ID / gravité / état / emplacement / observation / conséquence utilisateur / preuve / correction / re-test / responsable. Si résolu : preuve de correction; si accepté : minor uniquement, raison et approbateur.
 ## Conclusion
-Contrôles réels, hypothèses, limites, risques restants, verdict V4/V4.1. Ne jamais déclarer une livraison validée à partir du seul moteur structurel. Voir contracts/design-excellence.md pour JSON.
+Contrôles réels, hypothèses, limites, risques restants, verdict du plan et de la critique. Ne jamais déclarer une livraison validée à partir du seul moteur structurel. Voir contracts/design-excellence.md pour JSON.

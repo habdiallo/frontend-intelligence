@@ -1,0 +1,7 @@
+{
+  "schema": "fi.storybook",
+  "stories": [
+    "components-button--default",
+    "components-button--disabled"
+  ]
+}

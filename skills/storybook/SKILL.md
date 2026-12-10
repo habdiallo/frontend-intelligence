@@ -21,16 +21,16 @@ Ne pas générer le produit cartésien des props, appeler des services réels, c
 ## Validation
 Vérifier déterminisme, noms, accessibilité, fixtures, cas limites, build et cohérence API/documentation. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
-La Definition of Excellence V4.1 s’applique aux expériences visuelles; documenter états, densité, composition et comportements selon contrat. Les stories ne remplacent pas les parcours E2E.
+## Design Excellence
+La Definition of Excellence Design Excellence s’applique aux expériences visuelles; documenter états, densité, composition et comportements selon contrat. Les stories ne remplacent pas les parcours E2E.
 
-## V4.2
+## Visual Engineering
 Inspecter stories pertinentes par iframe local explicite et index réellement construit; présence, capture et interaction sont des contrôles distincts.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
-Build per-state stories, actual Light/Dark toolbar/decorator, System/persistence when app supports; verify built index and paired actual probes with V4.3; presence only is not coverage.
+## Token Integrity
+Build per-state stories, actual Light/Dark toolbar/decorator, System/persistence when app supports; verify built index and paired actual probes with Token Integrity; presence only is not coverage.
 See [token integrity protocol](references/token-integrity.md).

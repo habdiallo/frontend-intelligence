@@ -20,5 +20,5 @@ Ne pas inventer traductions validées ou concaténer fragments; ne pas inverser 
 ## Validation
 Vérifier texte long, dates/nombres, noms, pluriels, fallback, focus et lecture des messages. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.

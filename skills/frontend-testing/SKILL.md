@@ -22,16 +22,16 @@ Ne pas remplacer assertions par snapshots seuls, accepter baselines sans revue, 
 ## Validation
 Vérifier isolement, locators sémantiques, données non production, absence de waits arbitraires, CI et tests des régressions. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
-Appliquer les critères du plan V4.1 et conserver preuves de contexte; tester le rendu et les interactions séparément; aucune réussite inventée.
+## Design Excellence
+Appliquer les critères du plan courant et conserver preuves de contexte; tester le rendu et les interactions séparément; aucune réussite inventée.
 
-## V4.2
-Utiliser le runner V4.2 opt-in avec assertions d’issue utilisateur; conserver les baselines; séparer résultats objectifs et contrôle humain.
+## Visual Engineering
+Utiliser le runner Visual Engineering opt-in avec assertions d’issue utilisateur; conserver les baselines; séparer résultats objectifs et contrôle humain.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Run strict static CI, paired computed-style runtime tests, Storybook interaction/a11y, persistence and regression checks; never downgrade FAIL/UNVERIFIED.
 See [token integrity protocol](references/token-integrity.md).

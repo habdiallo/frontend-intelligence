@@ -1,3 +1,10 @@
+# Current evolution — 4.4.0
+
+- Adopt Latest Only: external agent, no compatibility mode for previous CLI/schema generations. Historical code and validation artifacts remain in Git.
+- Consolidate into one `engine/fi.py` CLI, flat mission plan and report, named capability modules and a single assessment workflow. Token, theme and Storybook runtime inputs are checked when required by the current plan; missing evidence remains unverified.
+- Update active instructions, references, fixtures and tests together; centralize shared token policy; generate agent adapters from canonical profiles. Retire obsolete structural validators, comparison CLI and historical documentation/reports.
+- Preserve the strict design and quality principles, distinguish test scope from certification, and document remaining tool/runtime limits. No behavior benchmark on real agents claimed.
+
 # Changelog
 ## 4.1.0 — Design Excellence
 - 12 skills ciblés ajoutés, 12 agents existants enrichis, adaptateurs exemples régénérés.

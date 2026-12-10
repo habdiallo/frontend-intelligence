@@ -20,12 +20,12 @@ Ne pas sur-abstraire ni exposer toutes les options internes; ne pas imposer Reac
 ## Validation
 Vérifier sémantique, contrats typés, composition, états, compatibilité et usage indépendant. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
-Les patterns V4.1 sont des solutions UX, pas automatiquement des composants partagés. Réutiliser et composer avant abstraction.
+## Design Excellence
+Les patterns Design Excellence sont des solutions UX, pas automatiquement des composants partagés. Réutiliser et composer avant abstraction.
 
-## V4.3 Token Integrity
+## Token Integrity
 Enforce semantic/component aliases in source, no raw styling or fallback/primitive bypass; use named variants rather than inline values; update Storybook both modes and applicable states.
 See [token integrity protocol](references/token-integrity.md).

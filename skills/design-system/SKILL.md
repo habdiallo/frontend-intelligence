@@ -20,16 +20,16 @@ Ne pas ajouter une couche de tokens sans besoin ni synchroniser Figma sans accè
 ## Validation
 Vérifier alias valides sans cycle, contrastes des thèmes, absence de rupture publique, utilité et singularité des nouveaux composants. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
-Pour les décisions de design, traduire brief V4.1 en foundations/tokens/contrats; ne pas remplacer un système approprié pour éviter un style IA. Art-direction définit l’intention, design-system en assure la gouvernance.
+## Design Excellence
+Pour les décisions de design, traduire brief Design Excellence en foundations/tokens/contrats; ne pas remplacer un système approprié pour éviter un style IA. Art-direction définit l’intention, design-system en assure la gouvernance.
 
-## V4.2
+## Visual Engineering
 Contrats de probes sur rôles équivalents; vérifier références Figma/registre/Storybook explicitement exportées, aucune synchronisation automatique.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Own typed primitive/semantic/component graph, existing-name mappings, core roles, paired theme overrides, contrast pairs, approved asset metadata, protected migrations and exceptions.
 See [token integrity protocol](references/token-integrity.md).

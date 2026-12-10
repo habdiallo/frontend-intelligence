@@ -28,10 +28,10 @@ Un passage de détail seul à liste/détail conserve l’élément sélectionné
 ## Livrable
 Constat ou décision, contexte, alternative, preuve ou hypothèse, impact, critère de vérification, statut et propriétaire. Pour le protocole détaillé lire [référence opérationnelle](references/operational.md).
 
-## V4.2
+## Visual Engineering
 Comparer écrans et parcours, exiger assertions de préservation d’état; cohérence d’intention ne signifie pas uniformité visuelle native/web.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Theme switch preserves task, focus and route; verify preference, system change and cross-device/platform continuity.
 See [token integrity protocol](references/token-integrity.md).

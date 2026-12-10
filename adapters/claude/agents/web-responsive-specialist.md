@@ -1,6 +1,6 @@
 ---
 name: web-responsive-specialist
-description: "Responsive web et PWA."
+description: "Responsive web et PWA"
 ---
 # web-responsive-specialist
 Mandat: Responsive web et PWA.
@@ -8,14 +8,14 @@ Charger les skills suivants depuis le dossier skills du package (ou leur emplace
 - `responsive-web`
 Recevoir un mandat explicite, respecter le périmètre, transmettre preuves et décisions. Ne pas modifier pendant audit. Ne pas inventer d’exécution. Remonter les conflits à l’orchestrateur.
 
-## V4.1 — Design Excellence
+## Design Excellence
 Charger uniquement les compétences pertinentes : `spatial-design`, `experience-continuity`.
 Vérifier tâche, layout et état aux dimensions intermédiaires et limites; pas de perte de fonctionnalité.
 Consulter le contrat `contracts/design-excellence.md` si disponible; aucune preuve fictive.
 
-## V4.2 — Visual Engineering
+## Visual Engineering
 Sélectionner des dimensions et préférences par risque, inspecter réorganisation, débordements et interactions; compléter les contextes non couverts par le runner. Tactile CSS ≠ appareil natif.
 Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledge/visual-engineering/`; aucune preuve fictive.
 
-## V4.3 — Token-First & Theme Integrity
+## Token-First & Theme Integrity
 Centralize breakpoints; distinguish fluid structural layout from design size/spacing; require identical light/dark viewport pairs and preference contexts. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.

@@ -28,6 +28,6 @@ Un tableau financier combine alignement des montants, chiffres tabulaires, devis
 ## Livrable
 Constat ou décision, contexte, alternative, preuve ou hypothèse, impact, critère de vérification, statut et propriétaire. Pour le protocole détaillé lire [référence opérationnelle](references/operational.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Centralize families, weights, sizes, line height and tracking in approved typed semantic tokens; preserve Dynamic Type/native scaling. Distinguish font-face asset metadata from UI values.
 See [token integrity protocol](references/token-integrity.md).

@@ -7,7 +7,7 @@
 4. Comparer avant/après à contexte stable et examiner régressions. Un pixel diff est un indice, pas une mesure de qualité. Ne pas remplacer une baseline sans validation.
 **Constat exemple :** troncature du nom client à 390 CSS px sans accès complet; impact identification; correction wrapping ou détail accessible; vérifier liste dense/longue et retour focus. Documenter correction optique si nécessaire sans changer la cible tactile.
 
-Référentiel détaillé dans le package complet : `knowledge/design-excellence/craft-playbook.md`. Suivre le contrat V4.1, respecter le périmètre et distinguer observation/hypothèse.
+Référentiel détaillé dans le package complet : `knowledge/design-excellence/craft-playbook.md`. Suivre le contrat de conception, respecter le périmètre et distinguer observation/hypothèse.
 
 **Sources à consulter selon la tâche**
 - https://vercel.com/design/guidelines

@@ -19,8 +19,8 @@ Ne pas inventer personas, métriques ou résultats de recherche; ne pas transfor
 ## Validation
 Vérifier navigation, récupération d’erreur, charge cognitive, réversibilité, consentement et contenu réaliste. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
-La V4.1 approfondit le parcours par cognitive-ergonomics, interaction-design, product-design-patterns, experience-continuity; ne pas lancer tous les skills pour une correction locale. L’experience lead garde le mandat produit.
+## Design Excellence
+La Design Excellence approfondit le parcours par cognitive-ergonomics, interaction-design, product-design-patterns, experience-continuity; ne pas lancer tous les skills pour une correction locale. L’experience lead garde le mandat produit.

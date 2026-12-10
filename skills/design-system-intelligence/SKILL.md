@@ -7,6 +7,6 @@ First inspect existing brand, components, licenses, tokens, platform, constraint
 Read only relevant references: [Material 3](references/material.md), [Carbon](references/carbon.md), [Atlassian](references/atlassian.md), [Spectrum](references/spectrum.md), [Fluent 2](references/fluent.md), [Primer](references/primer.md), [Ant Design](references/ant.md), [shadcn/ui](references/shadcn.md).
 For each selected practice record source, local adaptation, rationale, owner, test and exception. Existing working system wins unless a demonstrated gap warrants change. Use profiles as heuristics, not mandatory stacks. Do not copy upstream assets or code without checking license. For structural changes use ADR and migration. Check lifecycle, token graph, interaction contract and theme states. Never assert full accessibility from automated checks.
 
-## V4.3 Token Integrity
+## Token Integrity
 Own typed primitive/semantic/component graph, existing-name mappings, core roles, paired theme overrides, contrast pairs, approved asset metadata, protected migrations and exceptions.
 See [token integrity protocol](references/token-integrity.md).

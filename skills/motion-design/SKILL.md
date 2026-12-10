@@ -20,9 +20,9 @@ Ne pas animer sans objectif, bloquer action, ou exiger gestes complexes. Signale
 ## Validation
 Vérifier reduced motion, absence de clignotement dangereux, interruption, performance et alternatives. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.3 Token Integrity
+## Token Integrity
 Use centralized durations/easings and respect reduced motion; no raw animation timing in reusable components.
 See [token integrity protocol](references/token-integrity.md).

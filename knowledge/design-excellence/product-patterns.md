@@ -23,4 +23,4 @@ Les références produits ou Design Systems inspirent des structures, pas des co
 | Données analytiques | chart choisi selon question | tableau/texte si précision prioritaire | échelles, unités, incertitude et équivalent accessible |
 | Navigation mobile | barre native ou rail selon espace | sidebar répliquée sans adaptation | gestes, back OS, safe areas, texte agrandi |
 ## Recommandation transversale
-Une composition peut rester propre à une feature. Ne créer un composant générique qu'en présence d'un contrat stable, d'usages réels ou d'une nécessité systémique. Le registre de composants V3 et Storybook décrivent le code réutilisable; les tests E2E couvrent les parcours réels.
+Une composition peut rester propre à une feature. Ne créer un composant générique qu'en présence d'un contrat stable, d'usages réels ou d'une nécessité systémique. Le registre de composants  et Storybook décrivent le code réutilisable; les tests E2E couvrent les parcours réels.

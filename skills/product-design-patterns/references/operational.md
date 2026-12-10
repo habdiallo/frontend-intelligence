@@ -10,7 +10,7 @@
 | Modifier valeur | inline | dialogue/page | risque, espace, validation |
 Pour le pattern retenu : anatomie, états, variantes, interactions, data, accessibilité, adaptation et tests. Références externes inspirent, pas preuves. Un pattern peut rester propre à une feature; ne mutualiser que si contrat et usages justifient.
 
-Référentiel détaillé dans le package complet : `knowledge/design-excellence/product-patterns.md`. Suivre le contrat V4.1, respecter le périmètre et distinguer observation/hypothèse.
+Référentiel détaillé dans le package complet : `knowledge/design-excellence/product-patterns.md`. Suivre le contrat de conception, respecter le périmètre et distinguer observation/hypothèse.
 
 **Sources à consulter selon la tâche**
 - https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts

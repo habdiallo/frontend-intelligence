@@ -8,7 +8,7 @@ Le reviewer lit brief et critères avant le résumé du builder, inspecte preuve
 ## Corriger
 Le builder corrige la cause avec le minimum de modifications, réutilise tokens/composants, préserve la fonction. Réexécuter tests pertinents et actualiser les preuves; limiter à deux cycles par défaut. Stop si pas de progrès, scope dépassé, absence d'outil, arbitrage humain nécessaire ou risque de régression.
 ## Évaluer les agents
-Comparer avec/sans V4.1 sur tâches identiques, même modèle/outils/budget, projets remis à zéro, ordre de variantes masqué et plusieurs essais. Évaluer réussite, accessibilité, régressions, pertinence de structure et finition indépendamment, temps, tokens et changements hors scope. Les tests de moteur n'évaluent pas l'intelligence; les captures ne prouvent pas comportement. Ne pas entraîner ou modifier automatiquement les skills sur retours non approuvés.
+Comparer avec/sans Design Excellence sur tâches identiques, même modèle/outils/budget, projets remis à zéro, ordre de variantes masqué et plusieurs essais. Évaluer réussite, accessibilité, régressions, pertinence de structure et finition indépendamment, temps, tokens et changements hors scope. Les tests de moteur n'évaluent pas l'intelligence; les captures ne prouvent pas comportement. Ne pas entraîner ou modifier automatiquement les skills sur retours non approuvés.
 
 ## Douze questions du reviewer (choisir celles applicables)
 1. Pourquoi cette structure, pour cette tâche et cette audience ?

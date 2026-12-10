@@ -11,7 +11,7 @@
 | Traduction/RTL | sens et logique | langue, ordre de focus, contenu long |
 Stocker seulement les données nécessaires, avec durée et sécurité appropriées. Les invariants d'expérience ne signifient pas une copie pixel-à-pixel. Tester web et natives séparément, déclarer OS et environnement.
 
-Référentiel détaillé dans le package complet : `knowledge/design-excellence/interaction-and-continuity.md`. Suivre le contrat V4.1, respecter le périmètre et distinguer observation/hypothèse.
+Référentiel détaillé dans le package complet : `knowledge/design-excellence/interaction-and-continuity.md`. Suivre le contrat de conception, respecter le périmètre et distinguer observation/hypothèse.
 
 **Sources à consulter selon la tâche**
 - https://developer.apple.com/design/human-interface-guidelines/layout

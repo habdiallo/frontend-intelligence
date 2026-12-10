@@ -1,0 +1,24 @@
+{
+  "schema": "fi.theme-map",
+  "token_contract_id": "d1157ba2219a6dae549df4e58d30207f7ec06b1b9f1bbfaeae0af5917625217c",
+  "cases": {
+    "settings": {
+      "primary": {
+        "color": "component.button.text",
+        "background-color": "component.button.background"
+      }
+    },
+    "button-default": {
+      "primary": {
+        "color": "component.button.text",
+        "background-color": "component.button.background"
+      }
+    },
+    "button-disabled": {
+      "primary": {
+        "color": "component.button.text",
+        "background-color": "component.button.background"
+      }
+    }
+  }
+}
