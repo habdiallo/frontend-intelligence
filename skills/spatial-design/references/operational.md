@@ -9,7 +9,7 @@
 | Éditeur expert | canevas prioritaire, panneaux adaptatifs, raccourcis |
 **Inspecter :** marges et gouttières, gap intérieur/extérieur, taille cible vs taille visuelle, alignement, largeur utile, max-width, espaces à chaque changement de taille. Comparer même écran/état compact et large, inclure intermédiaires et zoom. Un débordement horizontal de tableau peut être nécessaire dans une région dédiée; ne pas cacher les colonnes indispensables.
 
-Référentiel détaillé dans le package complet : `knowledge/design-excellence/craft-playbook.md`. Suivre le contrat V4.1, respecter le périmètre et distinguer observation/hypothèse.
+Référentiel détaillé dans le package complet : `knowledge/design-excellence/craft-playbook.md`. Suivre le contrat de conception, respecter le périmètre et distinguer observation/hypothèse.
 
 **Sources à consulter selon la tâche**
 - https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts

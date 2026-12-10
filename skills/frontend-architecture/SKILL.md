@@ -20,9 +20,9 @@ Ne pas changer framework, ajouter dépendance ou migrer sans justification et au
 ## Validation
 Vérifier erreurs réseau, races, hydration, autorisations côté serveur, navigation, build et types. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.3 Token Integrity
+## Token Integrity
 Integrate generated CSS/theme provider and safe first-paint/SSR/storage/CSP, protect CI and contract; resolve stack/version dependencies. No duplicate theme code.
 See [token integrity protocol](references/token-integrity.md).

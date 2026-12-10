@@ -28,10 +28,10 @@ Un tableau dont le bouton Relancer est inaccessible au clavier reste bloquant m�
 ## Livrable
 Constat ou décision, contexte, alternative, preuve ou hypothèse, impact, critère de vérification, statut et propriétaire. Pour le protocole détaillé lire [référence opérationnelle](references/operational.md).
 
-## V4.2
+## Visual Engineering
 Comparer les preuves sans connaître les conclusions du constructeur lorsque possible; chaque écart intentionnel doit être expliqué, aucun seuil pixel ne remplace la critique.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Challenge contract coverage, primitive/fallback bypass, theme parity, approved exceptions and runtime proofs; no structural pass mistaken for quality; independent approval only if real.
 See [token integrity protocol](references/token-integrity.md).

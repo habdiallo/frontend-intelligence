@@ -20,9 +20,9 @@ Ne pas promettre score ou gain sans mesure; ne pas sacrifier accessibilité ni f
 ## Validation
 Web: repères LCP ≤2,5 s, INP ≤200 ms, CLS ≤0,1 au 75e percentile terrain; vérifier régressions et contextes; natif budgets selon appareils. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.3 Token Integrity
+## Token Integrity
 Verify fonts, rendering and theme switching performance; avoid flash/reflow and unnecessary duplicate CSS; no style exceptions merely for speculative speed.
 See [token integrity protocol](references/token-integrity.md).

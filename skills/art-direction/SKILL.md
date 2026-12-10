@@ -28,6 +28,6 @@ Un outil de contrôle qualité industriel peut être précis et compact, avec un
 ## Livrable
 Constat ou décision, contexte, alternative, preuve ou hypothèse, impact, critère de vérification, statut et propriétaire. Pour le protocole détaillé lire [référence opérationnelle](references/operational.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Turn art direction into consistent semantic roles, typography/spacing/elevation/motion tokens; inspect both themes with real content and brand continuity.
 See [token integrity protocol](references/token-integrity.md).

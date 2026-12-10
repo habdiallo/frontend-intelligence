@@ -11,7 +11,7 @@
 | Native Dynamic Type | tailles système, reflow, accès contenu complet |
 **Décision :** choisir famille/licence/glyphes et rôle; vérifier les seuils normatifs applicables séparément. Ne pas imposer des tailles universelles. Une police banale peut être correcte.
 
-Référentiel détaillé dans le package complet : `knowledge/design-excellence/craft-playbook.md`. Suivre le contrat V4.1, respecter le périmètre et distinguer observation/hypothèse.
+Référentiel détaillé dans le package complet : `knowledge/design-excellence/craft-playbook.md`. Suivre le contrat de conception, respecter le périmètre et distinguer observation/hypothèse.
 
 **Sources à consulter selon la tâche**
 - https://developer.apple.com/design/human-interface-guidelines/typography

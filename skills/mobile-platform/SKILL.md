@@ -21,16 +21,16 @@ Ne pas utiliser WCAG web comme unique certification native; ne pas supposer pari
 ## Validation
 Vérifier Dynamic Type/font scaling, VoiceOver/TalkBack, back, rotation, permissions refusées, réseau intermittent, reprise et cibles tactiles selon plateforme. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
+## Design Excellence
 Consulter experience-continuity et interaction-design. L’adaptation native diffère du web responsive; déclarer OS et appareil de preuve.
 
-## V4.2
+## Visual Engineering
 Ne jamais promouvoir fixtures ou screenshots responsive au rang de preuve native; tester iOS/Android via outils réels séparés.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Use native semantic theme providers and approved conversions; no fixed literals for reusable styling; native candidate scan is not proof; verify iOS/Android/device behavior independently.
 See [token integrity protocol](references/token-integrity.md).

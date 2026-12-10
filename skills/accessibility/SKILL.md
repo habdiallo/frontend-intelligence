@@ -20,12 +20,12 @@ Ne pas déclarer conformité globale sur axe, screenshots ou code; ne pas utilis
 ## Validation
 Vérifier parcours essentiels clavier et AT, focus restauré, alternatives aux gestes, labels, erreurs et absence de blocage. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
+## Design Excellence
 L’accessibilité applicable ne peut pas être compensée par l’esthétique. Séparer critères WCAG et APG heuristique; revue manuelle et outils selon scope.
 
-## V4.3 Token Integrity
+## Token Integrity
 Check actual WCAG pairs and context in both modes, forced colors, focus, text scaling, native AT and states; token contrast subset is not conformance.
 See [token integrity protocol](references/token-integrity.md).

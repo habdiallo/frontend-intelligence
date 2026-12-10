@@ -1,92 +1,91 @@
-# Frontend Intelligence 4.3.0 — Token-First & Design System Integrity
+# Frontend Intelligence
 
-**12 agents, 31 skills, toutes les capacités V4.2 conservées.** V4.3 rend la centralisation des valeurs de design, la parité Light/Dark et les contrôles de thème exécutables et stricts dans le périmètre analysé. Aucun résultat n'est une certification UI/UX ni WCAG. Lire [contrat](contracts/token-integrity.md) et [référentiel](knowledge/token-integrity/README.md). Les documents V4.2 et précédents restent disponibles ([V4.2](README-v4.2.md), [V4.1](README-v4.1.md), [V4.0](README-v4.0.md)).
+Agent externe de conception UI/UX et d'ingénierie frontend web, responsive et mobile. Il aide à prendre des décisions, à développer des interfaces intentionnelles, à vérifier Design Systems, composants, Storybook, rebranding, tokens et thèmes, et à collecter des preuves. Il ne fait pas partie du code métier ou du runtime des applications.
 
-## Installation / intégration
-1. Extraire le ZIP en dehors du projet à auditer. Conserver le package accessible à l'orchestrateur. Installer les Skills dans `.agents/skills/` (Codex) ou `.claude/skills/` (Claude Code) selon version; adaptateurs dans `adapters/`. Fusionner AGENTS.md sans écraser les instructions existantes. Voir README-v4.2 pour les versions et limitations. Aucun agent runtime n'a été exécuté ici.
-2. Préparer Python 3.10+ avec dépendances dans un venv dédié, Node et TypeScript dans un environnement d'outillage approuvé (pas de chargement du projet). Versions exercées: tinycss2 1.5.1, TypeScript 5.8.3, Node 22.16.0, Python 3.13.5. Pour visualisation V4.2, installer en plus `requirements-visual.txt` et navigateur Playwright. Exécuter uniquement après autorisation dans votre environnement; aucune installation automatique par le moteur.
+**Une seule implémentation active.** Utiliser le checkout courant (identifié par son commit Git), pas une accumulation d'anciennes versions. Les changements incompatibles sont permis lorsqu'ils simplifient ou améliorent l'outil. Les anciennes implémentations restent accessibles dans l'historique Git, pas dans les instructions actives. `VERSION` identifie une release; ce n'est pas une option de routage. Voir [politique d'évolution](CONTRIBUTING.md) et [changelog](CHANGELOG.md).
+
+## Installation externe
+
+- Conserver ce dépôt séparé du projet cible. Installer les skills nécessaires dans l'emplacement pris en charge par l'agent (`.agents/skills/` pour Codex ou `.claude/skills/` pour Claude Code, selon environnement) et les adaptateurs de `adapters/` lorsque le runtime les prend en charge. Garder un checkout complet accessible pour les contrats et moteurs. Lors d'une mise à jour remplacer **la suite complète** et ses adaptateurs installés, pas fusionner d'anciens fichiers. Ne pas écraser les autres skills ni instructions projet. Définir un chemin de checkout dans les instructions locales de l'agent. Aucune dépendance Frontend Intelligence dans le produit.
+- Outils de contrôle : Python 3.10+; environnement dédié, sans charger le projet. Installer les dépendances après autorisation. TypeScript API dans un chemin d'outillage approuvé. Les contrôles visuels nécessitent Playwright/Chromium et les bibliothèques d'images. Les versions dans les requirements sont des versions d'outillage, pas un support multi-version de Frontend Intelligence.
 
 ```bash
 python -m pip install -r requirements-tokens.txt
-# Installer TypeScript dans un répertoire d'outillage dédié, pas dans le projet.
 npm install --prefix /tmp/fi-tools --ignore-scripts --no-audit typescript@5.8.3
 export FI_TYPESCRIPT_NODE_PATH=/tmp/fi-tools/node_modules
+# Optionnel pour observation et comparaison d'images
+python -m pip install -r requirements-visual.txt
+python -m playwright install chromium
 ```
 
-3. Auditer le projet en lecture seule: scanner V4, inventaire de la stack, des tokens, du provider, des bibliothèques et du Storybook. Préserver les conventions. Construire/faire approuver le contrat à partir du modèle `templates/token-contract-v43.json`, hors cible pendant audit. `css_variables` permet de reprendre les noms de variables existants; le format du contrat est spécifique, un export DTCG arbitraire doit être adapté. Ne pas remplacer un Design System existant sans autorisation.
+## Un seul point d'entrée
 
-## Commandes (répertoire racine du package)
+Depuis le checkout de l'outil (`/tmp` représente un dossier de travail hors du projet) :
 
 ```bash
-# Examiner la complétude, les alias, les types, les paires de contraste.
-python engine/v43.py contract /tmp/design-contract.json
-# Générer uniquement vers un fichier temporaire, pour revue (pas écriture dans projet pendant audit).
-python engine/v43.py css /tmp/design-contract.json > /tmp/tokens.generated.css
-# Après revue et autorisation d'implémentation, copier le fichier au chemin généré prévu par contrat.
-python engine/v43.py check /chemin/projet /tmp/design-contract.json \
-  --node-path "$FI_TYPESCRIPT_NODE_PATH" > /tmp/token-report.json
+python engine/fi.py --help
+python engine/fi.py --version
+python engine/fi.py scan /chemin/projet > /tmp/fi-discovery.json
+python engine/fi.py plan /chemin/projet --mode audit --platform web --risk M --design-scope flow visual > /tmp/fi-plan.json
+python engine/fi.py draft /chemin/projet /tmp/fi-plan.json --builder frontend-agent > /tmp/fi-report.json
+python engine/fi.py brief-template /chemin/projet /tmp/fi-plan.json > /tmp/fi-brief.json
 ```
 
-Toute erreur, violation ou limite détectée retourne nonzero; `STATIC_PASS` = contrôle statique du sous-ensemble déclaré. Ne pas masquer le code de sortie. L'absence de TypeScript alors que des sources JS/TS existent produit UNVERIFIED. Le scanner ne lance pas de code, build, réseau ou script projet. Une valeur brute doit être dans le registre primitif (ou asset/exception spécifique), pas dans une déclaration de composant. Une variable CSS inconnue, un token primitif utilisé dans composant, une référence de mauvais type, un fallback brut, un override de token ou une modification du CSS généré déclenche un contrôle. Les utilitaires explicitement mappés sont générés en CSS; une classe Tailwind arbitraire ou non reliée à un mapping vérifié n'est pas acceptée. Une expression dynamique non résolue est non vérifiée. Le rapport contient fichiers, règles, empreintes, graph de candidats imports/noms et répertoires exclus. Les rapports peuvent contenir du code; ne pas partager de données sensibles sans revue.
+Définir l'intention et les tags selon la tâche; ne pas les minimiser pour éviter des gates. Un plan de design (concept) ne réclame pas de preuve runtime. Pour implémentation, garder le plan approuvé séparé de la cible. Un seul plan `fi.plan`, un seul rapport `fi.report` avec `gates`, `brief` et `design_review`. Le plan fixe les critères; le rapport initial est UNVERIFIED. Les références de preuve contiennent `path`, `sha256`, `method`, plus le contexte requis selon leur nature. Les anciens formats sont rejetés; refaire plan/rapport au besoin avec le checkout courant. Les contrats et rapports des différentes disciplines sont complémentaires, non des générations de la suite.
 
-### Démonstration reproductible
+### Tokens et thèmes
+
 ```bash
-python engine/v43.py check fixtures/tokens43/good fixtures/tokens43/contract.json --node-path "$FI_TYPESCRIPT_NODE_PATH"
-python engine/v43.py check fixtures/tokens43/bad fixtures/tokens43/contract.json --node-path "$FI_TYPESCRIPT_NODE_PATH"
+python engine/fi.py tokens contract /tmp/design-contract.json
+python engine/fi.py tokens css /tmp/design-contract.json > /tmp/tokens.generated.css
+python engine/fi.py tokens check /chemin/projet /tmp/design-contract.json --node-path "$FI_TYPESCRIPT_NODE_PATH"
+python engine/fi.py tokens theme-plan /tmp/design-contract.json /tmp/visual-spec.json /tmp/theme-map.json
+python engine/fi.py tokens theme-runtime /chemin/projet /tmp/design-contract.json /tmp/visual-spec.json /tmp/theme-map.json /tmp/after
 ```
-Le second doit échouer (hardcodes CSS/TSX, fallback, primitive, classes arbitraires et styles dynamiques). Le premier utilise exactement le CSS généré et le même composant dans les deux thèmes. Les résultats effectivement exécutés sont dans `validation/v4.3/`.
 
-### Exceptions et CI
-Aucune exception par défaut, pas de baseline automatique. Pour un élément legacy ou asset justifié, consulter `templates/token-exceptions-v43.json` et contrat; fournir le fingerprint exact du rapport, le nombre maximal, ticket, propriétaire, approbateur distinct déclaré, échéance <=90 jours. Aucun bypass des références, thèmes incomplets, contrastes, styles non analysés ou artefacts générés. Protéger contrat, exceptions, workflow et outil (CODEOWNERS, approbations, branches protégées); identité déclarée n'est pas authentifiée. Ne pas générer d'exceptions pour de nouveaux choix arbitraires.
+Contrat adapté au projet et approuvé, à partir de [templates/token-contract.json](templates/token-contract.json). Ne pas appliquer la marque de démonstration au projet. `css_variables` permet de reprendre les noms de variables existants. `tokens aliases` analyse les graphes DTCG simples (pas un substitut au contrat strict). Consulter [Token integrity](contracts/token-integrity.md). Support partiel CSS/JS/TS/JSX/TSX, HTML/SVG; les syntaxes non résolues doivent rester UNVERIFIED. Vue/Svelte/SCSS/LESS, Angular templates, CSS-in-JS dynamiques, Tailwind compilé et natif nécessitent des analyseurs adaptés. Le contrôle des contrastes est limité aux paires opaques sRGB déclarées. La persistance des préférences, SSR, forced colors, les états et les comportements natifs nécessitent des tests réels.
+
+### Observation, comparaison, Storybook
+
 ```bash
-bash integrations/ci43/token-gate.sh . /chemin/projet /tmp/design-contract.json /tmp/token-report.json
-# Optionnel cinquième argument = politique d'exceptions approuvée externe
+python engine/fi.py visual plan /tmp/visual-spec.json
+python engine/fi.py visual capture /chemin/projet /tmp/visual-spec.json /tmp/after --origin http://127.0.0.1:3000 --font-environment test-r1 --authorize-test
+python engine/fi.py visual verify /chemin/projet /tmp/visual-spec.json /tmp/after
+python engine/fi.py visual compare /tmp/visual-spec.json /tmp/before /tmp/after /tmp/comparison
+python engine/fi.py visual packet /tmp/visual-spec.json /tmp/after /tmp/review --before /tmp/before
+python engine/fi.py storybook coverage storybook-static/index.json story-contract.json
+python engine/fi.py storybook matrix storybook-static/index.json /tmp/storybook-contract.json /tmp/storybook-spec.json
 ```
-Modèle GitHub Actions dans `integrations/ci43/github-actions.example.yml` à adapter et activer dans le dépôt; non exécuté sur GitHub ici. CI ne garantit pas sa propre intégrité si les fichiers et checks ne sont pas protégés. Toujours exécuter les gates existants, tests projets et runtime.
 
-## Light / Dark / System et preuve de rendu
-Le CSS généré comporte des sélecteurs Light/Dark explicites et une préférence système par media query. `integrations/theme43/theme-controller.js` est une implémentation web de référence (optionnelle) pour la sélection, changement OS, stockage si disponible et événement storage. L'intégrer dans le framework réel avec CSP, SSR/hydratation, rendu initial, contrôle accessible. Ce fichier ne constitue pas un composant React ou natif universel. Le test offline Chromium `test_fixture.py` utilise un stockage simulé; vérifier la vraie persistance et le flash au premier rendu en projet.
+Environnement de test autorisé et données fictives uniquement. Contrat de capture explicite, scope local, pas de démarrage de serveur ni de navigateur distant automatiquement. Comparaison identique de contexte; les différences doivent être critiquées et approuvées, pas simplement tolérées. Les outils ne déclenchent pas de modèle multimodal. [Visual engineering](contracts/visual-engineering.md) · [Design Excellence](contracts/design-excellence.md).
+
+### Évaluation et qualité
+
 ```bash
-python integrations/theme43/test_fixture.py /tmp/fi-theme-demo
+python engine/fi.py validate /chemin/projet /tmp/fi-plan.json /tmp/fi-report.json --evidence-root /tmp/evidence
+python engine/fi.py assess /chemin/projet /tmp/fi-plan.json /tmp/fi-report.json --evidence-root /tmp/evidence \
+  --token-contract /tmp/design-contract.json --visual-spec /tmp/visual-spec.json \
+  --capture-dir /tmp/after --theme-map /tmp/theme-map.json --node-path "$FI_TYPESCRIPT_NODE_PATH"
+python engine/fi.py evaluate evals/protocol-template.json evals/trials-template.json
 ```
 
-Pour le runtime, adapter `fixtures/tokens43/runtime-spec.example.json` aux vraies routes/états/probes et joindre le plan parent V4.1; chaque cas doit posséder les deux modes à contextes identiques. `theme-map.example.json` mappe les probes calculées aux tokens (mettre à jour le `token_contract_id` depuis `contract` après approbation). Ce sont des modèles, pas le Storybook ou l'application de l'utilisateur.
+Pour le gate Storybook web, fournir en plus `--storybook-index`, `--storybook-contract`, `--storybook-spec`, `--storybook-capture-dir`, `--storybook-theme-map`. Spécification et captures Storybook séparées de l'application. `assess` choisit les contrôles déterministes requis d'après le plan. Un rapport structurel seul ne remplace pas les contrôles recalculés. `STRUCTURAL_PASS`, `STATIC_PASS`, `OBSERVED_PASS` et `CHECKS_PASS` ont des périmètres différents; aucun ne certifie une livraison, l'accessibilité complète, l'utilisabilité ou l'origine du build. Les inputs manquants ou contrôles non exécutés restent UNVERIFIED; FAIL/INVALID/UNVERIFIED sortent avec un code non nul. Évaluer les comportements utilisateur, la performance, la sécurité, l'accessibilité, les préférences et la plateforme native avec les tests réels et une revue indépendante si nécessaire.
+
+## Organisation
+
+- `agents/`: mandats des agents, source des adaptateurs; `skills/`: compétences à charger selon besoin.
+- `engine/fi.py`: seule CLI. `routing.py` / `workflow.py`: politique, plan et rapport; `discovery.py`: inventaire et Storybook; `visual.py`, `observation.py`, `visual_review.py`: capture/contrôles; `tokens.py`, `token_lint.py`, `token_audit.py`, `theme.py`: token integrity; `evaluation.py`: comparaison appariée; `dtcg.py`: analyse limitée des alias DTCG.
+- `contracts/`, `knowledge/`, `playbooks/`, `profiles/`, `templates/`: références métier; `fixtures/`: démonstrations et cas négatifs; `evals/`: évaluation des agents.
+- `integrations/`: exemples de CI et de contrôle de thème. Les projets cibles doivent conserver leurs propres outils de qualité. Aucun déploiement ou test distant automatique.
+
+## Tests du dépôt
+
 ```bash
-python engine/v43.py theme-plan /tmp/design-contract.json /tmp/spec.json /tmp/theme-map.json
-python engine/v42.py capture /chemin/projet /tmp/spec.json /tmp/fi-after \
-  --origin http://127.0.0.1:3000 --font-environment approved-font-env --authorize-test
-python engine/v43.py theme-runtime /chemin/projet /tmp/design-contract.json /tmp/spec.json /tmp/theme-map.json /tmp/fi-after
+python -m unittest discover -s engine -v
+python tooling/sync_adapters.py --check
+python engine/fi.py tokens check fixtures/tokens/good fixtures/tokens/contract.json --node-path "$FI_TYPESCRIPT_NODE_PATH"
+# Doit échouer : fixture volontairement non conforme
+python engine/fi.py tokens check fixtures/tokens/bad fixtures/tokens/contract.json --node-path "$FI_TYPESCRIPT_NODE_PATH"
 ```
-Le moteur refuse les fixtures et vérifie les valeurs RGB opaques réellement relevées par V4.2, selon le mode et la liaison approuvée. Le contrôle CSS statique ne prouve pas qu'un fichier est chargé au runtime. Pour les composants partagés, construire le Storybook réellement, fournir son index et la liste des stories requises; l'index et le plan ne constituent pas une preuve d'exécution.
-```bash
-python engine/v43.py storybook-matrix /chemin/storybook-static/index.json /tmp/required-stories.json /tmp/story-spec.json
-# Capturer réellement les stories avec V4.2 et theme-runtime sur le serveur Storybook autorisé, tester les interactions/a11y.
-```
-Évaluation combinée (V4.1 + V4.2 + V4.3) pour rendu web; lire aussi README-v4.2 pour avant/après, contrat, rapport, preuve, critique et limites:
-```bash
-python engine/v43.py assess /chemin/projet /tmp/design-contract.json /tmp/spec.json /tmp/theme-map.json \
-  /tmp/fi-after /tmp/fi41-plan.json /tmp/fi41-report.json /tmp/evidence \
-  --node-path "$FI_TYPESCRIPT_NODE_PATH"
-```
-`V43_CHECKS_PASS` indique seulement les contrôles structurés, statiques et d'observation déclarés. Le contrôle Storybook, accessibilité, vérification de préférences, native et release restent séparés quand requis. Ne pas revendiquer une indépendance de revue inexistante.
 
-## Couverture et limites
-| Couche | État |
-|---|---|
-| Alias, types, parité, core roles, contraste sRGB opaque | Implémentés, testés |
-| CSS généré, noms existants, classes mappées, font-face contrôlé | Implémentés, testés (métadonnées, pas qualité de police) |
-| CSS et JS/TS/JSX/TSX AST, HTML/SVG basique | Implémentés dans un sous-ensemble, testés |
-| Vue/Svelte/SCSS/LESS et native Swift/Kotlin/Dart | Détection partielle de candidats, bloque en UNVERIFIED si non analysé |
-| Tailwind / CSS-in-JS dynamiques, graph de dépendances complet | Pas de compilation/résolution complète; règles restrictives et UNVERIFIED |
-| Thème système et changement explicite | Chromium fixture testé, stockage simulé |
-| Paire de contextes et mapping de couleurs | Moteur et contrats testés; aucune application réelle exécutée |
-| CI | Script gate testé localement; exemple workflow non exécuté sur GitHub |
-| Storybook réel | Contrat index/matrice testé, pas de serveur Storybook démarré |
-| App native, Figma synchronisation, agent benchmark | Non testés / non intégrés automatiquement |
-
-Le scanner est volontairement conservateur : des valeurs structurelles ou des styles dynamiques légitimes peuvent nécessiter un adaptateur vérifié; ne pas contourner en renommant les fichiers, excluant des dossiers, ou en ajoutant des exemptions globales. La couverture n'est pas universelle; elle ne prouve pas l'absence de valeurs cachées via un runtime, une bibliothèque externe, un code généré, un autre langage ou un chemin non scanné. Aucun contrôle ne remplace revue indépendante et tests réels. Lire le contrat pour les restrictions et le protocole de migration.
-
-## Activation des agents
-> Utilise Frontend Intelligence V4.3 et frontend-orchestrator. Comprends le projet, conserve l'identité, les exigences V4.1/V4.2 et la qualité UI/UX. Pour tout travail UI, applique Token-First/Theme-Agnostic : centralise chaque décision graphique réutilisable, réutilise tokens sémantiques avant création, interdiction des valeurs arbitraires, y compris fallbacks et utilitaires. Vérifie parité Light/Dark, mode System, contraste, tous états, préférences et responsive/natif. Gèle et fais approuver le contrat, exécute check et contrôles framework, observe le rendu réel dans les deux modes et vérifie Storybook quand applicable. Ne prétends pas avoir vérifié une expression dynamique ou plateforme non prise en charge. Ne modifie pas les gates pour les faire réussir. Rapport des preuves et risques, corrections bornées, aucune validation finale si un contrôle obligatoire échoue ou manque. Commence en lecture seule.
-
-[SOURCES.md](SOURCES.md) · [CHANGELOG.md](CHANGELOG.md) · [Contrat](contracts/token-integrity.md) · [Résultats de validation](validation/v4.3/summary.json)
+Les résultats doivent être régénérés pour chaque commit; l'historique de rapports n'est pas une preuve actuelle. Les scénarios comportementaux, l'orchestration réelle Codex/Claude et la validation native sur projets clients exigent un environnement dédié. Ne jamais déduire une amélioration UI/UX des seuls tests unitaires. Les limites connues sont consignées dans [SOURCES.md](SOURCES.md), les contrats et la [politique d'évolution](CONTRIBUTING.md).

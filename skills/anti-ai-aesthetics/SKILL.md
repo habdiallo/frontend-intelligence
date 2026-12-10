@@ -28,6 +28,6 @@ Les cartes de produits sont souvent utiles; trois cartes imbriquées autour d’
 ## Livrable
 Constat ou décision, contexte, alternative, preuve ou hypothèse, impact, critère de vérification, statut et propriétaire. Pour le protocole détaillé lire [référence opérationnelle](references/operational.md).
 
-## V4.2
+## Visual Engineering
 Les probes et captures sont des preuves locales, non un classifieur universel de style IA. Ne pas imposer une esthétique; rattacher les signaux au contexte.
 Voir [protocole local](references/visual-engineering.md).

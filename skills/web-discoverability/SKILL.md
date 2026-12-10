@@ -19,5 +19,5 @@ Ne pas indexer pages privées, inventer rich results ni appliquer SEO à écran 
 ## Validation
 Vérifier statut HTTP, canonical, crawlabilité, metadata et absence de données privées. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.

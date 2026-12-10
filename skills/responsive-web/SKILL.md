@@ -20,16 +20,16 @@ Ne pas choisir breakpoints par modèles de téléphone uniquement, désactiver z
 ## Validation
 Vérifier débordement à 320 CSS px quand applicable, textes longs, tableaux, menus, focus, orientation et zoom. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
+## Design Excellence
 Consulter spatial-design et experience-continuity; adapter la composition sans perte d’action et vérifier les transitions d’espace.
 
-## V4.2
+## Visual Engineering
 Définir matrice de contextes à partir du risque; inspecter viewport, thèmes, contenu, overflow et adaptation fonctionnelle. Compléter tests de zoom, tactile réel et multi-navigateurs.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Centralize breakpoints; distinguish fluid structural layout from design size/spacing; require identical light/dark viewport pairs and preference contexts.
 See [token integrity protocol](references/token-integrity.md).

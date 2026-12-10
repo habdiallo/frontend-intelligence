@@ -20,16 +20,16 @@ Ne pas imposer une esthétique tendance, changer une marque sans accord, ni assi
 ## Validation
 Contrôler lisibilité, contraste avec spécialiste, densité adaptée, cohérence des icônes et hiérarchie; vérifier rendu plutôt que code seul. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
 
-## V4.1
-La V4.1 approfondit ce skill par art-direction, visual-composition, typography-craft, spatial-design et design-craft. Anti-ai-aesthetics signale les choix par défaut; aucun style n’est interdit. Le visual lead conserve la décision de direction.
+## Design Excellence
+La Design Excellence approfondit ce skill par art-direction, visual-composition, typography-craft, spatial-design et design-craft. Anti-ai-aesthetics signale les choix par défaut; aucun style n’est interdit. Le visual lead conserve la décision de direction.
 
-## V4.2
+## Visual Engineering
 Inspecter les captures avant/après, distinguer direction artistique et mesure pixel, documenter hiérarchie, marque et détails avec impact métier.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Turn art direction into consistent semantic roles, typography/spacing/elevation/motion tokens; inspect both themes with real content and brand continuity.
 See [token integrity protocol](references/token-integrity.md).

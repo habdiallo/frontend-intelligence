@@ -38,6 +38,31 @@
     ],
     "storybook": [
       "storybook"
+    ],
+    "system": [
+      "token-contract",
+      "component-lifecycle",
+      "theme-review",
+      "component",
+      "architecture",
+      "visual-review",
+      "testing"
+    ],
+    "tokens": [
+      "token-contract"
+    ],
+    "theme": [
+      "theme-review",
+      "token-contract"
+    ],
+    "registry": [
+      "component-lifecycle"
+    ],
+    "data": [
+      "data-ux"
+    ],
+    "content": [
+      "content-review"
     ]
   },
   "skills": {
@@ -51,6 +76,16 @@
     "security": "frontend-security",
     "performance": "frontend-performance",
     "architecture": "frontend-architecture",
-    "independent-review": "visual-ux-audit"
+    "independent-review": "visual-ux-audit",
+    "token-contract": "design-system",
+    "token-integrity": "design-system",
+    "theme-review": "design-system",
+    "theme-runtime": "design-system",
+    "component-lifecycle": "component-architecture",
+    "data-ux": "data-visualization",
+    "content-review": "ux-content-i18n",
+    "runtime-observation": "frontend-testing",
+    "project-discovery": "frontend-orchestrator",
+    "change-review": "frontend-testing"
   }
 }

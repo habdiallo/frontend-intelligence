@@ -11,7 +11,7 @@
 | novice submergé | divulgation progressive sans cacher l'essentiel |
 Valider hypothèses via tâche neutre, taux succès/erreurs et compréhension si utilisateurs accessibles. Ne pas déduire une mesure d'une loi UX.
 
-Référentiel détaillé dans le package complet : `knowledge/design-excellence/interaction-and-continuity.md`. Suivre le contrat V4.1, respecter le périmètre et distinguer observation/hypothèse.
+Référentiel détaillé dans le package complet : `knowledge/design-excellence/interaction-and-continuity.md`. Suivre le contrat de conception, respecter le périmètre et distinguer observation/hypothèse.
 
 **Sources à consulter selon la tâche**
 - https://www.nngroup.com/articles/ten-usability-heuristics/

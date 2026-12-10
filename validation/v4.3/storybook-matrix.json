@@ -1,5 +1,0 @@
-{
-  "verdict": "MATRIX_PASS",
-  "missing": [],
-  "note": "Index and planned contexts only, not actual Storybook render or selected theme. Use V4.2 capture/verify and computed-style probes to establish theme application."
-}

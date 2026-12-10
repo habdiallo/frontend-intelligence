@@ -28,10 +28,10 @@ Dans un formulaire, conserver les valeurs après erreur réseau, montrer une act
 ## Livrable
 Constat ou décision, contexte, alternative, preuve ou hypothèse, impact, critère de vérification, statut et propriétaire. Pour le protocole détaillé lire [référence opérationnelle](references/operational.md).
 
-## V4.2
+## Visual Engineering
 Définir actions et résultats attendus, états intermédiaires et récupération; locators accessibles, pas de test fondé uniquement sur clic.
 Voir [protocole local](references/visual-engineering.md).
 
-## V4.3 Token Integrity
+## Token Integrity
 Document hover/focus/pressed/disabled/loading/error/selected semantic roles and test both modes; not one palette for all states.
 See [token integrity protocol](references/token-integrity.md).

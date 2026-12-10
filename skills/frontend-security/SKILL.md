@@ -20,5 +20,5 @@ Ne pas présenter masquage UI comme autorisation; ne pas exposer secrets ni lanc
 ## Validation
 Vérifier injection, fuite données, redirections, sessions, consentement et dépendances selon périmètre. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
 
-## Protocole V2
+## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.

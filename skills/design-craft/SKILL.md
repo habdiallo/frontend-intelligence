@@ -28,6 +28,6 @@ Une icône de lecture peut nécessiter un décalage optique minime; conserver la
 ## Livrable
 Constat ou décision, contexte, alternative, preuve ou hypothèse, impact, critère de vérification, statut et propriétaire. Pour le protocole détaillé lire [référence opérationnelle](references/operational.md).
 
-## V4.2
+## Visual Engineering
 Vérifier alignements, lisibilité, troncature, densité, surfaces et affordance dans les images originales et différents états; pixels similaires ne prouvent pas la qualité.
 Voir [protocole local](references/visual-engineering.md).

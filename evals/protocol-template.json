@@ -1,0 +1,36 @@
+{
+  "schema": "fi.evaluation",
+  "configurations": [
+    "baseline",
+    "candidate"
+  ],
+  "tasks": [
+    "local-button",
+    "invoice-flow",
+    "mobile-table",
+    "visual-drift",
+    "justified-card",
+    "storybook-states",
+    "long-rtl",
+    "focus-dialog",
+    "intentional-change",
+    "browser-unavailable",
+    "native-boundary",
+    "stale-evidence"
+  ],
+  "repeats": 3,
+  "environment": {
+    "model": "REPLACE with fixed model version",
+    "harness": "REPLACE with harness revision",
+    "tools": "REPLACE with tool configuration",
+    "budget": "REPLACE with equal budget",
+    "dataset_revision": "REPLACE with dataset revision",
+    "grading_revision": "REPLACE with grader revision"
+  },
+  "limits": {
+    "max_median_token_ratio": 1.5,
+    "max_median_time_ratio": 1.5,
+    "min_success_gain": 0,
+    "min_quality_gain": 0.25
+  }
+}
