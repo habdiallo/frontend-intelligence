@@ -1,0 +1,2 @@
+# Contrat de preuve
+Chaque gate: id, required (bool), status PASS/FAIL/UNVERIFIED/N/A, evidence (chemins de logs, commandes, captures ou observations), reason. PASS nécessite preuve non vide; N/A nécessite justification et ne peut pas servir à écarter un gate obligatoire. Déclarer environnement, version, date, commande et code de sortie. Une capture ne démontre ni sécurité ni accessibilité complète. Le validateur vérifie la cohérence du rapport, pas l'authenticité des preuves. Ne jamais transmettre secrets ou données personnelles.

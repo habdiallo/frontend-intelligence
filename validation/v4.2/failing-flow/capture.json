@@ -1,0 +1,75 @@
+{
+  "schema": "4.2",
+  "plan_id": "c74f673e972d7fdc57458ab3ef32c5746ec531bc7a933504eadaacc7746afcdf",
+  "mode": "fixture",
+  "snapshot": "7d348185ed28dcb1500435ad0d68d4f669e46ec36ce86dda2874b5e3243a0726",
+  "end_snapshot": "7d348185ed28dcb1500435ad0d68d4f669e46ec36ce86dda2874b5e3243a0726",
+  "environment": {
+    "browser": "chromium",
+    "browser_version": "144.0.7559.96",
+    "playwright": "1.57.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "font_environment": "container-system-fonts",
+    "engine_version": "4.2.0",
+    "device_scale_factor": 1,
+    "capture": "viewport/css-pixels/animations-disabled/caret-hidden",
+    "launch": "system-executable"
+  },
+  "observations": [
+    {
+      "case": "search",
+      "context": "mobile",
+      "status": "FAIL",
+      "steps": [
+        {
+          "index": 0,
+          "op": "fill",
+          "status": "PASS"
+        },
+        {
+          "index": 1,
+          "op": "text",
+          "status": "FAIL",
+          "error_type": "AssertionError"
+        }
+      ],
+      "probes": {
+        "primary": {
+          "border-radius": "4px",
+          "font-size": "14px",
+          "background-color": "rgb(35, 94, 80)"
+        }
+      },
+      "http_status": null,
+      "metrics": {
+        "viewport": [
+          390,
+          720
+        ],
+        "overflow_px": 0,
+        "images_without_alt": 0,
+        "heading_count": 1,
+        "visible_buttons": 1,
+        "page_errors": 0,
+        "blocked_requests": 0,
+        "http_errors": 0,
+        "popups": 0
+      },
+      "screenshot": {
+        "path": "search--mobile--a.png",
+        "sha256": "5c7487b51275d59d97b1af4b776fe2496c04183e2579b3e3c11b9738e721f6ec"
+      },
+      "repeat": {
+        "path": "search--mobile--b.png",
+        "sha256": "5c7487b51275d59d97b1af4b776fe2496c04183e2579b3e3c11b9738e721f6ec"
+      },
+      "stability": {
+        "dimension_mismatch": false,
+        "changed_ratio": 0.0,
+        "changed_pixels": 0,
+        "bbox": null
+      }
+    }
+  ],
+  "note": "Sampled visual/behavior evidence; no aesthetic, WCAG, native, usability or release certification. Only explicit local test/fixture contexts. Network routing is not a security sandbox."
+}

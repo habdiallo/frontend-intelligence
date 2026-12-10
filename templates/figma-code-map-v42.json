@@ -1,0 +1,15 @@
+{
+  "schema": "4.2",
+  "figma_export_revision": "demo-r1",
+  "entries": [
+    {
+      "figma_component_key": "EXAMPLE-NOT-A-REAL-FIGMA-KEY",
+      "code_component": "ExampleButton",
+      "story_ids": [
+        "components-examplebutton--default"
+      ],
+      "owner": "replace-me",
+      "revision": "demo-r1"
+    }
+  ]
+}

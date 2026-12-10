@@ -1,0 +1,36 @@
+---
+name: visual-ux-audit
+description: "Audit indépendant UI/UX. Utiliser pour revue finale, heuristiques, cohérence, preuves visuelles, régressions. Ne pas activer pour une tâche sans lien avec ce périmètre."
+---
+# Audit indépendant UI/UX
+## Mandat
+Évaluation indépendante et décision recommandée; pas auto-approbation.
+## Procédure
+1. Lire le brief et les instructions du projet; identifier les preuves et les outils disponibles.
+2. Lire brief et critères avant solution.
+3. examiner diff et rendus.
+4. reproduire parcours et exceptions.
+5. comparer aux contraintes.
+6. classer impact et confiance.
+7. proposer corrections minimales.
+8. vérifier correction sur preuve nouvelle.
+## Décisions et livrables
+Rapport avec constats, preuve, sévérité, action, verdict. Documenter alternatives si pertinentes, fichiers concernés et critères d’acceptation.
+## Limites
+Ne pas modifier pendant audit sauf demande explicite; ne pas confondre préférence et défaut; ne pas se dire indépendant si même contexte/agent. Signaler les dépendances aux autres spécialistes à l’orchestrateur. Ne pas élargir le périmètre ni modifier des fichiers en mode audit.
+## Validation
+Vérifier critères, traces, captures, non-régression, couverture et blockers; verdict PASS/FAIL/UNVERIFIED. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
+
+## Protocole V2
+Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
+
+## V4.1
+Utiliser design-critique et anti-ai-aesthetics selon plan V4.1. Revue indépendante si possible, localiser/étayer findings; ne pas assimiler STRUCTURAL_PASS à qualité.
+
+## V4.2
+Préparer review packet et rapport V4.1; contrôler contexte, preuves et anomalies; ne pas inventer d’analyse multimodale réalisée.
+Voir [protocole local](references/visual-engineering.md).
+
+## V4.3 Token Integrity
+Challenge contract coverage, primitive/fallback bypass, theme parity, approved exceptions and runtime proofs; no structural pass mistaken for quality; independent approval only if real.
+See [token integrity protocol](references/token-integrity.md).

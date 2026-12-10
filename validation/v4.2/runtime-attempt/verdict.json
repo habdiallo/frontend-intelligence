@@ -1,0 +1,8 @@
+{
+  "verdict": "UNVERIFIED",
+  "mode": "runtime",
+  "missing": [],
+  "consistency": [],
+  "fresh": true,
+  "note": "Sampled visual/behavior evidence; no aesthetic, WCAG, native, usability or release certification. Snapshot uses V4 heuristic file selection; runtime build identity is not proven."
+}

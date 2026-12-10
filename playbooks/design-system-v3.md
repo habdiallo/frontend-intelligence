@@ -1,0 +1,8 @@
+# Design system delivery protocol
+1. Inventory tokens, component exports, stories, Figma mapping and actual usage. Mark observed vs inferred; identify owner and consumers.
+2. Define foundations: color, typography, spacing, size, radius, stroke, elevation, motion, iconography, layout, density, layering. Map primitive -> semantic -> optional component tokens. Theme/density/platform are separate axes; avoid Cartesian explosion. Record exceptions and migration.
+3. Classify components by function or atomic level according to findability; keep domain-specific components outside generic primitives. Specify anatomy, public API, slots, state transitions, semantics, keyboard, touch, responsive behavior and data extremes.
+4. Check product patterns: navigation, search/filter, list-detail, forms, bulk actions, confirmation, empty/loading/error/partial/offline/permission, undo. Design content and recovery before polish.
+5. Storybook: foundations, component categories, patterns, templates, representative pages. Each reusable component gets purpose, usage, anatomy, API, meaningful variants/states, interaction examples and edge cases. Use mocks for data and isolate time/randomness. No secrets or production personal data. Test relevant themes, widths, keyboard and localization; do not generate every combination blindly.
+6. Lifecycle: proposed -> experimental -> ready -> deprecated -> removed. Require owner, consumer impact, migration guide and approval for breaking change. Registry entries declare provenance, dependencies, version and update policy.
+7. Release: actual build/test reports and runtime captures; compare against approved baseline; reviewer independent if possible. No blanket compliance claims.

@@ -1,0 +1,104 @@
+{
+  "schema": "4.2",
+  "mode": "fixture",
+  "contexts": [
+    {
+      "id": "desktop",
+      "width": 1200,
+      "height": 720,
+      "theme": "light",
+      "locale": "fr-FR",
+      "touch": false,
+      "motion": "reduce"
+    },
+    {
+      "id": "mobile",
+      "width": 390,
+      "height": 720,
+      "theme": "light",
+      "locale": "fr-FR",
+      "touch": true,
+      "motion": "reduce"
+    },
+    {
+      "id": "dark-mobile",
+      "width": 390,
+      "height": 720,
+      "theme": "dark",
+      "locale": "fr-FR",
+      "touch": true,
+      "motion": "reduce"
+    }
+  ],
+  "cases": [
+    {
+      "id": "search",
+      "screen": "Factures",
+      "state": "filtered",
+      "fixture": "invoices.html",
+      "contexts": [
+        "mobile"
+      ],
+      "ready": {
+        "by": "role",
+        "value": "heading",
+        "name": "Factures"
+      },
+      "steps": [
+        {
+          "op": "fill",
+          "target": {
+            "by": "label",
+            "value": "Rechercher"
+          },
+          "value": "Atelier"
+        },
+        {
+          "op": "text",
+          "target": {
+            "by": "testid",
+            "value": "feedback"
+          },
+          "value": "2 résultat(s)"
+        },
+        {
+          "op": "visible",
+          "target": {
+            "by": "testid",
+            "value": "row-0"
+          }
+        },
+        {
+          "op": "hidden",
+          "target": {
+            "by": "testid",
+            "value": "row-1"
+          }
+        }
+      ],
+      "probes": [
+        {
+          "id": "primary",
+          "target": {
+            "by": "testid",
+            "value": "primary"
+          },
+          "properties": [
+            "border-radius",
+            "font-size",
+            "background-color"
+          ]
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "pixel_delta": 10,
+    "max_changed_ratio": 0.0001,
+    "stability_ratio": 0,
+    "max_overflow_px": 0,
+    "timeout_ms": 5000,
+    "fail_on_page_errors": true
+  },
+  "consistency": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 4,
+  "snapshot": "f2305991b662547f2fdd9fadca46e7e8f080696da8bdaedda574aed63298aa5b",
+  "file_count": 4,
+  "framework_candidates": [
+    "react"
+  ],
+  "manifests": [
+    {
+      "path": "package.json",
+      "dependencies": {
+        "react": "^19.0.0"
+      }
+    }
+  ],
+  "component_candidates": [],
+  "story_files": [],
+  "duplicate_name_candidates": [],
+  "drift_candidates": [],
+  "warnings": [],
+  "limitations": "Heuristic inventory of selected text files only; versions are manifest ranges, not resolved installations. No AST or semantic duplication detection."
+}

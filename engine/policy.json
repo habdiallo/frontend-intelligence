@@ -1,0 +1,56 @@
+{
+  "base": [
+    "scope",
+    "functional"
+  ],
+  "domains": {
+    "shared": [
+      "component",
+      "accessibility",
+      "testing"
+    ],
+    "web": [
+      "responsive",
+      "accessibility"
+    ],
+    "native": [
+      "native-platform",
+      "accessibility"
+    ],
+    "visual": [
+      "visual-review"
+    ],
+    "security": [
+      "security"
+    ],
+    "performance": [
+      "performance"
+    ],
+    "architecture": [
+      "architecture",
+      "testing"
+    ],
+    "critical": [
+      "independent-review",
+      "security",
+      "accessibility",
+      "testing"
+    ],
+    "storybook": [
+      "storybook"
+    ]
+  },
+  "skills": {
+    "component": "component-architecture",
+    "storybook": "storybook",
+    "accessibility": "accessibility",
+    "testing": "frontend-testing",
+    "responsive": "responsive-web",
+    "native-platform": "mobile-platform",
+    "visual-review": "visual-ux-audit",
+    "security": "frontend-security",
+    "performance": "frontend-performance",
+    "architecture": "frontend-architecture",
+    "independent-review": "visual-ux-audit"
+  }
+}

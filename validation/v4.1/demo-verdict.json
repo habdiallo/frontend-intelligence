@@ -1,0 +1,30 @@
+{
+  "verdict": "UNVERIFIED",
+  "errors": [],
+  "note": "Structural review only. Evidence authenticity, aesthetic quality, accessibility conformance and release readiness require actual review.",
+  "v4": {
+    "verdict": "UNVERIFIED",
+    "errors": [],
+    "note": "Not release approval. Snapshot is partial, hashes are not signatures, semantic correctness and provenance require trusted verification."
+  },
+  "brief": {
+    "verdict": "STRUCTURAL_PASS",
+    "errors": [],
+    "note": "Structural review only. Evidence authenticity, aesthetic quality, accessibility conformance and release readiness require actual review."
+  },
+  "critique": {
+    "verdict": "UNVERIFIED",
+    "errors": [],
+    "note": "Structural review only. Evidence authenticity, aesthetic quality, accessibility conformance and release readiness require actual review.",
+    "phase": "rendered",
+    "scope": "flow",
+    "criteria_count": 11,
+    "signal_count": 25,
+    "open_findings": [],
+    "evidence_used": [],
+    "web_widths": [],
+    "native_targets": []
+  },
+  "plan_id": "ec6fb3032a7f76dac80221c4d0d37ee51574d6924190d816558da025fdd134d4",
+  "snapshot": "f2305991b662547f2fdd9fadca46e7e8f080696da8bdaedda574aed63298aa5b"
+}

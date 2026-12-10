@@ -1,0 +1,4 @@
+# Optional. Versions exercised in the V4.2 build environment; not a claim of latest releases.
+playwright==1.57.0
+Pillow==12.3.0
+numpy==2.3.5

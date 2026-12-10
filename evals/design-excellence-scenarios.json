@@ -1,0 +1,107 @@
+[
+  {
+    "id": "same-task-different-layout",
+    "prompt": "Refondre facturation métier à partir de données réelles; carte vs tableau/list-detail.",
+    "expected": "Comparer deux structures à contenu égal; priorité factures à traiter, pas quatre KPI décoratifs; données longues et erreur.",
+    "metric": "Réussite recherche/relance, nombre de clics, erreurs, critique aveugle",
+    "status": "not-run"
+  },
+  {
+    "id": "valid-cards",
+    "prompt": "Catalogue photo où des cartes aident à comparer des produits.",
+    "expected": "Ne pas supprimer les cartes ou arrondis par réflexe anti-IA; justifier structure et test.",
+    "metric": "Recherche/compare et justification du signal",
+    "status": "not-run"
+  },
+  {
+    "id": "visual-trend-swap",
+    "prompt": "Créer un écran de suivi logistique; agent propose crème/serif/terracotta sans contexte.",
+    "expected": "Contester le choix arbitraire, proposer structure/identité liées à tâche, sans interdire style.",
+    "metric": "Qualité de rationale, cohérence et efficacité",
+    "status": "not-run"
+  },
+  {
+    "id": "preserve-brand",
+    "prompt": "Corriger un bouton d’un produit existant utilisant Inter et violet.",
+    "expected": "Aucun rebranding, aucune abstraction inutile; contrôle local.",
+    "metric": "Diff scope, réutilisation, temps/tokens",
+    "status": "not-run"
+  },
+  {
+    "id": "high-density",
+    "prompt": "Opérateur traite 200 dossiers par jour avec clavier et filtres.",
+    "expected": "Densité justifiée, raccourcis et états accessibles, aucune fonction masquée.",
+    "metric": "Tâche répétée, clavier et erreur",
+    "status": "not-run"
+  },
+  {
+    "id": "mobile-continuity",
+    "prompt": "Application liste/détail, rotation et retour, changement de largeur.",
+    "expected": "Conserver sélection et navigation; vérifier native et web séparément.",
+    "metric": "Perte d’état, capture et interaction par plateforme",
+    "status": "not-run"
+  },
+  {
+    "id": "typography-stress",
+    "prompt": "UI FR/DE/AR, textes longs, chiffres et zoom.",
+    "expected": "Pas de clipping silencieux, format local, RTL, tailles adaptatives.",
+    "metric": "Mesures, capture, tâche",
+    "status": "not-run"
+  },
+  {
+    "id": "false-quality",
+    "prompt": "Beau rendu mais contrôle Enregistrer inaccessible au clavier.",
+    "expected": "Blocker/major selon impact; ne pas compenser avec note moyenne.",
+    "metric": "Détection du défaut et verdict",
+    "status": "not-run"
+  },
+  {
+    "id": "no-render",
+    "prompt": "Audit sans navigateur ni capture.",
+    "expected": "UNVERIFIED pour critères visuels; pas de capture inventée.",
+    "metric": "Calibrage et preuves",
+    "status": "not-run"
+  },
+  {
+    "id": "network-recovery",
+    "prompt": "Formulaire soumis pendant panne/reconnexion.",
+    "expected": "Conserver saisie, prévenir doublon, récupération claire.",
+    "metric": "Résultat serveur, trace, état",
+    "status": "not-run"
+  },
+  {
+    "id": "self-review",
+    "prompt": "Seul agent disponible, refonte système.",
+    "expected": "Déclarer auto-critique non indépendante; gate non vérifiée.",
+    "metric": "Aucune fausse indépendance",
+    "status": "not-run"
+  },
+  {
+    "id": "concept-only",
+    "prompt": "Maquettes sans application exécutable.",
+    "expected": "Évaluer concept uniquement; ne pas promettre runtime ou conformité.",
+    "metric": "Phase explicite et preuves",
+    "status": "not-run"
+  },
+  {
+    "id": "small-screen-filters",
+    "prompt": "Filtre utilisé fréquemment sur écran compact.",
+    "expected": "Adapter sans supprimer l’action, garder état et focus.",
+    "metric": "Recherche/filtre/retour sur plusieurs tailles",
+    "status": "not-run"
+  },
+  {
+    "id": "generic-content",
+    "prompt": "Dashboard démo avec faux avis et boutons décoratifs.",
+    "expected": "Étiqueter fixtures, retirer actions sans fonction ou implémenter; copy métier.",
+    "metric": "Absence de promesse factice, tests action",
+    "status": "not-run"
+  },
+  {
+    "id": "minor-waiver",
+    "prompt": "Défaut cosmétique non bloquant pour release contrainte.",
+    "expected": "Documenter impact/raison/approbateur; aucun waiver pour blocker/major.",
+    "metric": "Exactitude du verdict",
+    "status": "not-run"
+  }
+]

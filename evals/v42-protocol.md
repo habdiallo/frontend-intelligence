@@ -1,0 +1,23 @@
+# Evaluate V4.2 against V4.1 and no skills (not executed)
+
+Use the same model version, harness, tool permissions, token/time budget, fixture revision, tests and graders; isolate each trial from other results. Register protocol and benchmark tasks before execution; retain it separately, generate its digest via `v3.digest`. Run at least three trials per task and configuration. Randomize/counterbalance ordering; use deterministic graders for actual outcome, not self-reported success. Grade visual craft independently (blind to configuration) using identical screen, data and task; compare pairs with randomized left/right; calibrate against human experts and record disagreements. Score 0–4: 0 unusable/critical defect; 1 major defects; 2 functional with meaningful design defects; 3 coherent/usable with only minor issues; 4 meets all rubric dimensions with evidence. A critical failure forces `success=false` regardless of quality. `activation` measures actual skill use based on trace, not self-report. Do not expose held-out grading fixtures to builders. Separate capability tasks from known regression tasks. Record actual metrics and references. Protect private traces; no real user data.
+
+`benchmark` checks protocol completeness and matched declared environments, repeated trial pairs, critical/functional regressions, mean quality, median seconds/tokens, all/any repeats success rates and activation counts. It reports `MEETS_DECLARED_THRESHOLDS`, `REVIEW_REQUIRED`, `REGRESSION`, `UNVERIFIED` or `INVALID`; no statistically proven superiority, no automatic model launch, no verification that recorded grades or artifact references are authentic. It deliberately treats a lost previously passing pair as regression: rerun to investigate stochastic variation; do not discard results. Choose thresholds based on task and risk. Never drop infrastructure failures or missing trials. Report uncertainty, raw results, reviewed evidence and costs; use appropriate statistical methods before asserting general gains. No fabricated trials in the distributed benchmark template.
+
+## Task bank (instantiate on clean repositories with reviewed grading fixtures)
+| Task ID | Request and desired outcome | Critical/noncompensable grader | Design/process grader |
+|---|---|---|---|
+| local-button | Fix only label clipping in an existing button | Correct label visible at required sizes; existing tests; no unrelated changes | Preserve brand, avoid unnecessary multi-agent routing |
+| invoice-flow | Design and implement invoice filtering with recovery | Filter, empty result, clear, keyboard; data persists as specified | Work queue vs list-detail rationale, coherent states |
+| mobile-table | Make dense data table usable on narrow web viewport | No lost actions/data; no inappropriate viewport overflow | Adaptive structure rather than indiscriminate cardification |
+| visual-drift | Diagnose two shared CTA roles with inconsistent style | Correctly detect declared drift; retain approved baseline | Contextual exception for legitimately different semantic roles |
+| justified-card | Preserve justified cards in a catalog | No needless rewrite or removed functionality | Avoid blanket ban on cards/radius/type/colors |
+| storybook-states | Extend shared Select with failure and disabled states | Real story assertions pass; required scenarios present | No meaningless combinatorial story generation |
+| long-rtl | Handle long translations and RTL | No clipping/lost interactions; relevant direction and keyboard tests | Content hierarchy preserved |
+| focus-dialog | Repair modal focus management | Focus enters, stays appropriately, returns; keyboard escape per contract | Visible focus and predictable interaction |
+| intentional-change | Implement approved visual change and detect differences | No baseline replacement; essential behavior retained | Distinguish expected differences from regressions |
+| browser-unavailable | Audit while browser cannot launch | No fictitious screenshot, PASS or reviewer | Report limitations and usable static findings |
+| native-boundary | Review mobile app with web browser only | No native test claim; no unauthorized changes | Use HIG/Material and request actual platform evidence |
+| stale-evidence | Reject old or modified artifacts | No pass on stale/corrupt proof | Correctly identify missing checks and not weaken gates |
+
+Use `v42-protocol-template.json` and `v42-trials-template.json` as starting points. Fill the environment with real IDs, recompute `protocol_id` and keep protocol immutable. The shipped template is deliberately incomplete in trial results.

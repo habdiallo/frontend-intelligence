@@ -1,0 +1,7 @@
+{
+  "schema": "4.3",
+  "stories": [
+    "components-button--default",
+    "components-button--disabled"
+  ]
+}

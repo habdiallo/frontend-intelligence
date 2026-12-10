@@ -1,0 +1,9 @@
+{
+  "verdict": "FAIL",
+  "missing": {
+    "Components/Button": [
+      "Disabled"
+    ]
+  },
+  "note": "Named story presence only; not render, behavior or accessibility coverage."
+}

@@ -1,0 +1,9 @@
+{
+  "entries": {
+    "components-examplebutton--default": {
+      "type": "story",
+      "name": "Default",
+      "title": "Components/ExampleButton"
+    }
+  }
+}

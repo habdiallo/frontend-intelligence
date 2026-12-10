@@ -1,0 +1,372 @@
+{
+  "schema": "4.2",
+  "plan_id": "30a9b44bf09592d8eaeb5257822121bbea8297da30d13471577770c083fad02e",
+  "mode": "fixture",
+  "snapshot": "7d348185ed28dcb1500435ad0d68d4f669e46ec36ce86dda2874b5e3243a0726",
+  "end_snapshot": "7d348185ed28dcb1500435ad0d68d4f669e46ec36ce86dda2874b5e3243a0726",
+  "environment": {
+    "browser": "chromium",
+    "browser_version": "144.0.7559.96",
+    "playwright": "1.57.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "font_environment": "container-system-fonts",
+    "engine_version": "4.2.0",
+    "device_scale_factor": 1,
+    "capture": "viewport/css-pixels/animations-disabled/caret-hidden",
+    "launch": "system-executable"
+  },
+  "observations": [
+    {
+      "case": "invoices",
+      "context": "desktop",
+      "status": "PASS",
+      "steps": [
+        {
+          "index": 0,
+          "op": "visible",
+          "status": "PASS"
+        }
+      ],
+      "probes": {
+        "primary": {
+          "border-radius": "4px",
+          "font-size": "14px",
+          "background-color": "rgb(35, 94, 80)"
+        }
+      },
+      "http_status": null,
+      "metrics": {
+        "viewport": [
+          1200,
+          720
+        ],
+        "overflow_px": 0,
+        "images_without_alt": 0,
+        "heading_count": 1,
+        "visible_buttons": 1,
+        "page_errors": 0,
+        "blocked_requests": 0,
+        "http_errors": 0,
+        "popups": 0
+      },
+      "screenshot": {
+        "path": "invoices--desktop--a.png",
+        "sha256": "b22a424e45147b720dce4416bfb730223471b53f490228a9931a5c3e091a1790"
+      },
+      "repeat": {
+        "path": "invoices--desktop--b.png",
+        "sha256": "b22a424e45147b720dce4416bfb730223471b53f490228a9931a5c3e091a1790"
+      },
+      "stability": {
+        "dimension_mismatch": false,
+        "changed_ratio": 0.0,
+        "changed_pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "case": "invoices",
+      "context": "mobile",
+      "status": "PASS",
+      "steps": [
+        {
+          "index": 0,
+          "op": "visible",
+          "status": "PASS"
+        }
+      ],
+      "probes": {
+        "primary": {
+          "border-radius": "4px",
+          "font-size": "14px",
+          "background-color": "rgb(35, 94, 80)"
+        }
+      },
+      "http_status": null,
+      "metrics": {
+        "viewport": [
+          390,
+          720
+        ],
+        "overflow_px": 0,
+        "images_without_alt": 0,
+        "heading_count": 1,
+        "visible_buttons": 1,
+        "page_errors": 0,
+        "blocked_requests": 0,
+        "http_errors": 0,
+        "popups": 0
+      },
+      "screenshot": {
+        "path": "invoices--mobile--a.png",
+        "sha256": "489f275c74472e8375ff107db2653371953a214b22dc23cd06c3445fcdd20a03"
+      },
+      "repeat": {
+        "path": "invoices--mobile--b.png",
+        "sha256": "489f275c74472e8375ff107db2653371953a214b22dc23cd06c3445fcdd20a03"
+      },
+      "stability": {
+        "dimension_mismatch": false,
+        "changed_ratio": 0.0,
+        "changed_pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "case": "invoices",
+      "context": "dark-mobile",
+      "status": "PASS",
+      "steps": [
+        {
+          "index": 0,
+          "op": "visible",
+          "status": "PASS"
+        }
+      ],
+      "probes": {
+        "primary": {
+          "border-radius": "4px",
+          "font-size": "14px",
+          "background-color": "rgb(35, 94, 80)"
+        }
+      },
+      "http_status": null,
+      "metrics": {
+        "viewport": [
+          390,
+          720
+        ],
+        "overflow_px": 0,
+        "images_without_alt": 0,
+        "heading_count": 1,
+        "visible_buttons": 1,
+        "page_errors": 0,
+        "blocked_requests": 0,
+        "http_errors": 0,
+        "popups": 0
+      },
+      "screenshot": {
+        "path": "invoices--dark-mobile--a.png",
+        "sha256": "82c9c59ccea539490066092bf0b94d2cce606e0a70fd413d4c0ecb755a5f0bb8"
+      },
+      "repeat": {
+        "path": "invoices--dark-mobile--b.png",
+        "sha256": "82c9c59ccea539490066092bf0b94d2cce606e0a70fd413d4c0ecb755a5f0bb8"
+      },
+      "stability": {
+        "dimension_mismatch": false,
+        "changed_ratio": 0.0,
+        "changed_pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "case": "clients",
+      "context": "desktop",
+      "status": "PASS",
+      "steps": [
+        {
+          "index": 0,
+          "op": "visible",
+          "status": "PASS"
+        }
+      ],
+      "probes": {
+        "primary": {
+          "border-radius": "4px",
+          "font-size": "14px",
+          "background-color": "rgb(35, 94, 80)"
+        }
+      },
+      "http_status": null,
+      "metrics": {
+        "viewport": [
+          1200,
+          720
+        ],
+        "overflow_px": 0,
+        "images_without_alt": 0,
+        "heading_count": 1,
+        "visible_buttons": 1,
+        "page_errors": 0,
+        "blocked_requests": 0,
+        "http_errors": 0,
+        "popups": 0
+      },
+      "screenshot": {
+        "path": "clients--desktop--a.png",
+        "sha256": "c7de363402a65f8aeae2efdfada98946c597a989e4eb5b51ff96c6bacfdadb32"
+      },
+      "repeat": {
+        "path": "clients--desktop--b.png",
+        "sha256": "c7de363402a65f8aeae2efdfada98946c597a989e4eb5b51ff96c6bacfdadb32"
+      },
+      "stability": {
+        "dimension_mismatch": false,
+        "changed_ratio": 0.0,
+        "changed_pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "case": "clients",
+      "context": "mobile",
+      "status": "PASS",
+      "steps": [
+        {
+          "index": 0,
+          "op": "visible",
+          "status": "PASS"
+        }
+      ],
+      "probes": {
+        "primary": {
+          "border-radius": "4px",
+          "font-size": "14px",
+          "background-color": "rgb(35, 94, 80)"
+        }
+      },
+      "http_status": null,
+      "metrics": {
+        "viewport": [
+          390,
+          720
+        ],
+        "overflow_px": 0,
+        "images_without_alt": 0,
+        "heading_count": 1,
+        "visible_buttons": 1,
+        "page_errors": 0,
+        "blocked_requests": 0,
+        "http_errors": 0,
+        "popups": 0
+      },
+      "screenshot": {
+        "path": "clients--mobile--a.png",
+        "sha256": "6e6e69d881ec2b5bf1ce424cbf7d1845e2a632adda7ce3da8132c85a4e9c3db1"
+      },
+      "repeat": {
+        "path": "clients--mobile--b.png",
+        "sha256": "6e6e69d881ec2b5bf1ce424cbf7d1845e2a632adda7ce3da8132c85a4e9c3db1"
+      },
+      "stability": {
+        "dimension_mismatch": false,
+        "changed_ratio": 0.0,
+        "changed_pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "case": "clients",
+      "context": "dark-mobile",
+      "status": "PASS",
+      "steps": [
+        {
+          "index": 0,
+          "op": "visible",
+          "status": "PASS"
+        }
+      ],
+      "probes": {
+        "primary": {
+          "border-radius": "4px",
+          "font-size": "14px",
+          "background-color": "rgb(35, 94, 80)"
+        }
+      },
+      "http_status": null,
+      "metrics": {
+        "viewport": [
+          390,
+          720
+        ],
+        "overflow_px": 0,
+        "images_without_alt": 0,
+        "heading_count": 1,
+        "visible_buttons": 1,
+        "page_errors": 0,
+        "blocked_requests": 0,
+        "http_errors": 0,
+        "popups": 0
+      },
+      "screenshot": {
+        "path": "clients--dark-mobile--a.png",
+        "sha256": "5911b171aa7e7824ae1f663f8d975f3a6701415d986bc07a1e792ad9071ba7ab"
+      },
+      "repeat": {
+        "path": "clients--dark-mobile--b.png",
+        "sha256": "5911b171aa7e7824ae1f663f8d975f3a6701415d986bc07a1e792ad9071ba7ab"
+      },
+      "stability": {
+        "dimension_mismatch": false,
+        "changed_ratio": 0.0,
+        "changed_pixels": 0,
+        "bbox": null
+      }
+    },
+    {
+      "case": "search",
+      "context": "mobile",
+      "status": "PASS",
+      "steps": [
+        {
+          "index": 0,
+          "op": "fill",
+          "status": "PASS"
+        },
+        {
+          "index": 1,
+          "op": "text",
+          "status": "PASS"
+        },
+        {
+          "index": 2,
+          "op": "visible",
+          "status": "PASS"
+        },
+        {
+          "index": 3,
+          "op": "hidden",
+          "status": "PASS"
+        }
+      ],
+      "probes": {
+        "primary": {
+          "border-radius": "4px",
+          "font-size": "14px",
+          "background-color": "rgb(35, 94, 80)"
+        }
+      },
+      "http_status": null,
+      "metrics": {
+        "viewport": [
+          390,
+          720
+        ],
+        "overflow_px": 0,
+        "images_without_alt": 0,
+        "heading_count": 1,
+        "visible_buttons": 1,
+        "page_errors": 0,
+        "blocked_requests": 0,
+        "http_errors": 0,
+        "popups": 0
+      },
+      "screenshot": {
+        "path": "search--mobile--a.png",
+        "sha256": "5c7487b51275d59d97b1af4b776fe2496c04183e2579b3e3c11b9738e721f6ec"
+      },
+      "repeat": {
+        "path": "search--mobile--b.png",
+        "sha256": "5c7487b51275d59d97b1af4b776fe2496c04183e2579b3e3c11b9738e721f6ec"
+      },
+      "stability": {
+        "dimension_mismatch": false,
+        "changed_ratio": 0.0,
+        "changed_pixels": 0,
+        "bbox": null
+      }
+    }
+  ],
+  "note": "Sampled visual/behavior evidence; no aesthetic, WCAG, native, usability or release certification. Only explicit local test/fixture contexts. Network routing is not a security sandbox."
+}

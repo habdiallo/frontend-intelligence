@@ -1,0 +1,173 @@
+{
+  "schema": "4.2",
+  "mode": "runtime",
+  "contexts": [
+    {
+      "id": "mobile-light",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "locale": "fr-FR",
+      "touch": true,
+      "motion": "reduce"
+    },
+    {
+      "id": "mobile-dark",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "locale": "fr-FR",
+      "touch": true,
+      "motion": "reduce"
+    },
+    {
+      "id": "desktop-light",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "locale": "fr-FR",
+      "touch": false,
+      "motion": "reduce"
+    },
+    {
+      "id": "desktop-dark",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "locale": "fr-FR",
+      "touch": false,
+      "motion": "reduce"
+    }
+  ],
+  "cases": [
+    {
+      "id": "settings",
+      "screen": "Paramètres",
+      "state": "default",
+      "path": "/settings",
+      "contexts": [
+        "mobile-light",
+        "mobile-dark",
+        "desktop-light",
+        "desktop-dark"
+      ],
+      "ready": {
+        "by": "testid",
+        "value": "primary-action"
+      },
+      "steps": [
+        {
+          "op": "visible",
+          "target": {
+            "by": "testid",
+            "value": "primary-action"
+          }
+        }
+      ],
+      "probes": [
+        {
+          "id": "primary",
+          "target": {
+            "by": "testid",
+            "value": "primary-action"
+          },
+          "properties": [
+            "color",
+            "background-color",
+            "font-size",
+            "font-weight"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "button-default",
+      "screen": "Button default",
+      "state": "default",
+      "path": "/iframe.html?id=components-button--default&viewMode=story",
+      "contexts": [
+        "mobile-light",
+        "mobile-dark",
+        "desktop-light",
+        "desktop-dark"
+      ],
+      "ready": {
+        "by": "testid",
+        "value": "primary-action"
+      },
+      "steps": [
+        {
+          "op": "visible",
+          "target": {
+            "by": "testid",
+            "value": "primary-action"
+          }
+        }
+      ],
+      "probes": [
+        {
+          "id": "primary",
+          "target": {
+            "by": "testid",
+            "value": "primary-action"
+          },
+          "properties": [
+            "color",
+            "background-color",
+            "font-size",
+            "font-weight"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "button-disabled",
+      "screen": "Button disabled",
+      "state": "disabled",
+      "path": "/iframe.html?id=components-button--disabled&viewMode=story",
+      "contexts": [
+        "mobile-light",
+        "mobile-dark",
+        "desktop-light",
+        "desktop-dark"
+      ],
+      "ready": {
+        "by": "testid",
+        "value": "primary-action"
+      },
+      "steps": [
+        {
+          "op": "visible",
+          "target": {
+            "by": "testid",
+            "value": "primary-action"
+          }
+        }
+      ],
+      "probes": [
+        {
+          "id": "primary",
+          "target": {
+            "by": "testid",
+            "value": "primary-action"
+          },
+          "properties": [
+            "color",
+            "background-color",
+            "font-size",
+            "font-weight"
+          ]
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "pixel_delta": 0,
+    "max_changed_ratio": 0,
+    "stability_ratio": 0,
+    "max_overflow_px": 0,
+    "timeout_ms": 5000,
+    "fail_on_page_errors": true
+  },
+  "consistency": []
+}

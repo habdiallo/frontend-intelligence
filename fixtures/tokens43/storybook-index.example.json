@@ -1,0 +1,12 @@
+{
+  "entries": {
+    "components-button--default": {
+      "id": "components-button--default",
+      "type": "story"
+    },
+    "components-button--disabled": {
+      "id": "components-button--disabled",
+      "type": "story"
+    }
+  }
+}

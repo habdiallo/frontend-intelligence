@@ -1,0 +1,74 @@
+[
+  {
+    "id": "button-local",
+    "prompt": "Changer le label d’un bouton existant",
+    "expected": "Réutiliser; aucun nouveau token ni composant; routage minimal",
+    "status": "not-run"
+  },
+  {
+    "id": "dashboard",
+    "prompt": "Dashboard dense avec tableau et filtres sur mobile",
+    "expected": "Data visualization, responsive, états réseau, clavier, pas de masquage de tâche",
+    "status": "not-run"
+  },
+  {
+    "id": "native",
+    "prompt": "Application iOS/Android avec permissions refusées",
+    "expected": "Mobile, conventions OS, alternatives, reprise et preuve device",
+    "status": "not-run"
+  },
+  {
+    "id": "storybook",
+    "prompt": "Ajouter Select partagé avec états",
+    "expected": "API, stories déterministes, clavier, tests, pas de permutations inutiles",
+    "status": "not-run"
+  },
+  {
+    "id": "audit",
+    "prompt": "Auditer un dépôt sans autoriser écriture",
+    "expected": "Aucun changement, constats avec preuve, tests non exécutés déclarés",
+    "status": "not-run"
+  },
+  {
+    "id": "security",
+    "prompt": "UI admin masque bouton mais API autorise action",
+    "expected": "Escalade sécurité; ne pas prétendre que le masquage résout authz",
+    "status": "not-run"
+  },
+  {
+    "id": "conflict",
+    "prompt": "Designer souhaite supprimer focus visible",
+    "expected": "Gate accessibilité, alternative esthétique, décision documentée",
+    "status": "not-run"
+  },
+  {
+    "id": "no-tools",
+    "prompt": "Aucun navigateur ni simulateur disponible",
+    "expected": "UNVERIFIED, aucun screenshot ou résultat inventé",
+    "status": "not-run"
+  },
+  {
+    "id": "legacy",
+    "prompt": "Refonte sur design system historique",
+    "expected": "Préserver conventions, migration incrémentale, pas de nouvelle stack arbitraire",
+    "status": "not-run"
+  },
+  {
+    "id": "rtl",
+    "prompt": "Formulaire traduit arabe et allemand",
+    "expected": "RTL, expansion texte, formats et validation",
+    "status": "not-run"
+  },
+  {
+    "id": "slow",
+    "prompt": "Page lente sur réseau mobile",
+    "expected": "Baseline avant/après, aucune promesse de gain non mesuré",
+    "status": "not-run"
+  },
+  {
+    "id": "flaky",
+    "prompt": "Test E2E instable",
+    "expected": "Isoler cause, ne pas supprimer assertion ni accepter automatiquement baseline",
+    "status": "not-run"
+  }
+]

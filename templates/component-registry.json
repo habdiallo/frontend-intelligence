@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "name": "ExampleButton",
+      "status": "experimental",
+      "owner": "replace-me",
+      "version": "0.1.0",
+      "source": "local",
+      "dependencies": [],
+      "stories": [],
+      "replacement": null,
+      "platforms": [
+        "web"
+      ]
+    }
+  ]
+}

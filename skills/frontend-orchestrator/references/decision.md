@@ -1,0 +1,2 @@
+# Contrat de décision
+Une décision a un propriétaire unique, un scope, un contexte de version, un objectif utilisateur, des contraintes et des alternatives (inclure statu quo si pertinent). Séparer faits, hypothèses et préférences. Consigner preuve, impact, réversibilité, coût, dépendances, critères de validation et rollback. En cas de conflit, sécurité et accessibilité applicable ne sont pas compensables; escalader les compromis irréversibles au responsable humain. Le reviewer ne peut pas approuver son propre travail.

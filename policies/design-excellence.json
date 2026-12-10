@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "criteria": {
+    "user-fit": {
+      "question": "La composition sert-elle la tâche et les données de l’utilisateur ?",
+      "kind": "document",
+      "scope": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "visual-hierarchy": {
+      "question": "L’ordre visuel exprime-t-il les priorités métier ?",
+      "kind": "render",
+      "scope": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "composition": {
+      "question": "Groupements, alignements, rythme, surfaces et densité sont-ils intentionnels ?",
+      "kind": "render",
+      "scope": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "visual-identity": {
+      "question": "Les choix graphiques respectent-ils marque et contexte sans recette arbitraire ?",
+      "kind": "render",
+      "scope": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "typography-content": {
+      "question": "Texte, chiffres, labels et langues restent-ils lisibles et utiles ?",
+      "kind": "render",
+      "scope": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "design-craft": {
+      "question": "Les détails, icônes, finitions et états visibles sont-ils cohérents ?",
+      "kind": "render",
+      "scope": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "interaction-states": {
+      "question": "Feedback, erreurs, clavier/tactile, récupération et mouvements fonctionnent-ils ?",
+      "kind": "interaction",
+      "scope": [
+        "flow",
+        "system"
+      ]
+    },
+    "experience-continuity": {
+      "question": "Les transitions et interruptions préservent-elles état, cohérence et contrôle ?",
+      "kind": "interaction",
+      "scope": [
+        "flow",
+        "system"
+      ]
+    },
+    "platform-adaptation": {
+      "question": "Les variantes compactes/larges et natives utiles conservent-elles la tâche ?",
+      "kind": "render",
+      "scope": [
+        "flow",
+        "system"
+      ]
+    },
+    "cognitive-ergonomics": {
+      "question": "Le parcours réduit-il la charge cognitive sans masquer les éléments essentiels ?",
+      "kind": "document",
+      "scope": [
+        "flow",
+        "system"
+      ]
+    },
+    "accessible-design": {
+      "question": "La conception et le rendu soutiennent-ils les critères d’accessibilité applicables ?",
+      "kind": "measurement",
+      "scope": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "system-continuity": {
+      "question": "Les décisions se traduisent-elles en tokens, composants, contrats et migrations cohérents ?",
+      "kind": "document",
+      "scope": [
+        "system"
+      ]
+    }
+  },
+  "signals": {
+    "cardification": {
+      "risk": "Cartes répétées ou imbriquées sans groupe métier réel",
+      "valid_when": "Cartes pour comparer produits ou objets autonomes",
+      "alternative": "Liste, sections, grille sans conteneurs",
+      "inspect": "Compter niveaux de surface; tester la tâche et les regroupements",
+      "scopes": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "generic-palette": {
+      "risk": "Couleurs et accents choisis par habitude plutôt que par marque ou sémantique",
+      "valid_when": "Palette courante cohérente avec l’identité",
+      "alternative": "Palette issue du brief, rôles sémantiques",
+      "inspect": "Comparer rôles, contraste, marque et contexte",
+      "scopes": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "decorative-gradient": {
+      "risk": "Dégradés ou effets lumineux qui concurrencent contenu ou actions",
+      "valid_when": "Identité, visualisation ou surface expressive justifiée",
+      "alternative": "Surface neutre ou accent limité",
+      "inspect": "Inspecter hiérarchie et lisibilité dans tous thèmes",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "glass-overuse": {
+      "risk": "Transparence et flou nuisant à la lisibilité ou surchargeant les surfaces",
+      "valid_when": "Superposition native ou contenu visible pertinent",
+      "alternative": "Surfaces opaques, séparateurs ou profondeur mesurée",
+      "inspect": "Tester contenu sous-jacent et contraste",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "radius-uniform": {
+      "risk": "Arrondis identiques ou excessifs pour toutes les échelles",
+      "valid_when": "Système de marque cohérent avec exceptions explicites",
+      "alternative": "Rôles et échelle selon composant/surface",
+      "inspect": "Comparer boutons, champs, panneaux et conteneurs",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "shadow-overuse": {
+      "risk": "Élévation généralisée qui brouille profondeur ou hiérarchie",
+      "valid_when": "Élévation signifiant modalité ou superposition",
+      "alternative": "Séparateurs, espaces, fond ou élévation sémantique",
+      "inspect": "Vérifier hiérarchie, état modal et contraste",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "arbitrary-spacing": {
+      "risk": "Espacements et alignements incohérents sans raison",
+      "valid_when": "Correction optique ou marge native nécessaire",
+      "alternative": "Échelle de spacing et axes partagés",
+      "inspect": "Comparer répétitions et contenus longs",
+      "scopes": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "generic-typography": {
+      "risk": "Hiérarchie faible ou police tendance sans rapport au contenu",
+      "valid_when": "Police système ou répandue adaptée et lisible",
+      "alternative": "Rôles typographiques et choix motivés",
+      "inspect": "Vérifier chiffres, langues, fallback et agrandissement",
+      "scopes": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "badge-noise": {
+      "risk": "Pastilles et badges décoratifs ou redondants",
+      "valid_when": "Statuts ou compteurs utiles et accessibles",
+      "alternative": "Texte, indicateur ciblé ou absence de badge",
+      "inspect": "Vérifier que chaque badge change la décision",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "icon-noise": {
+      "risk": "Icônes décoratives ou incohérentes, actions ambiguës",
+      "valid_when": "Icônes familières pour repérage ou action avec nom",
+      "alternative": "Texte, icône cohérente ou suppression",
+      "inspect": "Vérifier noms accessibles, tailles et sens",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "motion-noise": {
+      "risk": "Animations répétées qui ralentissent l’accès ou perturbent",
+      "valid_when": "Transition informative, feedback, identité maîtrisée",
+      "alternative": "Mouvement limité ou alternative immédiate",
+      "inspect": "Tester reduced motion et interaction répétée",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "generic-dashboard": {
+      "risk": "KPI et graphiques interchangeables sans décision métier",
+      "valid_when": "Indicateurs reliés à des actions ou objectifs réels",
+      "alternative": "Tableau de travail, exceptions, tâches et tendances utiles",
+      "inspect": "Relier chaque métrique à question et action",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "generic-navigation": {
+      "risk": "Sidebar ou navigation copiée indépendamment du modèle mental",
+      "valid_when": "Navigation latérale utile pour sections nombreuses",
+      "alternative": "Onglets, list-detail, barre native, recherche",
+      "inspect": "Tester accès, retour, repérage, compact",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "action-hierarchy": {
+      "risk": "Actions concurrentes de même emphase sans justification",
+      "valid_when": "Actions équivalentes dans un choix symétrique",
+      "alternative": "Priorité claire, secondaire, destructif contextuel",
+      "inspect": "Demander quelle action réalise la tâche et tester",
+      "scopes": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "overexplaining": {
+      "risk": "Instructions redondantes ou titres répétés à la place de signifiants",
+      "valid_when": "Aide indispensable à un processus complexe",
+      "alternative": "Libellés précis, aide contextuelle et exemples",
+      "inspect": "Vérifier compréhension sans tutoriel artificiel",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "generic-copy": {
+      "risk": "Promesses marketing vagues, texte interchangeable ou faux avis",
+      "valid_when": "Langage expressif compatible avec marque et fonction",
+      "alternative": "Vocabulaire métier, contenu concret et véridique",
+      "inspect": "Lire les messages avec données réelles",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "happy-path-only": {
+      "risk": "Données parfaites, absence de vide, erreurs ou cas limites",
+      "valid_when": "Démonstration explicitement limitée, non validation",
+      "alternative": "Fixtures représentatives et états de récupération",
+      "inspect": "Exercer vide, dense, erreur, délai, droits",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "responsive-stacking": {
+      "risk": "Empilement automatique ou masquage d’actions essentielles",
+      "valid_when": "Colonne unique réellement adaptée à la tâche",
+      "alternative": "Navigation adaptative, panes, priorisation",
+      "inspect": "Comparer compact/large avec même tâche et état",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "density-mismatch": {
+      "risk": "Densité trop élevée ou trop faible pour contexte et modalité",
+      "valid_when": "Densité assumée avec cibles et agrandissement adéquats",
+      "alternative": "Échelle compact/confort et layout contextuel",
+      "inspect": "Tester fréquence, tactile, texte long",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "screen-islands": {
+      "risk": "Écrans cohérents isolément mais incohérents en parcours",
+      "valid_when": "Variation native ou contexte justifié",
+      "alternative": "Contrats partagés de navigation, libellés, état",
+      "inspect": "Exercer transitions, retour et interruption",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "template-eyebrows": {
+      "risk": "Sur-titres capitalisés et numéros qui ne codent rien",
+      "valid_when": "Étapes ou classification éditoriale réelle",
+      "alternative": "Titres informatifs et structure sémantique",
+      "inspect": "Retirer temporairement et examiner le sens perdu",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "template-style-swap": {
+      "risk": "Substituer une esthétique à une autre (crème/serif, noir/fluo, etc.) sans brief",
+      "valid_when": "Style expressif réellement lié au produit",
+      "alternative": "Explorer structures et identités propres au métier",
+      "inspect": "Comparer alternatives avec contenu identique",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "decorative-structure": {
+      "risk": "Filets, index, flèches ou chrome de template partout",
+      "valid_when": "Structure porteuse de sens, progression, navigation",
+      "alternative": "Hiérarchie spatiale ou signifiant explicite",
+      "inspect": "Demander ce que chaque élément communique",
+      "scopes": [
+        "flow",
+        "system"
+      ]
+    },
+    "fake-controls": {
+      "risk": "Boutons sans action, filtres factices, chiffres ou promesses inventés",
+      "valid_when": "Prototype clairement étiqueté, jamais présenté comme produit final",
+      "alternative": "Implémenter ou retirer; fixtures marquées",
+      "inspect": "Tester actions et distinguer données réelles/synthétiques",
+      "scopes": [
+        "local",
+        "flow",
+        "system"
+      ]
+    },
+    "accessibility-for-style": {
+      "risk": "Contraste, focus, cibles ou motion sacrifiés à l’esthétique",
+      "valid_when": "Aucune exception esthétique aux exigences applicables",
+      "alternative": "Adapter style, contraste, focus, hit-area",
+      "inspect": "Vérifier avec clavier, contrastes et AT selon périmètre",
+      "scopes": [
+        "local",
+        "flow",
+        "system"
+      ]
+    }
+  },
+  "skills": {
+    "local": [
+      "design-excellence",
+      "anti-ai-aesthetics",
+      "visual-composition",
+      "design-craft",
+      "design-critique"
+    ],
+    "flow": [
+      "design-excellence",
+      "anti-ai-aesthetics",
+      "art-direction",
+      "visual-composition",
+      "typography-craft",
+      "spatial-design",
+      "interaction-design",
+      "cognitive-ergonomics",
+      "design-craft",
+      "product-design-patterns",
+      "design-critique",
+      "experience-continuity"
+    ],
+    "system": [
+      "design-excellence",
+      "anti-ai-aesthetics",
+      "art-direction",
+      "visual-composition",
+      "typography-craft",
+      "spatial-design",
+      "interaction-design",
+      "cognitive-ergonomics",
+      "design-craft",
+      "product-design-patterns",
+      "design-critique",
+      "experience-continuity"
+    ]
+  }
+}

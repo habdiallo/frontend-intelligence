@@ -1,0 +1,2 @@
+# Python 3.10+; CSS syntax parser. TypeScript compiler API separately installed in trusted toolchain.
+tinycss2==1.5.1

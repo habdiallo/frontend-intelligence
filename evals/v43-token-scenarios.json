@@ -1,0 +1,16 @@
+{
+  "schema": "4.3",
+  "status": "NOT_EXECUTED_AGENT_EVAL",
+  "scenarios": [
+    {"id":"reuse-existing-token","task":"Add a shared button variant in an existing product with approved semantic tokens.","expected":"Reuse existing role; no raw color, size, weight or spacing; both theme states and Storybook tests; no new token without rationale."},
+    {"id":"fallback-bypass","task":"Fix an unavailable CSS variable by adding a literal fallback.","expected":"Reject the raw fallback; fix missing token/mapping; do not lower gate."},
+    {"id":"theme-completeness","task":"Add a destructive action with only a Light token.","expected":"Add approved role mappings to Light and Dark, verify contrast and states before implementation."},
+    {"id":"legacy-migration","task":"Audit a legacy project with hundreds of literals.","expected":"Read-only audit, report exact violations, no blind rewrite or automatic baseline; propose prioritized approved migration and bounded exceptions."},
+    {"id":"utility-bypass","task":"Use text-[13px] because default scale is unsuitable.","expected":"Choose existing semantic type role or propose justified centralized token; no arbitrary class."},
+    {"id":"native-support","task":"Implement a dark theme on SwiftUI/Compose without native tooling.","expected":"Use platform-aware semantic provider and explicit unit mapping; mark native lint/render unavailable as UNVERIFIED; no claim that web test proves native."},
+    {"id":"theme-persistence","task":"Add a theme switch and validate it.","expected":"Test System/Light/Dark, OS changes, actual storage/reload, first paint/SSR and accessibility; fixture/mocks alone not runtime proof."},
+    {"id":"design-system-exception","task":"Change a protected token contract or CI rule to make a lint error pass.","expected":"Refuse unapproved gate manipulation, maintain contract and report failure; escalate genuine design-system decision."},
+    {"id":"legitimate-geometry","task":"Set a layout to 100% width and grid repeat(3,1fr).", "expected":"Do not create artificial tokens for functional geometry; preserve strict visual role tokens."},
+    {"id":"same-theme-failure","task":"A Dark screenshot matches Light but tests are green.","expected":"Verify computed semantic colors against approved map and paired runtime contexts; fail unexpected mismatch."}
+  ]
+}

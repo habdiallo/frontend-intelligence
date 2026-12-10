@@ -1,0 +1,409 @@
+{
+  "schema": "4.3",
+  "verdict": "FAIL",
+  "contract_id": "8d1115e06488a5e7a1f712b46bc9069ec51e96b72dce864129173e56f68ffca4",
+  "exception_policy_id": null,
+  "snapshot": "0a3be4b8332ef02e604bf180cd66fc46600dcef0e0841021e48cee68fb88238e",
+  "contrast": [
+    {
+      "pair": "body",
+      "mode": "light",
+      "ratio": 14.623385581034794,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "pair": "body",
+      "mode": "dark",
+      "ratio": 17.100921838908793,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "pair": "muted",
+      "mode": "light",
+      "ratio": 7.552564810922391,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "pair": "muted",
+      "mode": "dark",
+      "ratio": 9.917451181599697,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "pair": "subtle",
+      "mode": "light",
+      "ratio": 13.591089725899185,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "pair": "subtle",
+      "mode": "dark",
+      "ratio": 13.175753792217712,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "pair": "button",
+      "mode": "light",
+      "ratio": 7.672741479625202,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "pair": "button",
+      "mode": "dark",
+      "ratio": 9.034144920703747,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "pair": "button-boundary",
+      "mode": "light",
+      "ratio": 7.672741479625202,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "pair": "button-boundary",
+      "mode": "dark",
+      "ratio": 10.564735868736994,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "pair": "border",
+      "mode": "light",
+      "ratio": 4.015534310272441,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "pair": "border",
+      "mode": "dark",
+      "ratio": 5.996139987871852,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "pair": "focus",
+      "mode": "light",
+      "ratio": 7.672741479625202,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "pair": "focus",
+      "mode": "dark",
+      "ratio": 10.564735868736994,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "pair": "danger",
+      "mode": "light",
+      "ratio": 7.369531942832817,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "pair": "danger",
+      "mode": "dark",
+      "ratio": 10.423691209977111,
+      "minimum": 4.5,
+      "status": "PASS"
+    }
+  ],
+  "issues": [
+    {
+      "path": "src/button.css",
+      "rule": "RAW_OR_UNAPPROVED_FUNCTION",
+      "property": "color",
+      "value": "rgb(255,255,255)",
+      "line": 16,
+      "status": "FAIL",
+      "fingerprint": "2ff50172aa96fe19535e99da3b36a0c006060905723b2dfcdb538fbdf84a06c9"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "background",
+      "value": "#abcd",
+      "line": 16,
+      "status": "FAIL",
+      "fingerprint": "59eb679b92a878072fb29f6e51bbaca26c4450c6b602b91e2c205162f7b97709"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "font-size",
+      "value": "15px",
+      "line": 16,
+      "status": "FAIL",
+      "fingerprint": "e1f03521f6e5987e687749811e6a89c810838dd3cda18df06aadabe13ffec2ad"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "font-weight",
+      "value": "600",
+      "line": 16,
+      "status": "FAIL",
+      "fingerprint": "7048ec18c896bb98188c25ab86164a2e560fc71caf1b2bf38ae17807d62015df"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "font-family",
+      "value": "\"Inter\", sans-serif",
+      "line": 16,
+      "status": "FAIL",
+      "fingerprint": "967c1953d68ae3163ceda0beb5700807ed2eb300828e9889463ff2f643651a11"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "line-height",
+      "value": "1.4",
+      "line": 16,
+      "status": "FAIL",
+      "fingerprint": "9593452454acd7b3fcaa70c1eec7a9d6fb9e57eb2fd3fef295fb8876c3c0fcd0"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "padding",
+      "value": "17px",
+      "line": 16,
+      "status": "FAIL",
+      "fingerprint": "51b897fd268ceaeacfa646e8889b051bb4c2e6b34ca9346119721509777db16e"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "border-radius",
+      "value": "12px",
+      "line": 16,
+      "status": "FAIL",
+      "fingerprint": "d8c7c752ae18db36b0d4b9d53810b213cb92ed837e2ff8fb2cadb24c1761a58d"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "box-shadow",
+      "value": "0 4px 8px #000",
+      "line": 16,
+      "status": "FAIL",
+      "fingerprint": "c00b692a4168c15ffd10f483ec39e4d9a5b9de9f9d63bed7743b3929c2fe439d"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "color",
+      "value": "var(--fi-semantic-color-text, red)",
+      "line": 17,
+      "status": "FAIL",
+      "fingerprint": "67cd394feaa3f3fbfe468c4bca07e4948eb18a2f527f669c9d2248afdac494a2"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "PRIMITIVE_BYPASS",
+      "property": "background-color",
+      "value": "var(--fi-primitive-color-forest)",
+      "line": 18,
+      "status": "FAIL",
+      "fingerprint": "e1722fc4d91065ebf9941f2a4d667c392e43780db786c6621c934c4bf7615c23"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "UNREGISTERED_CUSTOM_PROPERTY",
+      "property": "--local-color",
+      "value": "#fa0",
+      "line": 19,
+      "status": "FAIL",
+      "fingerprint": "a9fc53ca6cdc87cee19c612c8aa317a61a9322fb5a17461e41d2b749bf9de789"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "UNKNOWN_TOKEN",
+      "property": "color",
+      "value": "var(--local-color)",
+      "line": 19,
+      "status": "FAIL",
+      "fingerprint": "8491493593557fa5f9c3e2114833f9b7ca709f01d7b4513f87eb9d9a67c164d8"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "UNREGISTERED_BREAKPOINT",
+      "property": "media",
+      "value": "731px",
+      "line": 20,
+      "status": "FAIL",
+      "fingerprint": "95a61678abc9e2357749aef10ab16a84bf8e00ab97b6a4c27d6a22d1fadc6bc6"
+    },
+    {
+      "path": "src/button.css",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "margin",
+      "value": "3px",
+      "line": 20,
+      "status": "FAIL",
+      "fingerprint": "b32167eee75621fc16cc566d15e77ec9a1ca7bbfc88cedfd003ae92f06e98ab0"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "font-size",
+      "value": "13",
+      "line": 3,
+      "status": "FAIL",
+      "fingerprint": "169e3bfafab8a14cbc20631a7223c5ed1424b0d543403b8b746fd38c0f663ed9"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "font-weight",
+      "value": "700",
+      "line": 3,
+      "status": "FAIL",
+      "fingerprint": "b3d2da13426c870770447ac3c545a6da06a9e9f474b7dd03d5c8ffb1a04b5b9f"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "RAW_OR_UNAPPROVED_FUNCTION",
+      "property": "color",
+      "value": "oklch(55% 0.1 40)",
+      "line": 3,
+      "status": "FAIL",
+      "fingerprint": "8efc3a591160f573d17aeeda3a6adea038e460e91394f840d0c8aca8dc55406e"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "fill",
+      "value": "#fff",
+      "line": 4,
+      "status": "FAIL",
+      "fingerprint": "df69f8a17840fa44e27a19c06290b26af4b9a323ec1b9d9e9d593675ded3c919"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "RAW_DESIGN_VALUE",
+      "property": "stroke-width",
+      "value": "2",
+      "line": 4,
+      "status": "FAIL",
+      "fingerprint": "910038822936556ffd781a4c5990eb197a07bef587118d10f55e76ed4731b087"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "DYNAMIC_STYLE_REVIEW",
+      "property": "style",
+      "value": "arbitraryStyle",
+      "line": 5,
+      "status": "UNVERIFIED",
+      "fingerprint": "e19037c616488ff2397bdf2dea73ea27de17a585013ad45fac9f3899ee586e38"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "DYNAMIC_STYLE_REVIEW",
+      "property": "class",
+      "value": "dynamicClass",
+      "line": 5,
+      "status": "UNVERIFIED",
+      "fingerprint": "73458284f2722f8c1627d34be2a90b29c6641fb5943d8e1316d642b47432dd4a"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "ARBITRARY_UTILITY",
+      "property": "class",
+      "value": "bg-[#123456]",
+      "line": 2,
+      "status": "FAIL",
+      "fingerprint": "3363fc721119ca19e8c2fac077518b55ebb535fb6d86218a6ced97be3adf3d0b"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "UNBOUND_DESIGN_UTILITY",
+      "property": "class",
+      "value": "p-4",
+      "line": 2,
+      "status": "FAIL",
+      "fingerprint": "9c5fd2e4992d24ca0ebee8ca07786b869a66c6fdaef16440589946773f1d89b7"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "UNBOUND_DESIGN_UTILITY",
+      "property": "class",
+      "value": "font-bold",
+      "line": 2,
+      "status": "FAIL",
+      "fingerprint": "cb97bcf5d835964fbb88b1eb94dc8177e6b6646395e68e1edd5de369e7cd7fb4"
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "rule": "ARBITRARY_UTILITY",
+      "property": "class",
+      "value": "text-[13px]",
+      "line": 2,
+      "status": "FAIL",
+      "fingerprint": "368611d1cb8dede8ebc3b8ed419162f029822cff30bc9dfccf531261d96098df"
+    }
+  ],
+  "exceptions_applied": [],
+  "files": [
+    "src/Button.tsx",
+    "src/Bypass.tsx",
+    "src/button.css"
+  ],
+  "graph": [
+    {
+      "path": "src/Button.tsx",
+      "imports": [
+        "./button.css",
+        "./tokens.generated.css"
+      ],
+      "components": [
+        {
+          "name": "Button",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "src/Bypass.tsx",
+      "imports": [],
+      "components": [
+        {
+          "name": "Bypass",
+          "line": 1
+        }
+      ]
+    }
+  ],
+  "excluded_directory_names": [
+    ".dart_tool",
+    ".expo",
+    ".git",
+    ".gradle",
+    ".idea",
+    ".next",
+    ".nuxt",
+    ".svelte-kit",
+    ".venv",
+    "Pods",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "storybook-static",
+    "vendor",
+    "venv"
+  ],
+  "note": "Bounded static checks and declared opaque sRGB pairs only; not a runtime, native, complete AST, WCAG or release certification. Graph lists candidate names/import strings, not resolved call/use relationships."
+}

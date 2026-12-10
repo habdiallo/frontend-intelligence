@@ -1,0 +1,6 @@
+{
+  "verdict": "REFERENCE_CHECK_PASS",
+  "errors": [],
+  "mapped_entries": 1,
+  "note": "Offline reference integrity only. Figma export truth, code behavior, token/variant equivalence and live synchronization are not verified."
+}

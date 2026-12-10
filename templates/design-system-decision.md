@@ -1,0 +1,11 @@
+# Design system decision
+- Product/user task and evidence:
+- Existing brand/stack/system:
+- Primary profile and why:
+- Selected practices (source / adaptation / owner / acceptance test):
+- Rejected alternatives and why:
+- Token/theme/platform mapping:
+- Component API and lifecycle:
+- Accessibility, responsive and UX risks:
+- Migration and rollback:
+- Verified evidence / unverified checks:

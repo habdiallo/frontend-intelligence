@@ -1,0 +1,20 @@
+.button {
+  color: var(--fi-component-button-text);
+  background-color: var(--fi-component-button-background);
+  font-family: var(--fi-semantic-font-ui);
+  line-height: var(--fi-semantic-line-height-body);
+  border: var(--fi-semantic-border-width) solid var(--fi-semantic-color-action);
+  padding: var(--fi-semantic-space-small) var(--fi-semantic-space-medium);
+  border-radius: var(--fi-semantic-radius-control);
+  transition: background-color var(--fi-semantic-motion-fast) var(--fi-semantic-motion-standard);
+  width: 100%;
+}
+.button:focus-visible { outline: var(--fi-semantic-border-focus) solid var(--fi-semantic-color-focus); }
+@media (min-width: 48rem) { .button { width: auto; } }
+@media (forced-colors: active) { .button { color: ButtonText; border-color: ButtonText; } }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+.button { color: rgb(255,255,255); background: #abcd; font-size: 15px; font-weight: 600; font-family: "Inter", sans-serif; line-height: 1.4; padding: 17px; border-radius: 12px; box-shadow: 0 4px 8px #000; }
+.button:hover { color: var(--fi-semantic-color-text, red); }
+.button:active { background-color: var(--fi-primitive-color-forest); }
+.button { --local-color: #fa0; color: var(--local-color); }
+@media (min-width: 731px) { .button { margin: 3px; } }

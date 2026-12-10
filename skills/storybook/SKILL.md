@@ -1,0 +1,36 @@
+---
+name: storybook
+description: "Storybook et documentation. Utiliser pour stories, CSF, args, controls, MDX, decorators, fixtures, docs et catalogue. Ne pas activer pour une tâche sans lien avec ce périmètre."
+---
+# Storybook et documentation
+## Mandat
+Couverture documentaire et scénarios isolés; QA décide stratégie globale.
+## Procédure
+1. Lire le brief et les instructions du projet; identifier les preuves et les outils disponibles.
+2. Détecter version et renderer.
+3. inventorier stories et composants.
+4. documenter foundations, API, anatomie, usage.
+5. créer scénarios significatifs default, variants, states, composition, limites, thèmes.
+6. isoler providers et données.
+7. utiliser play si pertinent.
+8. exécuter build/tests disponibles.
+## Décisions et livrables
+Matrice composant/scénario, stories, documentation, preuves de build. Documenter alternatives si pertinentes, fichiers concernés et critères d’acceptation.
+## Limites
+Ne pas générer le produit cartésien des props, appeler des services réels, confondre stories et E2E ou imposer addon incompatible. Signaler les dépendances aux autres spécialistes à l’orchestrateur. Ne pas élargir le périmètre ni modifier des fichiers en mode audit.
+## Validation
+Vérifier déterminisme, noms, accessibilité, fixtures, cas limites, build et cohérence API/documentation. Déclarer PASS, FAIL, UNVERIFIED ou N/A pour chaque contrôle; joindre une preuve ou une justification. Lire [la référence de travail](references/method.md) pour les cas limites et le contrat de sortie.
+
+## Protocole V2
+Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
+
+## V4.1
+La Definition of Excellence V4.1 s’applique aux expériences visuelles; documenter états, densité, composition et comportements selon contrat. Les stories ne remplacent pas les parcours E2E.
+
+## V4.2
+Inspecter stories pertinentes par iframe local explicite et index réellement construit; présence, capture et interaction sont des contrôles distincts.
+Voir [protocole local](references/visual-engineering.md).
+
+## V4.3 Token Integrity
+Build per-state stories, actual Light/Dark toolbar/decorator, System/persistence when app supports; verify built index and paired actual probes with V4.3; presence only is not coverage.
+See [token integrity protocol](references/token-integrity.md).
