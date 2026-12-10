@@ -105,6 +105,10 @@ class CssTests(unittest.TestCase):
     def test_unknown_class(self):self.assertIn('UNKNOWN_CLASS',rules('<button class="unknown-class">OK</button>','html'))
     def test_utility_override(self):self.assertIn('REGISTERED_UTILITY_OVERRIDE',rules('.fi-label {font-size:var(--fi-semantic-font-size-body)}'))
     def test_comments_not_code(self):self.assertEqual(lint('/* color: #fff */ .a {width:100%}'),[])
+    def test_tailwind_theme_wildcard(self):
+        issues=lint('@theme { --breakpoint-*: initial; --color-primary: #123456; }')
+        self.assertIn('TAILWIND_THEME_REVIEW',{i['rule'] for i in issues})
+        self.assertNotIn('CSS_PARSE',{i['rule'] for i in issues})
 class ProjectTests(unittest.TestCase):
     def setUp(self):self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.c=contract();(self.root/'src').mkdir();self.css=self.root/self.c['generated_css'];self.css.write_text(compile_contract(self.c)['css']);(self.root/'src/ui.css').write_text('.button { color: var(--fi-semantic-color-text); }')
     def tearDown(self):self.tmp.cleanup()
@@ -150,6 +154,49 @@ class ProjectTests(unittest.TestCase):
         (self.root/'src/Foo.tsx').write_text('const Foo=()=> <div className={x ? "fi-label" : "bg-[#123456]"}/>;');self.assertEqual(self.run_check()['verdict'],'FAIL')
     def test_fixture_pair(self):
         self.assertEqual(check(FIX/'good',self.c,node_path=NODE_PATH)['verdict'],'STATIC_PASS');self.assertEqual(check(FIX/'bad',self.c,node_path=NODE_PATH)['verdict'],'FAIL')
+    def test_partial_contract_coverage(self):
+        (self.root/'src/ui.css').write_text('.button { color: var(--app-ink); }')
+        partial=check(self.root,self.c,node_path=NODE_PATH,partial_contract=True)
+        self.assertEqual(partial['verdict'],'UNVERIFIED')
+        self.assertEqual(partial['coverage_mode'],'partial')
+        self.assertEqual(partial['contract_coverage']['referenced_css_variables'],1)
+        self.assertEqual(partial['contract_coverage']['bound_referenced_variables'],0)
+        self.assertEqual(partial['contract_coverage']['unbound_referenced_variables'],1)
+        self.assertEqual(next(i['status'] for i in partial['issues'] if i['rule']=='UNKNOWN_TOKEN'),'UNVERIFIED')
+        complete=check(self.root,self.c,node_path=NODE_PATH)
+        self.assertEqual(complete['verdict'],'FAIL')
+        self.assertEqual(next(i['status'] for i in complete['issues'] if i['rule']=='UNKNOWN_TOKEN'),'FAIL')
+        (self.root/'src/ui.css').write_text('.button { color: #123456; }')
+        raw=check(self.root,self.c,node_path=NODE_PATH,partial_contract=True)
+        self.assertEqual(raw['verdict'],'FAIL')
+        self.assertIn('RAW_DESIGN_VALUE',{i['rule'] for i in raw['issues']})
+    def test_partial_generated_css_drift(self):
+        self.css.write_text(self.css.read_text()+'/* locally maintained mirror */')
+        partial=check(self.root,self.c,node_path=NODE_PATH,partial_contract=True)
+        self.assertEqual(partial['verdict'],'UNVERIFIED')
+        self.assertEqual(next(i['status'] for i in partial['issues'] if i['rule']=='GENERATED_TOKEN_DRIFT'),'UNVERIFIED')
+        self.assertEqual(self.run_check()['verdict'],'FAIL')
+    def test_tailwind_theme_coverage_counts(self):
+        (self.root/'src/ui.css').write_text('@theme { --breakpoint-*: initial; --color-primary: #123456; }')
+        report=check(self.root,self.c,node_path=NODE_PATH,partial_contract=True)
+        self.assertEqual(report['contract_coverage']['declared_css_variables'],1)
+        self.assertEqual(report['contract_coverage']['tailwind_theme_blocks_not_analyzed'],1)
+    def test_source_roots_exclude_generated_and_config(self):
+        (self.root/'eslint.config.js').write_text('const config={globals:{browser:true}};')
+        (self.root/'src/generated').mkdir()
+        (self.root/'src/generated/client.tsx').write_text('export const X=()=> <div style={{color:"red"}}/>;')
+        (self.root/'src/ui.css').write_text('.button { color: #123456; }')
+        result=check(self.root,self.c,node_path=NODE_PATH,source_roots=['src'],exclude_roots=['src/generated'])
+        self.assertEqual(result['verdict'],'FAIL')
+        self.assertEqual(result['source_roots'],['src/'])
+        self.assertIn('src/generated/client.tsx',result['excluded_paths'])
+        self.assertIn('eslint.config.js',result['excluded_paths'])
+        self.assertEqual({i['path'] for i in result['issues']},{'src/ui.css'})
+    def test_generic_object_is_not_style(self):
+        (self.root/'src/config.ts').write_text('const config={globals:{browser:true},navigation:{width:12}};')
+        result=self.run_check()
+        self.assertEqual(result['verdict'],'STATIC_PASS',result['issues'])
+        self.assertFalse(any(i['path']=='src/config.ts' for i in result['issues']))
 class ExceptionsTests(unittest.TestCase):
     def setUp(self):self.c=compile_contract(contract());self.i=lint('.a{color:#fff}')[0];self.now=datetime.date(2026,1,1);self.e={'schema':'fi.exceptions','contract_id':self.c['contract_id'],'exceptions':[{'fingerprint':self.i['fingerprint'],'reason':'Logo requires approved fixed brand ink','owner':'builder','approved_by':'reviewer','ticket':'UI-10','expires':'2026-02-01','max_occurrences':1}]}
     def apply(self,items):return apply_exceptions(items,self.e,self.c['contract_id'],self.now)

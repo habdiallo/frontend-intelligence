@@ -31,28 +31,34 @@ for(const {path,source} of input){
  }
  function propertyName(n){if(ts.isIdentifier(n)||ts.isStringLiteral(n)||ts.isNumericLiteral(n))return n.text;if(ts.isComputedPropertyName(n)){const v=literals(n.expression);if(v&&v.length===1)return v[0];}return null;}
  function style(n,x){if(!x){emit('unresolved',n,'style',text(n));return;}
-   if(ts.isObjectLiteralExpression(x)) {for(const p of x.properties){if(!ts.isPropertyAssignment(p)||propertyName(p.name)===null)emit('unresolved',p,'style',text(p));}return;}
+   if(ts.isObjectLiteralExpression(x)) {
+    for(const entry of x.properties){
+     if(ts.isPropertyAssignment(entry)){
+      const property=propertyName(entry.name);
+      if(property===null)emit('unresolved',entry,'style',text(entry.name));
+      else expr('property',entry,property,entry.initializer);
+     } else emit('unresolved',entry,'style',text(entry));
+    }
+    return;
+   }
    emit('unresolved',n,'style',text(x));
  }
  function visit(n){
   if(ts.isImportDeclaration(n)&&ts.isStringLiteral(n.moduleSpecifier))imports.push(n.moduleSpecifier.text);
   if(ts.isExportDeclaration(n)&&n.moduleSpecifier&&ts.isStringLiteral(n.moduleSpecifier))imports.push(n.moduleSpecifier.text);
   if((ts.isFunctionDeclaration(n)||ts.isClassDeclaration(n)||ts.isVariableDeclaration(n))&&n.name&&ts.isIdentifier(n.name)&&/^[A-Z]/.test(n.name.text))components.push({name:n.name.text,line:line(n)});
+  if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&/^(?:style|styles|sx)$/i.test(n.name.text)&&n.initializer)style(n,n.initializer);
   if(ts.isPropertyAssignment(n)){
     const p=propertyName(n.name);
-    if(p===null)emit('unresolved',n,'computed-property',text(n.name));
-    else if(['className','class'].includes(p))classes(n,n.initializer);
+    if(['className','class'].includes(p))classes(n,n.initializer);
     else if(p==='style')style(n,n.initializer);
-    else {const vals=literals(n.initializer);if(vals)for(const v of vals)emit('property',n,p,v);else emit('dynamic-property',n,p,text(n.initializer));}
   }
-  if(ts.isShorthandPropertyAssignment(n))emit('dynamic-property',n,n.name.text,text(n));
   if(ts.isJsxAttribute(n)){
     const p=text(n.name),i=n.initializer,x=i&&ts.isJsxExpression(i)?i.expression:i;
     if(p==='style')style(n,x);else if(p==='className'||p==='class')classes(n,x);
     else if(x){const vals=literals(x);if(vals)for(const v of vals)emit('jsx-property',n,p,v);else emit('dynamic-jsx',n,p,text(x));}
   }
   if(ts.isJsxSpreadAttribute(n))emit('unresolved',n,'jsx-spread',text(n));
-  if(ts.isSpreadAssignment(n))emit('unresolved',n,'object-spread',text(n));
   if(ts.isTaggedTemplateExpression(n)){
     const tag=text(n.tag);
     if(/(?:^|\.)(?:css|styled|createGlobalStyle|keyframes|tw)(?:\.|\(|$)/.test(tag)||/^styled[.(]/.test(tag)){

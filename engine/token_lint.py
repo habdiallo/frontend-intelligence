@@ -1,6 +1,6 @@
 """Bounded static lint: syntax-aware CSS, HTML and JS/TS AST. Fail closed on known gaps."""
 import os,re,sys,json,subprocess,hashlib,datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from html.parser import HTMLParser
 import tinycss2 as css
 from tokens import property_types,tier
@@ -10,6 +10,7 @@ CSS={'.css'}
 UNSUPPORTED={'.scss','.sass','.less','.styl','.vue','.svelte','.astro','.dart','.swift','.kt','.kts','.java','.m','.mm','.xaml','.axaml','.mdx','.qml'}
 HTML={'.html','.htm','.svg'}
 SKIP={'.git','node_modules','.next','.nuxt','.svelte-kit','.expo','.dart_tool','.gradle','.idea','__pycache__','vendor','dist','build','coverage','storybook-static','Pods','.venv','venv'}
+PARTIAL_COVERAGE_RULES={'UNKNOWN_TOKEN','UNBOUND_DESIGN_UTILITY','UNREGISTERED_BREAKPOINT','UNREGISTERED_CUSTOM_PROPERTY','GENERATED_TOKEN_DRIFT','MISSING_GENERATED_TOKENS'}
 STRUCT={'auto','none','inherit','initial','unset','revert','revert-layer','normal','min-content','max-content','fit-content','stretch','content','transparent','currentcolor','solid','dashed','dotted','double','groove','ridge','inset','outset','hidden','thin','medium','thick','repeat','no-repeat','cover','contain','center','left','right','top','bottom','start','end','all','infinite','forwards','backwards','both','running','paused','alternate','alternate-reverse','reverse','step-start','step-end','auto-fit','auto-fill'}
 COLOR_SYSTEM={'canvas','canvastext','linktext','visitedtext','activetext','buttonface','buttontext','buttonborder','field','fieldtext','highlight','highlighttext','graytext','mark','marktext','accentcolor','accentcolortext','selecteditem','selecteditemtext'}
 LAYOUT={'width','height','min-width','max-width','min-height','max-height','inline-size','block-size','min-inline-size','max-inline-size','min-block-size','max-block-size','flex-basis','grid-template-columns','grid-template-rows','grid-auto-columns','grid-auto-rows','top','left','bottom','right','inset','inset-inline','inset-block','background-position','background-size','object-position','translate','transform'}
@@ -25,7 +26,7 @@ def get_prop(p):
     return p
 
 class Linter:
-    def __init__(self,contract,compiled):self.c=contract;self.compiled=compiled;self.issues=[];self.graph=[];self.class_uses=[];self.local_classes=set();self.forced=False;self.root=None
+    def __init__(self,contract,compiled,partial_contract=False):self.c=contract;self.compiled=compiled;self.partial_contract=partial_contract;self.issues=[];self.graph=[];self.class_uses=[];self.local_classes=set();self.forced=False;self.root=None;self.declared_css_variables=set();self.referenced_css_variables=set();self.tailwind_theme_blocks=0
     def local_reference(self,path,value,extensions):
         if self.root is None or not value or re.search(r'[:?#\\\x00]',value) or value.startswith('/'):return False
         candidate=self.root/Path(path).parent/value
@@ -40,11 +41,13 @@ class Linter:
             return True
         except (ValueError,OSError):return False
     def issue(self,path,line,rule,prop,value,status='FAIL'):
+        if self.partial_contract and rule in PARTIAL_COVERAGE_RULES:status='UNVERIFIED'
         value=str(value).strip(); key={'path':path,'rule':rule,'property':prop,'value':value}
         self.issues.append({**key,'line':line,'status':status,'fingerprint':digest(key)})
     def check_value(self,path,line,p,v,js=False,forced=False):
         p=get_prop(p);v=str(v).strip();types=property_types(p)
         if p.startswith('--'):
+            self.declared_css_variables.add(p)
             if p in self.compiled['vars']:
                 self.issue(path,line,'TOKEN_OVERRIDE',p,v);return
             # No local aliases: otherwise literals could be laundered into unknown properties.
@@ -73,6 +76,7 @@ class Linter:
                     f=t.lower_name;a=t.arguments
                     if f=='var':
                         clean=[x for x in a if x.type!='whitespace']; name=clean[0].value if clean and clean[0].type=='ident' else None
+                        if name:self.referenced_css_variables.add(name)
                         n=self.compiled['vars'].get(name)
                         if not n:bad('UNKNOWN_TOKEN',v)
                         elif tier(n)=='primitive':bad('PRIMITIVE_BYPASS',v)
@@ -145,7 +149,16 @@ class Linter:
                         if not self.local_reference(path,v,CSS):self.issue(path,ln,'AT_RULE_REVIEW',a,pre,'UNVERIFIED')
                     elif a=='font-face':
                         self.font_face(path,ln,n);continue
-                    elif a in {'tailwind','apply','theme','config','plugin','custom-media','custom-variant','property','supports','scope'}:
+                    elif a=='theme':
+                        # Tailwind 4 permits wildcard custom properties that generic CSS parsers reject.
+                        # This block needs its own mapping; a generic CSS_PARSE would be misleading.
+                        if n.content is not None:
+                            for name in re.findall(r'(?<![\w-])(--[A-Za-z_][A-Za-z0-9_-]*)\s*:',css.serialize(n.content)):
+                                self.declared_css_variables.add(name)
+                        self.issue(path,ln,'TAILWIND_THEME_REVIEW',a,pre,'UNVERIFIED')
+                        self.tailwind_theme_blocks+=1
+                        continue
+                    elif a in {'tailwind','apply','config','plugin','custom-media','custom-variant','property','supports','scope'}:
                         # @font-face is a central asset definition: font family literals elsewhere are not silently approved.
                         self.issue(path,ln,'AT_RULE_REVIEW',a,pre,'UNVERIFIED')
                     if n.content is not None:rules(css.parse_blocks_contents(n.content,skip_comments=True,skip_whitespace=True),forced or (a=='media' and bool(re.search(r'\(\s*forced-colors\s*:\s*active\s*\)',pre))))
@@ -260,11 +273,30 @@ def project_files(root):
             elif p.suffix.lower() in {'.woff','.woff2','.ttf','.otf'}:yield p,'font-asset'
             elif p.name in {'package.json','package-lock.json','pnpm-lock.yaml','yarn.lock','bun.lock','tsconfig.json'}:yield p,'metadata'
 
-def scan_project(root,contract,compiled,node_path=None):
-    root=Path(root).resolve();req(root.is_dir(),'project root missing');l=Linter(contract,compiled);l.root=root;hashes={};items=[];scanned=[]
+def bounded_roots(root,values,label):
+    if values is None:return ()
+    req(isinstance(values,list) and values and len(values)<=32 and all(isinstance(v,str) and v for v in values),'invalid '+label)
+    paths=[]
+    for value in values:
+        rel=PurePosixPath(value);req(not rel.is_absolute() and '..' not in rel.parts and '\\' not in value and rel.parts,'invalid '+label+' path')
+        current=root
+        for part in rel.parts:
+            current=current/part;req(not current.is_symlink(),'symlink in '+label)
+        req(current.is_dir() and current.resolve().is_relative_to(root),'missing/outside '+label+' path')
+        paths.append(rel.as_posix().rstrip('/')+'/')
+    req(len(set(paths))==len(paths),'duplicate '+label)
+    return tuple(paths)
+
+def scan_project(root,contract,compiled,node_path=None,source_roots=None,exclude_roots=None,partial_contract=False):
+    root=Path(root).resolve();req(root.is_dir(),'project root missing')
+    included=bounded_roots(root,source_roots,'source root');excluded=bounded_roots(root,exclude_roots,'exclude root')
+    l=Linter(contract,compiled,partial_contract);l.root=root;hashes={};items=[];scanned=[];excluded_paths=[]
     expected=contract['generated_css'];found=False
     for p,kind in project_files(root):
         rel=p.relative_to(root).as_posix()
+        if rel!=expected and ((included and not any(rel.startswith(x) for x in included)) or any(rel.startswith(x) for x in excluded)):
+            excluded_paths.append(rel)
+            continue
         if kind=='symlink':l.issue(rel,1,'SYMLINK_REVIEW','source','symlink not followed','UNVERIFIED');continue
         if not p.is_file() or p.stat().st_size>2_000_000:l.issue(rel,1,'SOURCE_UNREADABLE','source','nonregular/oversized file','UNVERIFIED');continue
         try:
@@ -310,7 +342,7 @@ def scan_project(root,contract,compiled,node_path=None):
         if size+len(item['source'])>2_000_000 and batch:l.scan_ast(batch,node_path);batch=[];size=0
         batch.append(item);size+=len(item['source'])
     l.scan_ast(batch,node_path);l.finish_classes()
-    return {'issues':l.issues,'files':scanned,'snapshot':digest(hashes),'graph':l.graph,'excluded_directory_names':sorted(SKIP)}
+    return {'issues':l.issues,'files':scanned,'snapshot':digest(hashes),'graph':l.graph,'declared_css_variables':sorted(l.declared_css_variables),'referenced_css_variables':sorted(l.referenced_css_variables),'tailwind_theme_blocks':l.tailwind_theme_blocks,'excluded_directory_names':sorted(SKIP),'source_roots':list(included),'exclude_roots':list(excluded),'excluded_paths':excluded_paths}
 
 def apply_exceptions(issues,policy,contract_id,today=None):
     if policy is None:return issues,[]

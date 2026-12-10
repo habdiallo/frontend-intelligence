@@ -6,6 +6,28 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from visual import *
 
+LAUNCH_HINTS={
+    'BROWSER_NOT_INSTALLED':'Install the browser in an isolated tool environment or supply --executable.',
+    'BROWSER_LAUNCH_DENIED':'Check permission to launch the local browser in this environment.',
+    'BROWSER_LAUNCH_TIMEOUT':'Check browser availability and the visual spec timeout.',
+    'BROWSER_CLOSED_AT_START':'Check the browser executable and launch environment.',
+    'UNKNOWN_LAUNCH_FAILURE':'Inspect the local browser environment; no capture was verified.',
+}
+
+def launch_diagnostic(error):
+    """Classify launch failures without copying browser logs or page data."""
+    message=str(error).lower()
+    if 'executable doesn\'t exist' in message or 'browser has not been installed' in message:
+        code='BROWSER_NOT_INSTALLED'
+    elif 'eperm' in message or 'operation not permitted' in message or 'permission denied' in message:
+        code='BROWSER_LAUNCH_DENIED'
+    elif 'timeout' in message or 'timed out' in message:
+        code='BROWSER_LAUNCH_TIMEOUT'
+    elif 'target page, context or browser has been closed' in message or 'browser closed' in message:
+        code='BROWSER_CLOSED_AT_START'
+    else:code='UNKNOWN_LAUNCH_FAILURE'
+    return code,LAUNCH_HINTS[code]
+
 def find(page,l):
     if l['by']=='role':return page.get_by_role(l['value'],name=l['name'],exact=True)
     if l['by']=='text':return page.get_by_text(l['value'],exact=True)
@@ -115,11 +137,11 @@ def capture(project,spec,out,origin=None,executable=None,font_environment=None,a
                     observations.append(row)
             finally:browser.close()
     except Exception as e:
-        error=type(e).__name__
+        error,hint=launch_diagnostic(e)
         seen={(r['case'],r['context']) for r in observations}
         observations.extend(row_failure(c,cx,error) for k,(c,cx) in matrix(spec).items() if k not in seen)
     report={'schema':SCHEMA,'plan_id':plan_id(spec),'mode':spec['mode'],'snapshot':before,'end_snapshot':scan(project)['snapshot'],'environment':env,'observations':observations,'note':NOTE+' Only explicit local test/fixture contexts. Network routing is not a security sandbox.'}
-    if error:report['runner_error']=error
+    if error:report['runner_error']=error;report['runner_hint']=hint
     write_json(out/'capture.json',report)
     result=verdict_capture(out,spec,report,project);write_json(out/'verdict.json',result)
     return result

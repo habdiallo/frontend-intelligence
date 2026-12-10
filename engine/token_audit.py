@@ -4,10 +4,19 @@ from visual import strict_json,req,fields,digest,safe_file,validate_spec,matrix
 from tokens import compile_contract
 from theme import validate_theme_map,runtime_check
 
-def check(root,contract,exceptions=None,node_path=None):
+def check(root,contract,exceptions=None,node_path=None,source_roots=None,exclude_roots=None,partial_contract=False):
     from token_lint import scan_project,apply_exceptions
-    compiled=compile_contract(contract);scan=scan_project(root,contract,compiled,node_path);active,waived=apply_exceptions(scan['issues'],exceptions,compiled['contract_id']);bad=compiled['verdict']=='FAIL' or any(i['status']=='FAIL' for i in active);pending=any(i['status']=='UNVERIFIED' for i in active)
-    return {'schema':'fi.token-report','verdict':'FAIL' if bad else 'UNVERIFIED' if pending else 'STATIC_PASS','contract_id':compiled['contract_id'],'exception_policy_id':digest(exceptions) if exceptions else None,'snapshot':scan['snapshot'],'contrast':compiled['checks'],'issues':active,'exceptions_applied':waived,'files':scan['files'],'graph':scan['graph'],'excluded_directory_names':scan['excluded_directory_names'],'note':'Bounded static checks and declared opaque sRGB pairs only; not a runtime, native, complete AST, WCAG or release certification. Graph lists candidate names/import strings, not resolved call/use relationships.'}
+    compiled=compile_contract(contract);scan=scan_project(root,contract,compiled,node_path,source_roots,exclude_roots,partial_contract);active,waived=apply_exceptions(scan['issues'],exceptions,compiled['contract_id']);bad=compiled['verdict']=='FAIL' or any(i['status']=='FAIL' for i in active);pending=partial_contract or any(i['status']=='UNVERIFIED' for i in active)
+    counts={}
+    for issue in active:counts[issue['rule']]=counts.get(issue['rule'],0)+1
+    referenced=set(scan['referenced_css_variables']);bound=set(compiled['vars'])
+    coverage={'contract_bound_variables':len(bound),'declared_css_variables':len(scan['declared_css_variables']),
+              'referenced_css_variables':len(referenced),'bound_referenced_variables':len(referenced&bound),
+              'unbound_referenced_variables':len(referenced-bound),
+              'unbound_utilities':counts.get('UNBOUND_DESIGN_UTILITY',0),
+              'tailwind_theme_blocks_not_analyzed':scan['tailwind_theme_blocks'],
+              'generated_css':'UNVERIFIED' if partial_contract else 'checked'}
+    return {'schema':'fi.token-report','verdict':'FAIL' if bad else 'UNVERIFIED' if pending else 'STATIC_PASS','contract_id':compiled['contract_id'],'exception_policy_id':digest(exceptions) if exceptions else None,'snapshot':scan['snapshot'],'contrast':compiled['checks'],'coverage_mode':'partial' if partial_contract else 'complete','contract_coverage':coverage,'issue_summary':counts,'issues':active,'exceptions_applied':waived,'files':scan['files'],'graph':scan['graph'],'source_roots':scan['source_roots'],'exclude_roots':scan['exclude_roots'],'excluded_paths':scan['excluded_paths'],'excluded_directory_names':scan['excluded_directory_names'],'note':'Bounded static checks and declared opaque sRGB pairs only; a partial contract leaves global coverage UNVERIFIED while independent local failures still FAIL. Not runtime, native, WCAG or release certification.'}
 
 def story_matrix(index,contract,spec):
     """Require both theme contexts for each approved story ID, exact runtime route, no fixtures."""

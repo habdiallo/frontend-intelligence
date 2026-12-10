@@ -10,7 +10,8 @@ def packet(spec,capture_root,out,before_root=None):
         req(prev['environment']==r['environment'],'incompatible review environments')
     out=new_output(out);entries=[];max_cols=3 if prev else 1
     for key in sorted(matrix(spec)):
-        row=items.get(key,{});prior=before_items.get(key,{});entry={'case':key[0],'context':key[1],'status':row.get('status','MISSING'),'review':'UNVERIFIED','files':{}}
+        row=items.get(key,{});prior=before_items.get(key,{});cx=matrix(spec)[key][1]
+        entry={'case':key[0],'context':key[1],'status':row.get('status','MISSING'),'review':'UNVERIFIED','browser_color_scheme':cx['theme'],'application_theme':'UNVERIFIED','files':{}}
         if row.get('status') in {'PASS','FAIL'}:
             pics=[];after=decode_image(artifact(root,row['screenshot']))
             if prior.get('status') in {'PASS','FAIL'}:
@@ -29,7 +30,16 @@ def packet(spec,capture_root,out,before_root=None):
             # A full-resolution screenshot is necessary for inspection; do not rely on thumbnails.
             filename=f'{key[0]}--{key[1]}--full.png';(out/filename).write_bytes(artifact(root,row['screenshot']).read_bytes());entry['files']['after_full']={'path':filename,'sha256':sha((out/filename).read_bytes())}
         entries.append(entry)
-    result={'schema':SCHEMA,'plan_id':plan_id(spec),'snapshot':r['snapshot'],'mode':spec['mode'],'environment':r['environment'],'overall_verdict':overall,'entries':entries,'review_protocol':'Inspect full resolution, identify task, screen, state and precise issue; cite evidence, record impact and proposed fix. No automatic visual grade. '+NOTE}
+    similar=[]
+    for (cid,x),(case,cx) in matrix(spec).items():
+        row=items.get((cid,x),{})
+        if row.get('status')!='PASS':continue
+        for (other_id,y),(other_case,other_cx) in matrix(spec).items():
+            if other_id!=cid or y<=x or other_cx['theme']==cx['theme'] or (other_cx['width'],other_cx['height'])!=(cx['width'],cx['height']):continue
+            other=items.get((other_id,y),{})
+            if other.get('status')=='PASS' and row['screenshot']['sha256']==other['screenshot']['sha256']:
+                similar.append({'case':cid,'contexts':[x,y],'observation':'Identical image under different browser color schemes; application theme may intentionally ignore the OS preference.'})
+    result={'schema':SCHEMA,'plan_id':plan_id(spec),'snapshot':r['snapshot'],'mode':spec['mode'],'environment':r['environment'],'overall_verdict':overall,'entries':entries,'browser_color_scheme_similarity':similar,'theme_note':'Browser color scheme is an environment setting, not proof of the application Light/Dark/System preference; use theme-runtime mapping and computed-style probes.','review_protocol':'Inspect full resolution, identify task, screen, state and precise issue; cite evidence, record impact and proposed fix. No automatic visual grade. '+NOTE}
     write_json(out/'packet.json',result)
     return result
 

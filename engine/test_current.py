@@ -5,7 +5,7 @@ from routing import route, digest
 from discovery import scan, coverage
 from workflow import make_plan, check_plan, draft_report, validate_gates, validate_all
 from dtcg import token_check
-from fi import assess
+from fi import assess, linked_visual_plan
 from tokens import compile_contract
 from visual import strict_json, validate_spec
 
@@ -101,6 +101,35 @@ class CurrentTests(unittest.TestCase):
         c=strict_json(ROOT/'fixtures/tokens/contract.json');c['schema']='4.3'
         with self.assertRaises(ValueError):compile_contract(c)
     def test_scan_manifest(self):self.assertEqual(scan(self.project)['framework_candidates'],['react'])
+    def test_lowercase_component_candidates(self):
+        ui=self.project/'src/components/ui';ui.mkdir(parents=True)
+        (ui/'button.tsx').write_text('export function Button() { return <button /> }')
+        (ui/'helper.tsx').write_text('export const helper = () => <span />')
+        (ui/'anonymous.tsx').write_text('export default () => <span />')
+        (ui/'button.test.tsx').write_text('export function Fake() { return <span /> }')
+        (self.project/'src/Button.tsx').write_text('export function Button() { return <button /> }')
+        found=scan(self.project)
+        paths={c['path']:c for c in found['component_candidates']}
+        self.assertEqual(set(paths),{'src/Button.tsx','src/components/ui/button.tsx'})
+        self.assertEqual(paths['src/components/ui/button.tsx']['source'],'export-in-component-directory')
+        self.assertEqual(found['duplicate_name_candidates'],[['src/Button.tsx','src/components/ui/button.tsx']])
+    def test_linked_visual_plan_preflight(self):
+        p=self.plan(tags=['visual']);s=strict_json(ROOT/'fixtures/visual/runtime-spec.json')
+        s['parent_plan_id']=p['id']
+        self.assertEqual(linked_visual_plan(self.project,p,s)['parent_plan_id'],p['id'])
+        s['parent_plan_id']='a'*64
+        with self.assertRaisesRegex(ValueError,'parent_plan_id'):linked_visual_plan(self.project,p,s)
+        s['parent_plan_id']=p['id'];nested=self.project/'frontend';nested.mkdir()
+        with self.assertRaisesRegex(ValueError,'same root'):linked_visual_plan(nested,p,s)
+    def test_cli_visual_preflight(self):
+        p=self.plan(tags=['visual']);plan_file=self.root/'plan.json';plan_file.write_text(json.dumps(p))
+        s=strict_json(ROOT/'fixtures/visual/runtime-spec.json');s['parent_plan_id']=p['id']
+        spec_file=self.root/'spec.json';spec_file.write_text(json.dumps(s))
+        ok=self.cli('visual','plan',spec_file,'--plan',plan_file,'--root',self.project)
+        self.assertEqual(ok.returncode,0,ok.stdout);self.assertEqual(json.loads(ok.stdout)['parent_plan_id'],p['id'])
+        nested=self.project/'frontend';nested.mkdir()
+        bad=self.cli('visual','capture',nested,spec_file,self.root/'capture','--plan',plan_file,'--font-environment','test','--authorize-test')
+        self.assertEqual(bad.returncode,1);self.assertIn('same root',bad.stdout);self.assertFalse((self.root/'capture').exists())
     def test_scan_skip_deps(self):
         (self.project/'node_modules').mkdir();(self.project/'node_modules'/'X.tsx').write_text('x');self.assertEqual(scan(self.project)['file_count'],1)
     def test_scan_skip_symlink(self):

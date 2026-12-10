@@ -3,6 +3,7 @@ from pathlib import Path
 from visual import *
 from evaluation import analyze
 from visual_review import packet,evidence_refs,mapping_check
+from observation import launch_diagnostic
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -13,6 +14,18 @@ def mini(mode='fixture'):
     return s
 
 class ContractTests(unittest.TestCase):
+    def test_safe_launch_diagnostics(self):
+        cases={'Executable doesn\'t exist at /private/secret':'BROWSER_NOT_INSTALLED',
+               'Operation not permitted while launching /private/secret':'BROWSER_LAUNCH_DENIED',
+               'Timeout 30000ms exceeded':'BROWSER_LAUNCH_TIMEOUT',
+               'Target page, context or browser has been closed':'BROWSER_CLOSED_AT_START',
+               'unknown failure at https://private.test':'UNKNOWN_LAUNCH_FAILURE'}
+        for error,expected in cases.items():
+            with self.subTest(error=expected):
+                code,hint=launch_diagnostic(RuntimeError(error))
+                self.assertEqual(code,expected)
+                self.assertNotIn('secret',hint)
+                self.assertNotIn('private.test',hint)
     def test_valid_matrix(self):self.assertEqual(len(matrix(validate_spec(sample()))),7)
     def test_hash_stable(self):self.assertEqual(plan_id(sample()),plan_id(copy.deepcopy(sample())))
     def test_unknown_field(self):
@@ -136,6 +149,18 @@ class ImageTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate_capture(p,self.spec,r)
     def test_packet(self):
         a,_=self.capture('a');b,_=self.capture('b');r=packet(self.spec,b,self.root/'packet',a);self.assertEqual(r['overall_verdict'],'OBSERVED_PASS');self.assertTrue((self.root/'packet'/r['entries'][0]['files']['contact_sheet']['path']).is_file())
+    def test_packet_does_not_claim_application_theme(self):
+        spec=mini();other=copy.deepcopy(spec['contexts'][0]);other.update(id='same-size-dark',theme='dark')
+        spec['contexts'].append(other);spec['cases'][0]['contexts'].append(other['id'])
+        capture_root,report=self.capture('a',spec=spec)
+        second=copy.deepcopy(report['observations'][0]);second['context']=other['id']
+        for label in ('screenshot','repeat'):
+            name='dark-'+label+'.png';(capture_root/name).write_bytes((capture_root/(label+'.png')).read_bytes())
+            second[label]['path']=name
+        report['observations'].append(second);write_json(capture_root/'capture.json',report)
+        result=packet(spec,capture_root,self.root/'theme-packet')
+        self.assertEqual(len(result['browser_color_scheme_similarity']),1)
+        self.assertEqual({e['application_theme'] for e in result['entries']},{'UNVERIFIED'})
 
 class BenchmarkTests(unittest.TestCase):
     def setUp(self):

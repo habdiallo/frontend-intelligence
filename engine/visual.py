@@ -196,7 +196,9 @@ def verdict_capture(root,spec,r,project=None):
     statuses=[x['status'] for x in items.values()]+[x['status'] for x in checks]
     fresh=r['snapshot']==r['end_snapshot'] and (project is None or scan(project)['snapshot']==r['end_snapshot'])
     verdict='INVALID' if not fresh else 'FAIL' if 'FAIL' in statuses else 'UNVERIFIED' if missing or 'UNVERIFIED' in statuses else 'OBSERVED_PASS'
-    return {'verdict':verdict,'mode':spec['mode'],'missing':missing,'consistency':checks,'fresh':fresh,'note':NOTE+' Snapshot uses heuristic file selection; runtime build identity is not proven.'}
+    result={'verdict':verdict,'mode':spec['mode'],'missing':missing,'consistency':checks,'fresh':fresh,'note':NOTE+' Snapshot uses heuristic file selection; runtime build identity is not proven.'}
+    if not fresh:result['freshness_reason']='Capture and current project snapshots differ; use the same project root for plan, capture, verify and assess.'
+    return result
 
 def compare(spec,before_root,after_root,out):
     from PIL import Image

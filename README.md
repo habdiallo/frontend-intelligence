@@ -39,25 +39,26 @@ Définir l'intention et les tags selon la tâche; ne pas les minimiser pour évi
 python engine/fi.py tokens contract /tmp/design-contract.json
 python engine/fi.py tokens css /tmp/design-contract.json > /tmp/tokens.generated.css
 python engine/fi.py tokens check /chemin/projet /tmp/design-contract.json --node-path "$FI_TYPESCRIPT_NODE_PATH"
+python engine/fi.py tokens check /chemin/projet /tmp/design-contract.json --node-path "$FI_TYPESCRIPT_NODE_PATH" --partial-contract --source-root src --exclude-root src/api/generated
 python engine/fi.py tokens theme-plan /tmp/design-contract.json /tmp/visual-spec.json /tmp/theme-map.json
 python engine/fi.py tokens theme-runtime /chemin/projet /tmp/design-contract.json /tmp/visual-spec.json /tmp/theme-map.json /tmp/after
 ```
 
-Contrat adapté au projet et approuvé, à partir de [templates/token-contract.json](templates/token-contract.json). Ne pas appliquer la marque de démonstration au projet. `css_variables` permet de reprendre les noms de variables existants. `tokens aliases` analyse les graphes DTCG simples (pas un substitut au contrat strict). Consulter [Token integrity](contracts/token-integrity.md). Support partiel CSS/JS/TS/JSX/TSX, HTML/SVG; les syntaxes non résolues doivent rester UNVERIFIED. Vue/Svelte/SCSS/LESS, Angular templates, CSS-in-JS dynamiques, Tailwind compilé et natif nécessitent des analyseurs adaptés. Le contrôle des contrastes est limité aux paires opaques sRGB déclarées. La persistance des préférences, SSR, forced colors, les états et les comportements natifs nécessitent des tests réels.
+Contrat adapté au projet et approuvé, à partir de [templates/token-contract.json](templates/token-contract.json). Ne pas appliquer la marque de démonstration au projet. `css_variables` permet de reprendre les noms de variables existants. `tokens aliases` analyse les graphes DTCG simples (pas un substitut au contrat strict). Déclarer `--partial-contract` pour un candidat incomplet : la couverture globale reste UNVERIFIED, les défauts locaux indépendants peuvent rester FAIL. `--source-root` et `--exclude-root` sont répétables et leurs chemins exclus figurent au rapport. Pour `assess`, utiliser `--token-root`, `--token-source-root`, `--token-exclude-root` et `--partial-token-contract` avec la même portée. Consulter [Token integrity](contracts/token-integrity.md). Support partiel CSS/JS/TS/JSX/TSX, HTML/SVG; les syntaxes non résolues doivent rester UNVERIFIED. Vue/Svelte/SCSS/LESS, Angular templates, CSS-in-JS dynamiques, Tailwind compilé et natif nécessitent des analyseurs adaptés. Le contrôle des contrastes est limité aux paires opaques sRGB déclarées. La persistance des préférences, SSR, forced colors, les états et les comportements natifs nécessitent des tests réels.
 
 ### Observation, comparaison, Storybook
 
 ```bash
-python engine/fi.py visual plan /tmp/visual-spec.json
-python engine/fi.py visual capture /chemin/projet /tmp/visual-spec.json /tmp/after --origin http://127.0.0.1:3000 --font-environment test-r1 --authorize-test
-python engine/fi.py visual verify /chemin/projet /tmp/visual-spec.json /tmp/after
+python engine/fi.py visual plan /tmp/visual-spec.json --plan /tmp/fi-plan.json --root /chemin/projet
+python engine/fi.py visual capture /chemin/projet /tmp/visual-spec.json /tmp/after --plan /tmp/fi-plan.json --origin http://127.0.0.1:3000 --font-environment test-r1 --authorize-test
+python engine/fi.py visual verify /chemin/projet /tmp/visual-spec.json /tmp/after --plan /tmp/fi-plan.json
 python engine/fi.py visual compare /tmp/visual-spec.json /tmp/before /tmp/after /tmp/comparison
 python engine/fi.py visual packet /tmp/visual-spec.json /tmp/after /tmp/review --before /tmp/before
 python engine/fi.py storybook coverage storybook-static/index.json story-contract.json
 python engine/fi.py storybook matrix storybook-static/index.json /tmp/storybook-contract.json /tmp/storybook-spec.json
 ```
 
-Environnement de test autorisé et données fictives uniquement. Contrat de capture explicite, scope local, pas de démarrage de serveur ni de navigateur distant automatiquement. Comparaison identique de contexte; les différences doivent être critiquées et approuvées, pas simplement tolérées. Les outils ne déclenchent pas de modèle multimodal. [Visual engineering](contracts/visual-engineering.md) · [Design Excellence](contracts/design-excellence.md).
+Environnement de test autorisé et données fictives uniquement. Utiliser la même racine de projet pour plan, capture, vérification et `assess` ; dans un monorepo, conserver la racine du plan et mettre les chemins frontend dans la spec. Le préflight lié vérifie `parent_plan_id` avant capture. Le color scheme du navigateur n'atteste pas du thème applicatif ; `visual packet` le signale et `theme-runtime` demande des probes calculées. Contrat de capture explicite, scope local, pas de démarrage de serveur ni de navigateur distant automatiquement. Comparaison identique de contexte; les différences doivent être critiquées et approuvées, pas simplement tolérées. Les outils ne déclenchent pas de modèle multimodal. [Visual engineering](contracts/visual-engineering.md) · [Design Excellence](contracts/design-excellence.md).
 
 ### Évaluation et qualité
 
