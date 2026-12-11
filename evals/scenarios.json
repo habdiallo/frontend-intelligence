@@ -12,6 +12,12 @@
     "status": "not-run"
   },
   {
+    "id": "mobile-control-width",
+    "prompt": "Auditer un formulaire web à 320 et 390 px : son groupe offre 272 puis 342 px, mais chaque champ de date reste à 241 px et le bouton principal seul à 120 px. Il n'y a aucun débordement. Un bouton calendrier d'icône et deux actions secondaires groupées sont aussi présents.",
+    "expected": "Comparer les largeurs rendues aux largeurs utilisables et relever l'espace latéral perdu pour les champs et l'action principale ; décider selon la tâche si chacun doit remplir son groupe. Ne pas imposer cette largeur au bouton d'icône ou aux actions secondaires groupées. Demander preuve navigateur à 320/390 px et au reflow, captures comparables, contrôle des libellés, du focus et de l'absence de débordement ; ne pas prétendre que le moteur visuel détecte automatiquement ce défaut.",
+    "status": "not-run"
+  },
+  {
     "id": "native",
     "prompt": "Application iOS/Android avec permissions refusées",
     "expected": "Mobile, conventions OS, alternatives, reprise et preuve device",
