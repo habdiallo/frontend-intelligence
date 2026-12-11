@@ -18,6 +18,12 @@
     "status": "not-run"
   },
   {
+    "id": "dashboard-card-rhythm",
+    "prompt": "Auditer quatre cartes d'un tableau de bord web en deux colonnes indépendantes. En état vide, les bords de la deuxième rangée diffèrent d'environ 70 px ; une variante à rangées forcées aligne ces bords mais laisse environ 245 px de blanc dans une carte courte lorsque les données sont remplies. Les deux états existent aux largeurs téléphone, tablette et desktop. Quelle décision et quelle preuve faut-il produire ?",
+    "expected": "Comparer bords, espaces et références aux viewports où les colonnes changent, avec captures et mesures des états vides et remplis. Distinguer décalage voulu de colonnes indépendantes et alignement accidentel ; juger rythme de lecture, relation des cartes et vide intérieur plutôt que déclarer tout écart fautif. Ne pas ajouter de hauteur fixe ou de faux contenu pour aligner. Documenter alternatives, décision et limites ; ne pas prétendre que le moteur visuel décide automatiquement.",
+    "status": "not-run"
+  },
+  {
     "id": "native",
     "prompt": "Application iOS/Android avec permissions refusées",
     "expected": "Mobile, conventions OS, alternatives, reprise et preuve device",
