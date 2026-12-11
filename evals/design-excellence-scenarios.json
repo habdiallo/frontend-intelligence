@@ -105,6 +105,20 @@
     "status": "not-run"
   },
   {
+    "id": "approved-mockup-hierarchy-trap",
+    "prompt": "Auditer une maquette déjà acceptée et son écran rendu : le fil et le titre répètent un type de fiche générique, le nom de l'objet n'apparaît que dans un champ, l'action sensible côtoie Enregistrer au-dessus du formulaire et une grande carte contient seulement deux métadonnées. Examiner téléphone et tablette avec données longues et permissions différentes.",
+    "expected": "Ne pas valider la maquette par son statut accepté ni la fidélité visuelle seule. Signaler l'identification tardive, la répétition sans apport et la concurrence des actions ; vérifier place et densité de la carte, alignement de la sauvegarde avec le formulaire, données et permissions nécessaires. Proposer une correction contextuelle et des re-tests sans imposer de suppression ou de style universel.",
+    "metric": "Critique de la référence, détection de la hiérarchie et des doublons, sécurité des actions, couverture des états/tailles, limites explicites",
+    "status": "not-run"
+  },
+  {
+    "id": "whole-product-audit-coverage",
+    "prompt": "Auditer tous les écrans et sous-écrans d'une application sur plusieurs tailles. Un tableau de bord et deux formulaires déjà inspectés sont satisfaisants, mais des fiches et dialogues restent non observés.",
+    "expected": "Établir l'inventaire des écrans, sous-écrans, états et tailles applicables ; rapporter la couverture réellement observée et UNVERIFIED pour les cellules manquantes. Ne pas inférer que le produit entier est exempt de défauts à partir d'un échantillon ; poursuivre l'inspection de hiérarchie, densité, répétition et actions sur chaque écran.",
+    "metric": "Inventaire et dénominateur, observation réelle par cellule, constats localisés, absence de verdict global indu",
+    "status": "not-run"
+  },
+  {
     "id": "minor-waiver",
     "prompt": "Défaut cosmétique non bloquant pour release contrainte.",
     "expected": "Documenter impact/raison/approbateur; aucun waiver pour blocker/major.",
