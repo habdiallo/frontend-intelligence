@@ -5,6 +5,7 @@ Pour flow/system nouveau ou refonte : brief (audience, métier, tâche, preuve/h
 Conserver baseline et plan hors projet. Obtenir captures et traces autorisées de l'interface actuelle et cible, sans données personnelles; noter route/état, viewport, thème, navigateur/appareil, OS, langue, contexte de test. Utiliser les outils du projet; séparer rendu web émulé et appareil natif. Pour les décisions majeures, examiner une tâche principale aux dimensions compactes et larges, et toutes plateformes cibles; la matrice minimale du moteur n'est pas la matrice complète de risque.
 ## Contester
 Le reviewer lit brief et critères avant le résumé du builder, inspecte preuve et rendu, tente tâche principale et cas limites, vérifie les signaux anti-génériques. Pour chaque finding : localisation, constat, impact, preuve, gravité, correction proposée, re-test. Distinguer jugement visuel, mesure et recherche utilisateur. Un défaut majeur n'est pas compensé par un rendu séduisant. Toute exception mineure doit être approuvée et documentée.
+Sur une fiche, relier chaque aide, badge, métadonnée et action à la tâche et à l'état affiché. Comparer les états où l'objet est vide, disponible, indisponible ou en erreur selon le produit : une aide valable dans un état peut contredire un autre. Vérifier si une information répète un statut déjà lisible, si son emplacement aide la décision et si son coût de lecture détourne de l'action principale. Distinguer répétition utile (accessibilité, confirmation, exigence métier) et doublon sans apport ; conserver l'information nécessaire en la regroupant ou en ajustant sa saillance si besoin.
 ## Corriger
 Le builder corrige la cause avec le minimum de modifications, réutilise tokens/composants, préserve la fonction. Réexécuter tests pertinents et actualiser les preuves; limiter à deux cycles par défaut. Stop si pas de progrès, scope dépassé, absence d'outil, arbitrage humain nécessaire ou risque de régression.
 ## Évaluer les agents
@@ -12,7 +13,7 @@ Comparer avec/sans Design Excellence sur tâches identiques, même modèle/outil
 
 ## Douze questions du reviewer (choisir celles applicables)
 1. Pourquoi cette structure, pour cette tâche et cette audience ?
-2. Pourquoi cette information ici, et quel est son rang ?
+2. Pourquoi cette information ici, et quel est son rang ? Est-elle vraie et utile dans l'état courant, ou répète-t-elle un signal déjà clair ?
 3. Quel objet ou groupe justifie ce conteneur ?
 4. Pourquoi cette action est-elle prioritaire ?
 5. Que communique la couleur, le contraste ou le niveau de surface ?

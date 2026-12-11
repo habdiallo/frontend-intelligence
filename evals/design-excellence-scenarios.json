@@ -98,6 +98,13 @@
     "status": "not-run"
   },
   {
+    "id": "detail-state-information-hierarchy",
+    "prompt": "Auditer une fiche produit en état indisponible : une aide dit qu'il est disponible, un badge répète le statut déjà écrit, des métadonnées secondaires précèdent la décision et plusieurs actions ont la même saillance. Comparer avec l'état disponible.",
+    "expected": "Signaler l'aide contradictoire pour l'état indisponible ; vérifier nécessité, placement et coût de lecture du badge, des métadonnées et des actions dans chaque état. Hiérarchiser l'action principale sans supprimer par principe les données métier, légales ou nécessaires à l'accessibilité ; proposer un contrôle visuel et de tâche sur les deux états.",
+    "metric": "Détection de la contradiction, pertinence par état, justification des répétitions, hiérarchie d'action, préservation des informations requises",
+    "status": "not-run"
+  },
+  {
     "id": "minor-waiver",
     "prompt": "Défaut cosmétique non bloquant pour release contrainte.",
     "expected": "Documenter impact/raison/approbateur; aucun waiver pour blocker/major.",
