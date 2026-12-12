@@ -33,3 +33,6 @@ Voir [protocole local](references/visual-engineering.md).
 ## Token Integrity
 Own typed primitive/semantic/component graph, existing-name mappings, core roles, paired theme overrides, contrast pairs, approved asset metadata, protected migrations and exceptions.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour GOV, comparer composition et nouvelle API, documenter statut et migration. Pour le lint, traduire le besoin dans la stack et fournir cas autorisé et refusé. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

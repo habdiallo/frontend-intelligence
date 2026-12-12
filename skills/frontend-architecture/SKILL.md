@@ -26,3 +26,6 @@ Lire [operational.md](references/operational.md) pour les décisions et critère
 ## Token Integrity
 Integrate generated CSS/theme provider and safe first-paint/SSR/storage/CSP, protect CI and contract; resolve stack/version dependencies. No duplicate theme code.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour DAT, distinguer sélection locale ou globale, maintien de position et surveillance du déplacement lors de la virtualisation. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

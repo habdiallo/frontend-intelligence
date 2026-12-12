@@ -33,3 +33,6 @@ Voir [protocole local](references/visual-engineering.md).
 ## Token Integrity
 Centralize breakpoints; distinguish fluid structural layout from design size/spacing; require identical light/dark viewport pairs and preference contexts.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour VIS-17 et VIS-18, changer largeur utile du conteneur et sens de lecture. Maintenir commandes, données longues et ordre clavier. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

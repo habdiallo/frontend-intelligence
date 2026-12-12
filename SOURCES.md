@@ -71,3 +71,7 @@ Synthèses et implémentation originales, pas reproduction des documentations. L
 - MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme et https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/forced-colors — intégration des widgets UA, préférences et couleurs forcées.
 - TypeScript API (référence technique): https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API — parse/AST; l'outil n'exécute pas le code du projet et ne résout pas tous les flux de données.
 - Continuer à appliquer Spectrum, Fluent, Material, Ant Design, Carbon, Primer, Atlassian et shadcn/ui (référentiels précédents) pour la sémantique et le theming; ne pas copier identité visuelle.
+
+## Pratiques UI · 13 décembre 2026
+
+Les sources consultées, limites de transfert et comparaisons sont référencées dans le [bilan](knowledge/ui-practices-review.md) et les [lignes du registre](knowledge/ui-practices.md).

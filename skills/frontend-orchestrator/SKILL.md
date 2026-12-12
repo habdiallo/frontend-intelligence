@@ -17,3 +17,6 @@ Responsable du résultat intégré, non expert infaillible. Frontend Intelligenc
 
 ## Références
 [decision](references/decision.md), [evidence](references/evidence.md). Si package complet inaccessible, appliquer la méthode manuellement et signaler les contrôles indisponibles. Lire les sources canoniques `contracts/` et `knowledge/` dans le checkout courant, jamais un ancien guide.
+
+## Décisions UI
+Avant le plan, choisir les tags fonctionnels d’après les parcours réellement affectés en suivant [le routage](references/routing.md). Lire `plan.practices` et mandater les propriétaires pour les décisions retenues. Avant validation, exiger les références de preuves et arbitrer les exclusions. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

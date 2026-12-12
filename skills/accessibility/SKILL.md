@@ -29,3 +29,6 @@ L’accessibilité applicable ne peut pas être compensée par l’esthétique. 
 ## Token Integrity
 Check actual WCAG pairs and context in both modes, forced colors, focus, text scaling, native AT and states; token contrast subset is not conformance.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour ACC et SEL-04, confronter le scénario au critère web applicable, vérifier ses exceptions et distinguer les motifs APG des obligations. En natif, vérifier indépendamment les conventions de la cible. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

@@ -16,3 +16,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Define theme control semantics, user preference and task/state coverage; preserve user workflow across mode changes. Validate content, affordance and recovery. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Piloter FOR, NAV, RET, TXT et IA. Vérifier sens des actions, erreurs, conservation de saisie, consentement et reprise en contexte localisé. Distinguer choix utilisateur et suggestion active. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.

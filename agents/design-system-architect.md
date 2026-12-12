@@ -16,3 +16,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Own typed primitive/semantic/component graph, existing-name mappings, core roles, paired theme overrides, contrast pairs, approved asset metadata, protected migrations and exceptions. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Piloter TOK et GOV avec `design-system-intelligence`, `design-system` et `storybook`. Distinguer identité, rôle, variante et état. Vérifier la réutilisation, le cycle de vie et le rendu des exemples sous les thèmes applicables. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.

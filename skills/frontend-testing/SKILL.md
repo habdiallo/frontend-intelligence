@@ -35,3 +35,6 @@ Voir [protocole local](references/visual-engineering.md).
 ## Token Integrity
 Run strict static CI, paired computed-style runtime tests, Storybook interaction/a11y, persistence and regression checks; never downgrade FAIL/UNVERIFIED.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour QA-01, fournir des preuves par combinaison pertinente de composant, état, thème et support. Déclarer numérateurs et dénominateurs séparés pour index, rendu, interaction et accessibilité. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

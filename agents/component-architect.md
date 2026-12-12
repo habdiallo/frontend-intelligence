@@ -16,3 +16,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Enforce semantic/component aliases in source, no raw styling or fallback/primitive bypass; use named variants rather than inline values; update Storybook both modes and applicable states. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Piloter ACT, OBJ et les décisions de sélection du composant. Définir valeur, intention, cardinalité, clavier, focus, attente et annulation avant de choisir une primitive. Partager le contrat avec accessibilité et QA. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.

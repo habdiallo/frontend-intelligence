@@ -21,3 +21,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Turn art direction into consistent semantic roles, typography/spacing/elevation/motion tokens; inspect both themes with real content and brand continuity. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Piloter les décisions VIS de composition, graphes et mouvement. Distinguer structure et préférence, tester les interactions sans déplacement et préserver les distinctions non chromatiques. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.

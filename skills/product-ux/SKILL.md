@@ -24,3 +24,6 @@ Lire [operational.md](references/operational.md) pour les décisions et critère
 
 ## Design Excellence
 La Design Excellence approfondit le parcours par cognitive-ergonomics, interaction-design, product-design-patterns, experience-continuity; ne pas lancer tous les skills pour une correction locale. L’experience lead garde le mandat produit.
+
+## Décisions UI
+Pour FOR, RET et NAV, vérifier la conservation du travail, les permissions et la différence entre vide, attente, absence de résultat et panne. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

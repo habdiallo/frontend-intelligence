@@ -25,3 +25,6 @@ Lire [operational.md](references/operational.md) pour les décisions et critère
 ## Token Integrity
 Map chart series and states to approved color roles and test actual contrast/meaning; do not assume semantic colors for arbitrary data.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour VIS-12 et VIS-13, vérifier la stabilité des séries, les repères sans couleur, les unités et les valeurs accessibles après filtrage. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

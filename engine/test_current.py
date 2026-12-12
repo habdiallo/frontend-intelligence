@@ -23,7 +23,10 @@ class CurrentTests(unittest.TestCase):
         return make_plan(self.project,mode,platform,risk,'existing',tags or [],scope)
     def report(self,p):
         r=draft_report(self.project,p,'builder')
-        for g in r['gates']:g.update(status='PASS',evidence=[self.ev],reviewer='reviewer')
+        for g in r['gates']:
+            g.update(status='PASS',evidence=[self.ev],reviewer='reviewer')
+            for decision in g.get('decisions', {}).values():
+                decision.update(status='PASS',reason='synthetic fixture',paths=[self.ev['path']])
         return r
     def verdict(self,p,r):return validate_gates(self.project,p,r,self.evidence)['verdict']
     def test_flat_plan(self):

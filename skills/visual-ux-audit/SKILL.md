@@ -34,3 +34,6 @@ Voir [protocole local](references/visual-engineering.md).
 ## Token Integrity
 Challenge contract coverage, primitive/fallback bypass, theme parity, approved exceptions and runtime proofs; no structural pass mistaken for quality; independent approval only if real.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Vérifier indépendamment les justifications et les chemins de preuve. Rejouer les décisions sensibles et attribuer les défauts à un effet sur la tâche plutôt qu’à une préférence. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

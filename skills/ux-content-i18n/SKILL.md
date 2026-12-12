@@ -22,3 +22,6 @@ Vérifier texte long, dates/nombres, noms, pluriels, fallback, focus et lecture 
 
 ## Protocole opérationnel
 Lire [operational.md](references/operational.md) pour les décisions et critères propres au domaine.
+
+## Décisions UI
+Pour TXT et IA, annoncer un fait confirmé, sa conséquence et la reprise. Vérifier noms d’action, pluriels, fuseaux et confirmation des opérations assistées. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

@@ -26,3 +26,6 @@ Lire [operational.md](references/operational.md) pour les décisions et critère
 ## Token Integrity
 Use centralized durations/easings and respect reduced motion; no raw animation timing in reusable components.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour VIS-14 à VIS-16, inverser une transition et basculer la réduction du mouvement en session. Observer la confirmation sans animation. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

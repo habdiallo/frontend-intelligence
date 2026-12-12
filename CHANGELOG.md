@@ -1,4 +1,10 @@
-# Current evolution — 4.4.0
+# Current evolution — 5.0.0
+
+- Bind contextual UI decisions to the current plan and require their evidence in the single mission report. Regenerate plans and drafts. No compatibility path.
+- Route functional UI tags to existing specialists. Separate applicable norms, recommended defaults, contextual guidance and aesthetic preferences.
+- Add decision-level structural checks and coverage counts. See the [integration review](knowledge/ui-practices-review.md).
+
+## 4.4.0
 
 - Adopt Latest Only: external agent, no compatibility mode for previous CLI/schema generations. Historical code and validation artifacts remain in Git.
 - Consolidate into one `engine/fi.py` CLI, flat mission plan and report, named capability modules and a single assessment workflow. Token, theme and Storybook runtime inputs are checked when required by the current plan; missing evidence remains unverified.

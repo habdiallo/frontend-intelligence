@@ -34,3 +34,6 @@ Voir [protocole local](references/visual-engineering.md).
 ## Token Integrity
 Build per-state stories, actual Light/Dark toolbar/decorator, System/persistence when app supports; verify built index and paired actual probes with Token Integrity; presence only is not coverage.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour GOV-03, séparer variations et états, rendre un exemple modifiable et contrôler la copie dans un consommateur. Exiger avec QA-01 un dénominateur explicite par niveau de preuve. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

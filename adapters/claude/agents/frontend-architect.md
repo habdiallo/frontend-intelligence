@@ -21,3 +21,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Integrate generated CSS/theme provider and safe first-paint/SSR/storage/CSP, protect CI and contract; resolve stack/version dependencies. No duplicate theme code. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Piloter DAT. Documenter les responsabilités de données, la pagination, les alternatives au déplacement, le risque de virtualisation et la reprise après échec. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.

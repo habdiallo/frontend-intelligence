@@ -33,3 +33,6 @@ Voir [protocole local](references/visual-engineering.md).
 ## Token Integrity
 Turn art direction into consistent semantic roles, typography/spacing/elevation/motion tokens; inspect both themes with real content and brand continuity.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour VIS, distinguer alignement des conteneurs, écarts internes et préférences. Comparer groupe dense et espace contraint avec le même contenu. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

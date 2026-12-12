@@ -34,3 +34,6 @@ Voir [protocole local](references/visual-engineering.md).
 ## Token Integrity
 Use native semantic theme providers and approved conversions; no fixed literals for reusable styling; native candidate scan is not proof; verify iOS/Android/device behavior independently.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour MOB-01, traiter chaque plateforme avec ses tailles, gestes et technologies d’assistance. Consigner ce qui reste à tester sur appareil. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

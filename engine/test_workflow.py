@@ -120,7 +120,10 @@ class ExcellenceTests(unittest.TestCase):
         p=self.make(mode='design');self.assertEqual(check_brief(p,brief_template(p))['verdict'],'INVALID')
     def test_combined_pass(self):
         r=draft_report(self.project,self.plan,'A');r['design_review']=self.review();e=r['design_review']['evidence']['doc']
-        for g in r['gates']:g.update(status='PASS',evidence=[e])
+        for g in r['gates']:
+            g.update(status='PASS',evidence=[e])
+            for decision in g.get('decisions', {}).values():
+                decision.update(status='PASS',reason='synthetic fixture',paths=[e['path']])
         self.assertEqual(validate_all(self.project,self.plan,r,self.ev)['verdict'],'STRUCTURAL_PASS')
     def test_combined_gate_fail(self):
         r=draft_report(self.project,self.plan,'A');r['gates'][0]['status']='FAIL';self.assertEqual(validate_all(self.project,self.plan,r,self.ev)['verdict'],'FAIL')

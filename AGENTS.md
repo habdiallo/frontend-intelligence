@@ -13,3 +13,7 @@ Outil **externe** d'assistance au développement. Les applications cibles doiven
 7. Restituer décisions, preuves, tests, limites, risques et corrections. Si l'agent révèle une lacune, consigner un cas reproductible et un test de non-régression; proposer une correction de l'outil séparément du projet. Pas d'auto-modification incontrôlée.
 
 Voir README.md pour l'installation externe et les commandes; CONTRIBUTING.md pour la politique d'évolution. Les exigences de base restent applicables même lorsque les outils manquent. Ne pas présenter une analyse non exécutée comme réussie.
+
+## Décisions par contexte
+
+Appliquer le [contrat des pratiques UI](contracts/ui-practices.md). Identifier les tags `forms`, `selection`, `feedback`, `navigation`, `motion`, `drag` et `ai-ui` selon les tâches affectées. Pour le gate `ui-practices`, chaque décision de `plan.practices` reçoit un statut et les références requises dans le rapport unique. Distinguer les identifiants externes par `FI/` dans les restitutions lorsque le projet possède ses propres règles.

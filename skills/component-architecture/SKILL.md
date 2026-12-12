@@ -29,3 +29,6 @@ Les patterns Design Excellence sont des solutions UX, pas automatiquement des co
 ## Token Integrity
 Enforce semantic/component aliases in source, no raw styling or fallback/primitive bypass; use named variants rather than inline values; update Storybook both modes and applicable states.
 See [token integrity protocol](references/token-integrity.md).
+
+## Décisions UI
+Pour ACT, OBJ et SEL, établir intention, valeur vide, identité stable, cardinalité, états et effet métier. Distinguer sélection simple, multiple, saisie libre, filtrage distant et suggestion. Tester annulation et retour de focus. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.

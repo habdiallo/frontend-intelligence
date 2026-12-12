@@ -1,5 +1,6 @@
 """One current routing policy; no compatibility mode."""
 import hashlib,json
+from practices import GATE, select_practices
 from pathlib import Path
 POLICY=json.loads(Path(__file__).with_name('policy.json').read_text(encoding='utf-8'))
 PROFILES={'enterprise','consumer','creative','developer','mobile','brand','existing'}
@@ -30,6 +31,10 @@ def route(mode,platform,risk,profile,tags,scope='none'):
     if mode!='design' and platform in {'web','both'} and (ui or risk!='S'):
         gates.add('runtime-observation')
     skills={POLICY['skills'][g] for g in gates if g in POLICY['skills']}|{'frontend-orchestrator'}
+    practices = select_practices(effective, platform)
+    if practices:
+        gates.add(GATE)
+        skills.update(item['skill'] for item in practices.values())
     if 'visual' in effective:skills|={'visual-design','design-excellence'}
     if 'system' in effective:skills.add('design-system-intelligence')
-    return {'mode':mode,'platform':platform,'risk':risk,'profile':profile,'tags':sorted(effective),'gates':sorted(gates),'skills':sorted(skills),'write_allowed':mode=='implement'}
+    return {'practices':practices,'mode':mode,'platform':platform,'risk':risk,'profile':profile,'tags':sorted(effective),'gates':sorted(gates),'skills':sorted(skills),'write_allowed':mode=='implement'}

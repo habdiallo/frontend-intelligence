@@ -13,3 +13,7 @@
 | Animation | motion-design, visual-design | accessibility, frontend-performance |
 ## Contrat
 Chaque mandat indique mission, fichiers, lecture/écriture autorisée, critères, preuve attendue et budget. L’orchestrateur collecte décisions, conflits, statuts et risques. Les autres agents ne prennent pas de décision hors de leur domaine.
+
+## Décisions par contexte
+
+Appliquer le [contrat des pratiques UI](../../../contracts/ui-practices.md). Identifier les tags `forms`, `selection`, `feedback`, `navigation`, `motion`, `drag` et `ai-ui` selon les tâches affectées. Pour le gate `ui-practices`, chaque décision de `plan.practices` reçoit un statut et les références requises dans le rapport unique. Distinguer les identifiants externes par `FI/` dans les restitutions lorsque le projet possède ses propres règles.

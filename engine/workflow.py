@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path, PurePosixPath
 from discovery import scan
+from practices import CATALOG, GATE, check_decisions, draft_decisions
 from routing import route, digest, POLICY as ROUTING_POLICY
 
 POLICY = json.loads((Path(__file__).resolve().parents[1] / 'policies/design-excellence.json').read_text(encoding='utf-8'))
@@ -27,7 +28,7 @@ def result(errors, failed=False, pending=False):
 def make_plan(root, mode, platform, risk, profile, tags, design_scope='auto'):
     if not unique_strings(tags): raise ValueError('tags must be unique nonempty strings')
     if design_scope not in ['auto']+SCOPES: raise ValueError('invalid design scope')
-    implied = 'system' if 'system' in tags else ('local' if risk=='S' else 'flow') if set(tags)&{'visual','content','theme'} else 'none'
+    implied = 'system' if 'system' in tags else ('local' if risk=='S' else 'flow') if set(tags)&{'visual','content','theme','forms','selection','feedback','navigation','motion','drag','ai-ui'} else 'none'
     scope = implied if design_scope=='auto' else design_scope
     if SCOPES.index(scope)<SCOPES.index(implied): raise ValueError('design scope cannot downgrade tagged visual/system work')
     routing = route(mode,platform,risk,profile,tags,scope)
@@ -40,7 +41,7 @@ def make_plan(root, mode, platform, risk, profile, tags, design_scope='auto'):
             'independent_required':scope=='system' or (scope!='none' and risk=='L'),
             'web_contexts_required':2 if scope in {'flow','system'} and platform in {'web','both'} and phase=='rendered' else int(scope!='none' and platform in {'web','both'} and phase=='rendered'),
             'native_context_required':scope!='none' and platform in {'native','both'} and phase=='rendered'}
-    body={'schema':'fi.plan','policy_id':digest({'routing':ROUTING_POLICY,'design':POLICY}),'input_tags':sorted(tags),**routing,'snapshot':scan(root)['snapshot'],'design':design}
+    body={'schema':'fi.plan','policy_id':digest({'routing':ROUTING_POLICY,'design':POLICY,'practices':CATALOG}),'input_tags':sorted(tags),**routing,'snapshot':scan(root)['snapshot'],'design':design}
     return {**body,'id':digest(body)}
 
 def check_plan(root,p):
@@ -206,19 +207,26 @@ def validate_gates(root,p,r,evidence_root):
         if not isinstance(r,dict) or r.get('schema')!='fi.report' or r.get('plan_id')!=p['id'] or r.get('snapshot')!=current:
             return result(['report schema, plan or snapshot mismatch'])
         if not nonempty(r.get('builder')) or not isinstance(r.get('gates'),list):return result(['builder and gates required'])
+        summary = {}
         seen=set();statuses=[];errors=[];base=Path(evidence_root).resolve()
         for g in r['gates']:
             k=g['id'];status=g['status'];statuses.append(status)
             if k in seen or k not in p['gates']:errors.append('unknown/duplicate gate '+k)
             seen.add(k)
             if status not in STATUSES:errors.append('invalid status '+k)
-            if status=='PASS':
+            if k == GATE:
+                if not isinstance(g.get('evidence'), list):
+                    raise ValueError('UI practice evidence must be a list')
+                for e in g['evidence']:
+                    safe_artifact(base, e)
+                summary['practices'] = check_decisions(p, g)
+            elif status=='PASS':
                 ev=g.get('evidence',[])
                 if not isinstance(ev,list) or not ev:errors.append('missing evidence '+k);continue
                 for e in ev:safe_artifact(base,e)
                 if k=='independent-review' and (not nonempty(g.get('reviewer')) or g['reviewer']==r['builder']):errors.append('reviewer not distinct')
         if seen!=set(p['gates']):errors.append('required gates missing')
-        return result(errors,'FAIL' in statuses,'UNVERIFIED' in statuses)
+        return {**result(errors,'FAIL' in statuses,'UNVERIFIED' in statuses), **summary}
     except (ValueError,TypeError,KeyError,AttributeError,OSError) as exc:return result([str(exc)])
 
 def validate_all(root,p,r,evidence_root):
@@ -245,8 +253,14 @@ def draft_report(root,p,builder):
         'review_mode':'self','evidence':{},'findings':[],
         'criteria':{k:{'status':'UNVERIFIED','observation':'Not reviewed yet','evidence':[],'findings':[]} for k in d['criteria']},
         'signals':{k:{'status':'unverified','location':'Not inspected yet','observation':'Not reviewed yet','rationale':'Awaiting evidence','evidence':[],'findings':[]} for k in d['signals']}}
+    gates = []
+    for key in p['gates']:
+        gate = {'id':key,'status':'UNVERIFIED','reason':'Not executed yet','evidence':[]}
+        if key == GATE:
+            gate['decisions'] = draft_decisions(p)
+        gates.append(gate)
     return {'schema':'fi.report','plan_id':p['id'],'snapshot':snapshot,'builder':builder,
-            'gates':[{'id':i,'status':'UNVERIFIED','reason':'Not executed yet','evidence':[]} for i in p['gates']], 'brief':None,'design_review':review}
+            'gates':gates, 'brief':None,'design_review':review}
 
 def brief_template(p):
     return {'plan_id':p['id'],**{k:'' for k in ('audience','product','brand_context','primary_task','success_measure','selected_reason','tradeoffs')},

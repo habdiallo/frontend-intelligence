@@ -19,3 +19,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Centralize breakpoints; distinguish fluid structural layout from design size/spacing; require identical light/dark viewport pairs and preference contexts. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Piloter VIS-17 et VIS-18. Exercer conteneurs étroits, sens de lecture, débordements locaux et réorganisation des actions. Remonter les pertes de fonction au responsable accessibilité. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.

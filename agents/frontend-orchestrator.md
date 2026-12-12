@@ -15,3 +15,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Freeze token contract, classify impact and route Design System/QA; require static plus paired theme runtime gates, Storybook when applicable. Do not allow approval based solely on a partial check. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Déduire les déclencheurs de la tâche, figer le plan et attribuer chaque décision à son propriétaire. Conserver un rapport unique avec décisions applicables, adaptées, exclues et inconnues. Refuser un veto de goût ou une dérogation normative. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.

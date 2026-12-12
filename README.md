@@ -33,6 +33,17 @@ python engine/fi.py brief-template /chemin/projet /tmp/fi-plan.json > /tmp/fi-br
 
 Définir l'intention et les tags selon la tâche; ne pas les minimiser pour éviter des gates. Un plan de design (concept) ne réclame pas de preuve runtime. Pour implémentation, garder le plan approuvé séparé de la cible. Un seul plan `fi.plan`, un seul rapport `fi.report` avec `gates`, `brief` et `design_review`. Le plan fixe les critères; le rapport initial est UNVERIFIED. Les références de preuve contiennent `path`, `sha256`, `method`, plus le contexte requis selon leur nature. Les anciens formats sont rejetés; refaire plan/rapport au besoin avec le checkout courant. Les contrats et rapports des différentes disciplines sont complémentaires, non des générations de la suite.
 
+### Décisions UI et portée des règles
+
+Le [registre](knowledge/ui-practices.md) associe chaque pratique à un contexte, un niveau, un agent, un skill, des limites et un test. Le [contrat de décision](contracts/ui-practices.md) décrit les déclencheurs et les preuves du gate `ui-practices`. Lire le [bilan d’intégration](knowledge/ui-practices-review.md) pour les sources et les arbitrages.
+
+```bash
+python engine/fi.py plan /chemin/projet forms selection feedback shared storybook --mode audit --platform web --risk M > /tmp/fi-plan.json
+python engine/fi.py draft /chemin/projet /tmp/fi-plan.json --builder frontend-agent > /tmp/fi-report.json
+```
+
+Le plan ne choisit pas les fonctionnalités d’après le nom du framework. Déclarer explicitement les tâches touchées. Lire `practices`, compléter `decisions` et les preuves du gate dans le rapport. Refaire le plan après mise à jour du registre. Les missions sans pratique applicable conservent leur parcours. Synchroniser les adaptateurs avec `python tooling/sync_adapters.py`, contrôler avec `--check`, puis recharger les profils dans une nouvelle session. Un lien symbolique vers le checkout actif suit ses fichiers, une copie installée doit être remplacée avec les seuls fichiers concernés.
+
 ### Tokens et thèmes
 
 ```bash
@@ -75,7 +86,7 @@ Pour le gate Storybook web, fournir en plus `--storybook-index`, `--storybook-co
 ## Organisation
 
 - `agents/`: mandats des agents, source des adaptateurs; `skills/`: compétences à charger selon besoin.
-- `engine/fi.py`: seule CLI. `routing.py` / `workflow.py`: politique, plan et rapport; `discovery.py`: inventaire et Storybook; `visual.py`, `observation.py`, `visual_review.py`: capture/contrôles; `tokens.py`, `token_lint.py`, `token_audit.py`, `theme.py`: token integrity; `evaluation.py`: comparaison appariée; `dtcg.py`: analyse limitée des alias DTCG.
+- `engine/fi.py`: seule CLI. `routing.py` / `practices.py` / `workflow.py`: politique, plan et rapport; `discovery.py`: inventaire et Storybook; `visual.py`, `observation.py`, `visual_review.py`: capture/contrôles; `tokens.py`, `token_lint.py`, `token_audit.py`, `theme.py`: token integrity; `evaluation.py`: comparaison appariée; `dtcg.py`: analyse limitée des alias DTCG.
 - `contracts/`, `knowledge/`, `playbooks/`, `profiles/`, `templates/`: références métier; `fixtures/`: démonstrations et cas négatifs; `evals/`: évaluation des agents.
 - `integrations/`: exemples de CI et de contrôle de thème. Les projets cibles doivent conserver leurs propres outils de qualité. Aucun déploiement ou test distant automatique.
 

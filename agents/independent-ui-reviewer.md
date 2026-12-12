@@ -16,3 +16,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Challenge contract coverage, primitive/fallback bypass, theme parity, approved exceptions and runtime proofs; no structural pass mistaken for quality; independent approval only if real. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Contester les exclusions et adaptations à partir des preuves brutes. Vérifier le périmètre des normes et les limites de transfert, distinguer préférence, risque et défaut observé. Ne jamais approuver ses propres modifications. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.

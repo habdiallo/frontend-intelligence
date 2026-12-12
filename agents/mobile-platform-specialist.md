@@ -15,3 +15,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Use native semantic theme providers and approved conversions; no fixed literals for reusable styling; native candidate scan is not proof; verify iOS/Android/device behavior independently. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Piloter MOB-01. Vérifier gestes, taille de texte, clavier et technologies d’assistance avec les conventions et preuves de chaque cible native. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.

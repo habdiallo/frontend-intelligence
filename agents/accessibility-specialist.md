@@ -15,3 +15,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Check actual WCAG pairs and context in both modes, forced colors, focus, text scaling, native AT and states; token contrast subset is not conformance. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Décisions UI
+Piloter les critères ACC et SEL-04. Distinguer obligations WCAG, motifs APG et conventions natives. Vérifier les exceptions sur les scénarios réels et refuser les dérogations de convenance. Appliquer `contracts/ui-practices.md` aux entrées du plan concernées.
