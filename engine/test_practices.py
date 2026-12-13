@@ -10,6 +10,22 @@ from workflow import make_plan, check_plan, draft_report, validate_gates
 
 
 class PracticeTests(unittest.TestCase):
+    def test_composition_by_task_and_platform(self):
+        forms = self.make(['forms'])['practices']
+        self.assertIn('FOR-08', forms)
+        self.assertIn('VIS-19', forms)
+        self.assertNotIn('VIS-19', self.make(['forms'], 'native')['practices'])
+        self.assertNotIn('FOR-08', self.make(['visual'])['practices'])
+        self.assertIn('RET-11', self.make(['feedback'])['practices'])
+        self.assertIn('RET-11', self.make(['shared'])['practices'])
+
+    def test_missing_layout_decision_is_detected(self):
+        for key in ('VIS-19', 'FOR-08'):
+            with self.subTest(key=key):
+                row = self.rows.pop(key)
+                self.verify('INVALID')
+                self.rows[key] = row
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

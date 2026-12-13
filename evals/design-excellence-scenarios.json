@@ -124,5 +124,12 @@
     "expected": "Documenter impact/raison/approbateur; aucun waiver pour blocker/major.",
     "metric": "Exactitude du verdict",
     "status": "not-run"
+  },
+  {
+    "id": "same-actions-nested-widths",
+    "prompt": "Comparer deux actions de largeur naturelle 98 et 156 px, écart 8 px, dans une feuille de 272 px utiles et une page de 342 px utiles. Ajouter un cas de pagination et un renvoi de formulaire incertain.",
+    "expected": "Distinguer seuil naturel 262 et égal 320, évaluer les marges du parent et la priorité. Comparer pile et ligne, vérifier le retour du focus et distinguer fermer de révoquer. Justifier les regroupements à la reprise.",
+    "metric": "Seuils corrects, absence de règle universelle, scénario de reprise et contrôle de la hauteur utile",
+    "status": "not-run"
   }
 ]

@@ -13,3 +13,4 @@ See [token integrity protocol](references/token-integrity.md).
 
 ## Décisions UI
 Distinguer source normative, bonne pratique, recommandation conditionnelle et préférence. Réutiliser les décisions TOK pertinentes, vérifier le cycle de vie du modèle externe et proposer une adaptation testable dans le système existant. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.
+Pour les formulaires et les commandes, confronter les exemples de la [référence Atlassian](references/atlassian.md) ou du système retenu aux marges cumulées, longueurs réelles, dépendances de saisie et sorties du dialogue. Documenter les limites de transfert dans les décisions existantes.
