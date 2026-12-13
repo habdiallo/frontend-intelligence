@@ -84,7 +84,10 @@ def capture(project,spec,out,origin=None,executable=None,font_environment=None,a
                         ctx.route('**/*',route_handler)
                         # Block sockets too, when the installed Playwright provides the API.
                         if hasattr(ctx,'route_web_socket'):
-                            ctx.route_web_socket('**/*',lambda ws:(blocked.append(1),ws.close()))
+                            # A routed socket stays local unless connect_to_server() is called.
+                            # Sync close() here can deadlock Playwright's dispatcher. Count the
+                            # interception as incomplete and let ctx.close() dispose the mock.
+                            ctx.route_web_socket('**/*',lambda ws:blocked.append(1))
                         page=ctx.new_page();ctx.on('page',lambda p:(popups.append(1),p.close()) if p!=page else None)
                         page.on('pageerror',lambda e:page_errors.append(1));page.on('response',lambda r:bad_http.append(1) if r.status>=400 else None)
                         stage='navigation'

@@ -1,4 +1,4 @@
-import copy,json,tempfile,unittest,importlib.util
+import copy,json,tempfile,unittest,importlib.util,os
 from pathlib import Path
 from visual import *
 from evaluation import analyze
@@ -12,6 +12,64 @@ def mini(mode='fixture'):
     s=sample();s['mode']=mode;s['contexts']=s['contexts'][1:2];s['contexts'][0]['width']=240;s['contexts'][0]['height']=240;s['cases']=s['cases'][:1];s['cases'][0]['contexts']=['mobile'];s['consistency']=[]
     if mode=='runtime':del s['cases'][0]['fixture'];s['cases'][0]['path']='/test'
     return s
+
+
+@unittest.skipUnless(os.environ.get('FI_TEST_CHROMIUM'), 'set FI_TEST_CHROMIUM to a local Chromium executable')
+class SocketCaptureTests(unittest.TestCase):
+    def test_intercepted_socket_finishes_without_connecting(self):
+        import subprocess
+        import sys
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+        upgrades = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                if self.headers.get("Upgrade"):
+                    upgrades.append(self.path)
+                    self.send_error(403)
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.end_headers()
+                self.wfile.write(b'<h1>Factures</h1><p data-testid="row-0">Row</p>'
+                                 b'<button data-testid="primary">Test</button>')
+                if self.path == '/test':
+                    self.wfile.write(b'<script>new WebSocket("ws://" + location.host + "/live")</script>')
+
+        with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
+            project = Path(tmp) / 'project'
+            project.mkdir()
+            spec = mini('runtime')
+            control = dict(spec['cases'][0], id='control', path='/control')
+            spec['cases'].append(control)
+            path = Path(tmp) / 'spec.json'
+            write_json(path, spec)
+            out = Path(tmp) / 'capture'
+            worker = threading.Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                result = subprocess.run([
+                    sys.executable, '-B', str(ROOT / 'engine/fi.py'), 'visual', 'capture',
+                    str(project), str(path), str(out), '--authorize-test',
+                    '--origin', f'http://127.0.0.1:{server.server_port}',
+                    '--executable', os.environ['FI_TEST_CHROMIUM'], '--font-environment', 'test'
+                ], capture_output=True, text=True, timeout=15)
+            finally:
+                server.shutdown()
+                worker.join()
+            self.assertEqual(upgrades, [])
+            self.assertTrue(result.stdout, result.stderr)
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertEqual(json.loads(result.stdout)['verdict'], 'UNVERIFIED')
+            rows = {r['case']: r for r in strict_json(out / 'capture.json')['observations']}
+            self.assertEqual(rows['invoices']['status'], 'UNVERIFIED')
+            self.assertEqual(rows['invoices']['metrics']['blocked_requests'], 1)
+            self.assertEqual(rows['control']['status'], 'PASS')
 
 class ContractTests(unittest.TestCase):
     def test_safe_launch_diagnostics(self):
