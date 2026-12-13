@@ -18,6 +18,21 @@ python -m pip install -r requirements-visual.txt
 python -m playwright install chromium
 ```
 
+### Installer ou mettre à jour les agents Codex
+
+Depuis le checkout de confiance, à la première installation **et après chaque mise à jour**, exécuter les deux commandes suivantes. Elles utilisent uniquement la bibliothèque standard de Python.
+
+```bash
+python tooling/sync_adapters.py --install-codex
+python tooling/sync_adapters.py --install-codex --check
+```
+
+La commande vérifie les adaptateurs générés à partir de `agents/`, puis installe les TOML sous `$CODEX_HOME/agents` (par défaut `~/.codex/agents`). Une mise à jour Git seule ne copie aucun profil. Ne jamais installer les TOML par lien symbolique. Codex peut lister les rôles puis refuser leur chargement avec `Too many levels of symbolic links`.
+
+Les liens vers les adaptateurs de ce checkout sont remplacés par des fichiers ordinaires. Le manifeste `.frontend-intelligence-agents.json` sous le répertoire Codex conserve les empreintes des copies gérées. Les fichiers identiques sont conservés. Une modification locale, un lien étranger ou un profil retiré du catalogue demandent une vérification manuelle avant toute mise à jour. Sauvegarder les personnalisations en dehors du répertoire des profils avant de résoudre le conflit. Les profils tiers restent intacts.
+
+Le contrôle avec `--check` est en lecture seule. Sans `--install-codex`, le script vérifie ou régénère uniquement les adaptateurs du dépôt. Après changement, ouvrir une nouvelle session si nécessaire et demander un lancement par nom de rôle pour vérifier le chargement effectif. La simple liste des rôles ne le garantit pas.
+
 ## Un seul point d'entrée
 
 Depuis le checkout de l'outil (`/tmp` représente un dossier de travail hors du projet) :
@@ -42,7 +57,7 @@ python engine/fi.py plan /chemin/projet forms selection feedback shared storyboo
 python engine/fi.py draft /chemin/projet /tmp/fi-plan.json --builder frontend-agent > /tmp/fi-report.json
 ```
 
-Le plan ne choisit pas les fonctionnalités d’après le nom du framework. Déclarer explicitement les tâches touchées. Lire `practices`, compléter `decisions` et les preuves du gate dans le rapport. Refaire le plan après mise à jour du registre. Les missions sans pratique applicable conservent leur parcours. Synchroniser les adaptateurs avec `python tooling/sync_adapters.py`, contrôler avec `--check`, puis recharger les profils dans une nouvelle session. Un lien symbolique vers le checkout actif suit ses fichiers, une copie installée doit être remplacée avec les seuls fichiers concernés.
+Le plan ne choisit pas les fonctionnalités d’après le nom du framework. Déclarer explicitement les tâches touchées. Lire `practices`, compléter `decisions` et les preuves du gate dans le rapport. Refaire le plan après mise à jour du registre. Les missions sans pratique applicable conservent leur parcours. Après une mise à jour du checkout, suivre la procédure [Installer ou mettre à jour les agents Codex](#installer-ou-mettre-à-jour-les-agents-codex).
 
 ### Tokens et thèmes
 

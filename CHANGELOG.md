@@ -1,3 +1,7 @@
+## Unreleased
+
+- Install Codex profiles as regular files, migrate checkout links and verify managed updates with `tooling/sync_adapters.py --install-codex` and `--check`. Protect unrelated profiles and local edits.
+
 # Current evolution — 5.0.0
 
 - Bind contextual UI decisions to the current plan and require their evidence in the single mission report. Regenerate plans and drafts. No compatibility path.
