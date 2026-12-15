@@ -19,8 +19,30 @@ class PracticeTests(unittest.TestCase):
         self.assertIn('RET-11', self.make(['feedback'])['practices'])
         self.assertIn('RET-11', self.make(['shared'])['practices'])
 
+    def test_copy_and_hierarchy_follow_ui_work_across_platforms(self):
+        for mode in ('audit', 'design', 'implement'):
+            for platform in ('web', 'native', 'both'):
+                for tag in ('content', 'feedback', 'visual', 'shared', 'forms', 'system'):
+                    with self.subTest(mode=mode, platform=platform, tag=tag):
+                        plan = make_plan(self.project, mode, platform, 'S', 'existing', [tag])
+                        for key, owner in (('TXT-04', 'experience-lead'),
+                                           ('VIS-20', 'visual-design-lead')):
+                            rule = plan['practices'][key]
+                            self.assertEqual(rule['owner'], owner)
+                            self.assertEqual(rule['level'], 'B')
+                            self.assertIn(rule['skill'], plan['skills'])
+
+    def test_copy_and_hierarchy_require_individual_evidence(self):
+        for key in ('TXT-04', 'VIS-20'):
+            with self.subTest(key=key):
+                row = self.rows[key]
+                row['paths'] = []
+                self.verify('INVALID')
+                row['paths'] = ['observations']
+                self.verify('STRUCTURAL_PASS')
+
     def test_missing_layout_decision_is_detected(self):
-        for key in ('VIS-19', 'FOR-08'):
+        for key in ('VIS-19', 'FOR-08', 'TXT-04', 'VIS-20'):
             with self.subTest(key=key):
                 row = self.rows.pop(key)
                 self.verify('INVALID')

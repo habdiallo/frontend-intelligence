@@ -17,6 +17,15 @@ L’orchestrateur identifie les tâches réellement affectées pendant le scan e
 
 Les missions sans déclencheur conservent leurs contrôles existants. Les critères WCAG web et les contrats de combobox web ne sont pas projetés automatiquement sur des vues natives. En mission mixte, documenter explicitement la plateforme de chaque preuve, exercer séparément les conventions de chacun des systèmes et conserver le contrôle d’accessibilité commun.
 
+## Revue des messages et de la composition
+
+Pour les décisions retenues par le plan, utiliser le [protocole du système de design](../skills/design-system-intelligence/SKILL.md) et les champs de preuve existants. En conception, décrire les variantes étudiées. En audit ou en réalisation, distinguer les écrans réellement observés des cas à vérifier.
+
+- **TXT-04** · Le responsable de l’expérience compare la tâche avec et sans l’explication. Dans `reason`, préciser l’information perdue ou le risque évité, ou indiquer pourquoi le texte peut être retiré. Par exemple, un rappel générique sous des filtres visibles peut disparaître. Une exception de calcul susceptible de fausser une décision mérite une précision ciblée.
+- **VIS-20** · Le responsable visuel compare à contenu constant les formats applicables, y compris les largeurs intermédiaires. Relever l’action prioritaire, les alignements, le regroupement des commandes et l’espace laissé aux résultats. Par exemple, passer de zéro à plusieurs filtres puis choisir le tri au libellé le plus long. Vérifier la lisibilité et la hauteur des commandes voisines, y compris avec texte agrandi. Justifier tout décalage intentionnel.
+
+Rattacher ces observations aux preuves de chaque décision. Si un contrôle applicable n’a pas été exercé, conserver `UNVERIFIED`. L’absence de débordement horizontal ou une capture à une seule largeur ne démontre pas à elle seule une composition adaptative réussie.
+
 ## Arbitrage
 
 - **N · Normatif** dans le cadre visé, ici les critères WCAG 2.2 web cités. Vérifier niveau, périmètre, textes complets et exceptions prévues par le critère. Une exception documentée qui satisfait le critère relève de PASS avec preuve. Aucune dérogation esthétique. Une exigence applicable manquée doit échouer.

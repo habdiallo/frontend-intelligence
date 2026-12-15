@@ -14,3 +14,24 @@ See [token integrity protocol](references/token-integrity.md).
 ## Décisions UI
 Distinguer source normative, bonne pratique, recommandation conditionnelle et préférence. Réutiliser les décisions TOK pertinentes, vérifier le cycle de vie du modèle externe et proposer une adaptation testable dans le système existant. Suivre le [contrat des pratiques UI](../../contracts/ui-practices.md) du checkout complet. Si indisponible, signaler les vérifications manquantes.
 Pour les formulaires et les commandes, confronter les exemples de la [référence Atlassian](references/atlassian.md) ou du système retenu aux marges cumulées, longueurs réelles, dépendances de saisie et sorties du dialogue. Documenter les limites de transfert dans les décisions existantes.
+
+## Pertinence de l’information et sobriété rédactionnelle
+
+Appliquer **TXT-04** à chaque texte explicatif, y compris ceux déjà présents. Supprimer les rappels de comportements évidents et les répétitions entre titre, description, libellé et aide. Préférer un libellé précis ou une interaction compréhensible à une explication permanente. Réserver l’aide à la demande aux précisions secondaires.
+
+Avant de conserver ou d’ajouter un message, répondre à ces questions dans le contexte de la tâche.
+
+1. Quelle information nouvelle apporte-t-il ?
+2. Quelle erreur concrète permet-il d’éviter ?
+3. Sans ce message, que manquerait-il à l’utilisateur pour comprendre, décider ou agir ?
+4. Une meilleure formulation ou un autre agencement permettrait-il de s’en dispenser ?
+
+Si aucun apport concret ne subsiste, retirer le message. Si une règle métier inhabituelle, une conséquence importante ou un risque d’erreur exige une explication, la placer près de la décision concernée, au moment utile. Préserver les mentions obligatoires, les consignes de sécurité et les informations nécessaires à l’accessibilité.
+
+## Composition adaptative et hiérarchie visuelle
+
+Appliquer **VIS-20** à chaque largeur utile. Identifier le contenu prioritaire, l’action principale et les commandes secondaires. Regrouper les commandes liées. À chaque changement de disposition, comparer les agencements possibles avec les mêmes données, surtout en vue compacte. Garder une hauteur cohérente entre commandes voisines, aligner leurs contenus et vérifier les proportions et les espacements. Corriger les retours à la ligne qui isolent inutilement une commande ou créent du vide.
+
+Vérifier la place laissée au contenu par la navigation, la recherche, les filtres et le tri. Replier d’abord les actions secondaires. Une icône seule convient si son sens est reconnaissable et son nom accessible. Préserver le repérage des critères actifs, les unités, les cibles tactiles et l’ordre de lecture. Laisser grandir le groupe si le texte agrandi l’exige.
+
+**Vérification du rendu.** Examiner sur les plateformes visées les formats ordinateur, tablette et mobile, les largeurs intermédiaires de part et d’autre des seuils et, sur le web, 320 px CSS. Comparer les états vides, en chargement, remplis, sélectionnés et désactivés avec les libellés les plus longs, les compteurs, les badges et le texte agrandi. Même sans défilement horizontal, vérifier que l’utilisateur repère la tâche prioritaire, atteint les commandes et voit le contenu utile. Consigner les observations et les limites dans le rapport de mission.

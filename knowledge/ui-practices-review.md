@@ -52,3 +52,10 @@ Les décisions comprennent six critères web normatifs, 41 bonnes pratiques, 39 
 | independent-ui-reviewer | visual-ux-audit | Contre-vérification des preuves et des exclusions |
 
 **Essai du 13 décembre 2026.** Les 241 tests initiaux et les 20 nouveaux tests structurels passent avec Python 3.11, TypeScript et les bibliothèques visuelles facultatives. Les 24 adaptateurs ont été vérifiés après synchronisation. Les fixtures de tokens ont produit STATIC_PASS pour le cas valide et FAIL pour le cas volontairement invalide. Sur fixture, la combinaison web de l’exemple du README sélectionne 57 décisions, un plan natif de conception avec `forms selection` en sélectionne 26 et un audit web de sécurité seul zéro. Les tags diffèrent, ces chiffres servent uniquement à reproduire le routage. Le brouillon sans preuve reste UNVERIFIED dans les deux commandes de validation. Ces essais n’exécutent ni les agents hébergés ni un écran natif.
+
+## Complément du 15 décembre 2026 · Utilité du texte et composition
+
+Documentation consultée pour TXT-04 et VIS-20. Les scénarios ci-dessous servent à la revue et ne constituent pas une mesure d’utilisabilité.
+
+- Les [indications de saisie](https://design-system.service.gov.uk/patterns/question-pages/) et les [détails à la demande](https://design-system.service.gov.uk/components/details/) de GOV.UK distinguent les précisions utiles à la plupart des personnes de l’aide occasionnelle. Tester le retrait d’une phrase redondante et le maintien d’une conséquence non déductible. Ne pas masquer les prérequis nécessaires à la décision.
+- La [mise en page GOV.UK](https://design-system.service.gov.uk/styles/layout/) et le [réagencement web du W3C](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) motivent l’examen de la largeur disponible. Comparer une barre de commandes avec et sans compteur au changement de largeur. La hiérarchie visuelle et l’alignement relèvent ici de bonnes pratiques. Aucune hauteur universelle ne découle du critère de réagencement, et les 320 px CSS ne fixent pas une dimension native.
