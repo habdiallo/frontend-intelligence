@@ -31,7 +31,7 @@ Contrats de probes sur rôles équivalents; vérifier références Figma/registr
 Voir [protocole local](references/visual-engineering.md).
 
 ## Token Integrity
-Own typed primitive/semantic/component graph, existing-name mappings, core roles, paired theme overrides, contrast pairs, approved asset metadata, protected migrations and exceptions.
+Own typed primitive/semantic/component graph, existing-name mappings, core roles, overrides for each supported palette, contrast pairs, approved asset metadata, protected migrations and exceptions.
 See [token integrity protocol](references/token-integrity.md).
 
 ## Décisions UI

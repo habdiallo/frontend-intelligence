@@ -27,7 +27,7 @@ Lire [operational.md](references/operational.md) pour les décisions et critère
 L’accessibilité applicable ne peut pas être compensée par l’esthétique. Séparer critères WCAG et APG heuristique; revue manuelle et outils selon scope.
 
 ## Token Integrity
-Check actual WCAG pairs and context in both modes, forced colors, focus, text scaling, native AT and states; token contrast subset is not conformance.
+Check actual WCAG pairs and context in every supported palette, forced colors, focus, text scaling, native AT and states; token contrast subset is not conformance.
 See [token integrity protocol](references/token-integrity.md).
 
 ## Décisions UI

@@ -33,5 +33,5 @@ Définir actions et résultats attendus, états intermédiaires et récupératio
 Voir [protocole local](references/visual-engineering.md).
 
 ## Token Integrity
-Document hover/focus/pressed/disabled/loading/error/selected semantic roles and test both modes; not one palette for all states.
+Document semantic roles for hover, focus, pressed, disabled, loading, error and selection. Check each state in every supported palette.
 See [token integrity protocol](references/token-integrity.md).

@@ -27,7 +27,7 @@ Lire [operational.md](references/operational.md) pour les décisions et critère
 Les patterns Design Excellence sont des solutions UX, pas automatiquement des composants partagés. Réutiliser et composer avant abstraction.
 
 ## Token Integrity
-Enforce semantic/component aliases in source, no raw styling or fallback/primitive bypass; use named variants rather than inline values; update Storybook both modes and applicable states.
+Enforce semantic/component aliases in source, no raw styling or fallback/primitive bypass; use named variants rather than inline values; update Storybook for all supported palettes and applicable states.
 See [token integrity protocol](references/token-integrity.md).
 
 ## Décisions UI

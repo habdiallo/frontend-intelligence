@@ -70,6 +70,14 @@ python engine/fi.py tokens theme-plan /tmp/design-contract.json /tmp/visual-spec
 python engine/fi.py tokens theme-runtime /chemin/projet /tmp/design-contract.json /tmp/visual-spec.json /tmp/theme-map.json /tmp/after
 ```
 
+La politique de thème se déclare au moment du plan et dans les deux contrats `fi.tokens` et `fi.storybook`. Les valeurs sont `light-only`, `dark-only` et `multi-theme` (par défaut). Une palette unique reste stable si la préférence du système change. Les couleurs forcées restent disponibles.
+
+```sh
+python engine/fi.py plan /chemin/projet tokens theme storybook --mode audit --platform web --risk M --theme-policy light-only
+```
+
+Utiliser le champ `"theme_policy": "light-only"` dans les contrats correspondants et conserver uniquement la clé `light` dans `themes`. Pour mémoriser le choix localement, renseigner la racine exacte dans le [fichier externe de politiques](contracts/token-integrity.md). Une palette manquante ne suffit jamais à choisir une politique.
+
 Contrat adapté au projet et approuvé, à partir de [templates/token-contract.json](templates/token-contract.json). Ne pas appliquer la marque de démonstration au projet. `css_variables` permet de reprendre les noms de variables existants. `tokens aliases` analyse les graphes DTCG simples (pas un substitut au contrat strict). Déclarer `--partial-contract` pour un candidat incomplet : la couverture globale reste UNVERIFIED, les défauts locaux indépendants peuvent rester FAIL. `--source-root` et `--exclude-root` sont répétables et leurs chemins exclus figurent au rapport. Pour `assess`, utiliser `--token-root`, `--token-source-root`, `--token-exclude-root` et `--partial-token-contract` avec la même portée. Consulter [Token integrity](contracts/token-integrity.md). Support partiel CSS/JS/TS/JSX/TSX, HTML/SVG; les syntaxes non résolues doivent rester UNVERIFIED. Vue/Svelte/SCSS/LESS, Angular templates, CSS-in-JS dynamiques, Tailwind compilé et natif nécessitent des analyseurs adaptés. Le contrôle des contrastes est limité aux paires opaques sRGB déclarées. La persistance des préférences, SSR, forced colors, les états et les comportements natifs nécessitent des tests réels.
 
 ### Observation, comparaison, Storybook

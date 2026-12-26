@@ -32,7 +32,7 @@ Inspecter stories pertinentes par iframe local explicite et index réellement co
 Voir [protocole local](references/visual-engineering.md).
 
 ## Token Integrity
-Build per-state stories, actual Light/Dark toolbar/decorator, System/persistence when app supports; verify built index and paired actual probes with Token Integrity; presence only is not coverage.
+Build per-state stories for the declared palettes. Exercise the theme selector and persistence where supported. Verify the built index and computed styles for each required palette.
 See [token integrity protocol](references/token-integrity.md).
 
 ## Décisions UI

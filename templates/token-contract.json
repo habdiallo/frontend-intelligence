@@ -1,5 +1,6 @@
 {
   "schema": "fi.tokens",
+  "theme_policy": "multi-theme",
   "tokens": {
     "primitive.color.white": {
       "type": "color",

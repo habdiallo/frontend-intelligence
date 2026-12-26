@@ -31,7 +31,7 @@ Définir matrice de contextes à partir du risque; inspecter viewport, thèmes, 
 Voir [protocole local](references/visual-engineering.md).
 
 ## Token Integrity
-Centralize breakpoints; distinguish fluid structural layout from design size/spacing; require identical light/dark viewport pairs and preference contexts.
+Centralize breakpoints; distinguish fluid structural layout from design size/spacing; match viewports across supported palettes and check OS preferences.
 See [token integrity protocol](references/token-integrity.md).
 
 ## Décisions UI

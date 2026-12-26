@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Support explicit light-only, dark-only and multi-theme policies across plans, token CSS, contrast checks, browser observations and Storybook. Regenerate plans after upgrading. Existing contracts keep requiring both palettes unless configured explicitly.
+
 - Review explanatory copy for task value (TXT-04) and check visual hierarchy across widths and states (VIS-20). Regenerate plans and drafts after updating the practice register.
 - Install Codex profiles as regular files, migrate checkout links and verify managed updates with `tooling/sync_adapters.py --install-codex` and `--check`. Protect unrelated profiles and local edits.
 

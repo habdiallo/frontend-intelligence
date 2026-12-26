@@ -31,7 +31,7 @@ Inspecter les captures avant/après, distinguer direction artistique et mesure p
 Voir [protocole local](references/visual-engineering.md).
 
 ## Token Integrity
-Turn art direction into consistent semantic roles, typography/spacing/elevation/motion tokens; inspect both themes with real content and brand continuity.
+Turn art direction into consistent semantic roles, typography/spacing/elevation/motion tokens; inspect every supported palette with real content and brand continuity.
 See [token integrity protocol](references/token-integrity.md).
 
 ## Décisions UI

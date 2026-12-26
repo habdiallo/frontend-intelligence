@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path, PurePosixPath
 from discovery import scan
+from theme_policy import project_policy
 from practices import CATALOG, GATE, check_decisions, draft_decisions
 from routing import route, digest, POLICY as ROUTING_POLICY
 
@@ -25,7 +26,7 @@ def result(errors, failed=False, pending=False):
     return {'verdict':'INVALID' if errors else 'FAIL' if failed else 'UNVERIFIED' if pending else 'STRUCTURAL_PASS',
             'errors':errors, 'note':'Structural review only. Evidence authenticity, aesthetic quality, accessibility conformance and release readiness require actual review.'}
 
-def make_plan(root, mode, platform, risk, profile, tags, design_scope='auto'):
+def make_plan(root, mode, platform, risk, profile, tags, design_scope='auto', theme_policy=None):
     if not unique_strings(tags): raise ValueError('tags must be unique nonempty strings')
     if design_scope not in ['auto']+SCOPES: raise ValueError('invalid design scope')
     implied = 'system' if 'system' in tags else ('local' if risk=='S' else 'flow') if set(tags)&{'visual','content','theme','forms','selection','feedback','navigation','motion','drag','ai-ui'} else 'none'
@@ -41,12 +42,12 @@ def make_plan(root, mode, platform, risk, profile, tags, design_scope='auto'):
             'independent_required':scope=='system' or (scope!='none' and risk=='L'),
             'web_contexts_required':2 if scope in {'flow','system'} and platform in {'web','both'} and phase=='rendered' else int(scope!='none' and platform in {'web','both'} and phase=='rendered'),
             'native_context_required':scope!='none' and platform in {'native','both'} and phase=='rendered'}
-    body={'schema':'fi.plan','policy_id':digest({'routing':ROUTING_POLICY,'design':POLICY,'practices':CATALOG}),'input_tags':sorted(tags),**routing,'snapshot':scan(root)['snapshot'],'design':design}
+    body={'schema':'fi.plan','theme_policy':project_policy(root, theme_policy),'policy_id':digest({'routing':ROUTING_POLICY,'design':POLICY,'practices':CATALOG}),'input_tags':sorted(tags),**routing,'snapshot':scan(root)['snapshot'],'design':design}
     return {**body,'id':digest(body)}
 
 def check_plan(root,p):
     if not isinstance(p,dict) or p.get('schema')!='fi.plan':raise ValueError('unsupported plan; generate a current plan')
-    expected=make_plan(root,p['mode'],p['platform'],p['risk'],p['profile'],p['input_tags'],p['design']['scope'])
+    expected=make_plan(root,p['mode'],p['platform'],p['risk'],p['profile'],p['input_tags'],p['design']['scope'],p.get('theme_policy'))
     if {k:v for k,v in p.items() if k not in {'snapshot','id'}}!={k:v for k,v in expected.items() if k not in {'snapshot','id'}}:raise ValueError('plan policy mismatch')
     if not isinstance(p.get('snapshot'),str) or not re.fullmatch('[a-f0-9]{64}',p['snapshot']):raise ValueError('invalid baseline snapshot')
     if p.get('id')!=digest({k:v for k,v in p.items() if k!='id'}):raise ValueError('invalid plan digest')

@@ -7,8 +7,18 @@ First inspect existing brand, components, licenses, tokens, platform, constraint
 Read only relevant references: [Material 3](references/material.md), [Carbon](references/carbon.md), [Atlassian](references/atlassian.md), [Spectrum](references/spectrum.md), [Fluent 2](references/fluent.md), [Primer](references/primer.md), [Ant Design](references/ant.md), [shadcn/ui](references/shadcn.md).
 For each selected practice record source, local adaptation, rationale, owner, test and exception. Existing working system wins unless a demonstrated gap warrants change. Use profiles as heuristics, not mandatory stacks. Do not copy upstream assets or code without checking license. For structural changes use ADR and migration. Check lifecycle, token graph, interaction contract and theme states. Never assert full accessibility from automated checks.
 
+## Politique de thème
+
+Lire `theme_policy` dans le plan et le contrat du projet. Distinguer les palettes proposées par le produit de la préférence de son système d’exploitation.
+
+- `light-only` conserve une palette claire, y compris si le système préfère le sombre.
+- `dark-only` conserve une palette sombre, y compris si le système préfère le clair.
+- `multi-theme` vérifie les deux palettes à contexte identique, la sélection et la préférence système.
+
+Sans choix explicite, conserver les exigences de `multi-theme`. Ne pas déduire une politique d’une palette absente. Pour une palette unique, vérifier aussi la préférence système opposée sans inventer de sélecteur. Préserver les couleurs forcées, les contrôles de contraste, le focus et la charte. Respecter les noms des rôles existants via `css_variables`, notamment les alias de focus contextuels.
+
 ## Token Integrity
-Own typed primitive/semantic/component graph, existing-name mappings, core roles, paired theme overrides, contrast pairs, approved asset metadata, protected migrations and exceptions.
+Own typed primitive/semantic/component graph, existing-name mappings, core roles, overrides for each supported palette, contrast pairs, approved asset metadata, protected migrations and exceptions.
 See [token integrity protocol](references/token-integrity.md).
 
 ## Décisions UI

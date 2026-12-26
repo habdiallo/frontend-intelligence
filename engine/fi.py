@@ -10,6 +10,7 @@ from visual import strict_json as load, validate_spec, plan_id, matrix, verdict_
 from visual_review import packet, evidence_refs, mapping_check
 from token_audit import check, story_matrix
 from tokens import compile_contract
+from theme_policy import policy_of, PALETTES
 from theme import validate_theme_map, runtime_check
 from dtcg import token_check
 from evaluation import analyze
@@ -28,13 +29,16 @@ def assess(root, plan, report, evidence_root, *, token_contract=None, visual_spe
     structural=validate_all(root,plan,report,evidence_root)
     results={'workflow':structural}
     if structural['verdict']=='INVALID':return {'verdict':'INVALID','checks':results}
+    for contract in (token_contract, storybook_contract):
+        if contract is not None:
+            req(policy_of(contract) == plan['theme_policy'], 'plan and contract theme policy mismatch')
     gates=set(plan['gates'])
     def missing(what):return {'verdict':'UNVERIFIED','reason':what+' required by plan'}
     if 'token-contract' in gates:
         if token_contract is None:results['token-contract']=missing('approved token contract')
         else:
             compiled=compile_contract(token_contract)
-            results['token-contract']={k:compiled[k] for k in ('verdict','contract_id','checks')}
+            results['token-contract']={k:compiled[k] for k in ('verdict','theme_policy','contract_id','checks')}
     if 'token-integrity' in gates:
         project=Path(root).resolve()
         if token_root is not None:
@@ -87,6 +91,7 @@ def parser():
     sub=p.add_subparsers(dest='cmd',required=True)
     add(sub,'scan','root')
     x=add(sub,'plan','root');x.add_argument('--mode',choices=['audit','design','implement'],required=True);x.add_argument('--platform',choices=['web','native','both'],required=True);x.add_argument('--risk',choices=['S','M','L'],required=True);x.add_argument('--profile',default='existing');x.add_argument('--design-scope',choices=['auto']+SCOPES,default='auto');x.add_argument('tags',nargs='*')
+    x.add_argument('--theme-policy',choices=tuple(PALETTES),help='Product palettes. Defaults to multi-theme unless pinned for this project root.')
     x=add(sub,'draft','root','plan');x.add_argument('--builder',required=True)
     add(sub,'brief-template','root','plan');add(sub,'brief','root','plan','brief')
     x=add(sub,'critique','root','plan','review');x.add_argument('--evidence-root',required=True)
@@ -111,7 +116,7 @@ def parser():
 def dispatch(a):
     def optional(p):return load(p) if p is not None else None
     if a.cmd=='scan':return scan(a.root)
-    if a.cmd=='plan':return make_plan(a.root,a.mode,a.platform,a.risk,a.profile,a.tags,a.design_scope)
+    if a.cmd=='plan':return make_plan(a.root,a.mode,a.platform,a.risk,a.profile,a.tags,a.design_scope,a.theme_policy)
     if a.cmd in {'draft','brief-template','brief','critique','validate','assess'}:
         p=load(a.plan);snap=check_plan(a.root,p)
         if a.cmd=='draft':return draft_report(a.root,p,a.builder)
@@ -125,7 +130,7 @@ def dispatch(a):
         contract=load(a.contract)
         if a.action=='check':return check(a.project,contract,optional(a.exceptions),a.node_path,a.source_root,a.exclude_root,a.partial_contract)
         c=compile_contract(contract)
-        if a.action=='contract':return {k:c[k] for k in ('contract_id','checks','verdict','resolved')}
+        if a.action=='contract':return {k:c[k] for k in ('theme_policy','contract_id','checks','verdict','resolved')}
         if a.action=='css':req(c['verdict']=='PASS','contrast failure; no CSS generated');return c['css']
         spec=load(a.spec);mapping=load(a.theme_map)
         if a.action=='theme-plan':validate_theme_map(contract,c,spec,mapping);return {'verdict':'FAIL' if c['verdict']=='FAIL' else 'MATRIX_PASS','note':'Contract check only; no runtime executed'}
