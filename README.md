@@ -26,7 +26,7 @@ Depuis le checkout de l'outil (`/tmp` représente un dossier de travail hors du 
 python engine/fi.py --help
 python engine/fi.py --version
 python engine/fi.py scan /chemin/projet > /tmp/fi-discovery.json
-python engine/fi.py plan /chemin/projet --mode audit --platform web --risk M --design-scope flow visual > /tmp/fi-plan.json
+python engine/fi.py plan /chemin/projet visual --mode audit --platform web --risk M --design-scope flow > /tmp/fi-plan.json
 python engine/fi.py draft /chemin/projet /tmp/fi-plan.json --builder frontend-agent > /tmp/fi-report.json
 python engine/fi.py brief-template /chemin/projet /tmp/fi-plan.json > /tmp/fi-brief.json
 ```
