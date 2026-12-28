@@ -212,7 +212,9 @@ def validate_gates(root,p,r,evidence_root):
             if k in seen or k not in p['gates']:errors.append('unknown/duplicate gate '+k)
             seen.add(k)
             if status not in STATUSES:errors.append('invalid status '+k)
-            if status=='PASS':
+            if k=='ai-use-review' and not nonempty(g.get('reason')):
+                errors.append('missing review reason '+k)
+            if status=='PASS' or (k=='ai-use-review' and status=='FAIL'):
                 ev=g.get('evidence',[])
                 if not isinstance(ev,list) or not ev:errors.append('missing evidence '+k);continue
                 for e in ev:safe_artifact(base,e)

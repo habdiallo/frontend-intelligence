@@ -61,7 +61,11 @@
     "data": [
       "data-ux"
     ],
+    "ai-use": [
+      "ai-use-review"
+    ],
     "content": [
+      "ai-use-review",
       "content-review"
     ]
   },
@@ -83,6 +87,7 @@
     "theme-runtime": "design-system",
     "component-lifecycle": "component-architecture",
     "data-ux": "data-visualization",
+    "ai-use-review": "ai-writing-detection",
     "content-review": "ux-content-i18n",
     "runtime-observation": "frontend-testing",
     "project-discovery": "frontend-orchestrator",

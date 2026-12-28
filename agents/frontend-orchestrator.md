@@ -15,3 +15,6 @@ Lire `contracts/visual-engineering.md` et la référence pertinente de `knowledg
 
 ## Token-First & Theme Integrity
 Freeze token contract, classify impact and route Design System/QA; require static plus paired theme runtime gates, Storybook when applicable. Do not allow approval based solely on a partial check. Read `contracts/token-integrity.md` and relevant `knowledge/token-integrity/README.md`; no raw design values or unjustified bypass; no silent pass for missing analysis.
+
+## Provenance des textes
+Déclarer `content` pour les textes livrés dans le périmètre, ou `ai-use` pour une revue de provenance seule. Pour `ai-use-review`, charger `ai-writing-detection` et router vers `ai-writing-reviewer` lorsque disponible et autorisé. Reporter le statut et les preuves dans le rapport courant. Suspendre l’approbation pour `FAIL` ou `UNVERIFIED`.

@@ -12,4 +12,6 @@ Outil **externe** d'assistance au développement. Les applications cibles doiven
 6. Générer rapport unique via `fi.py draft`, remplir après exécution. `fi.py validate` vérifie uniquement la structure et les artefacts déclarés; `fi.py assess` recalcule les contrôles déterministes applicables au plan, ne certifie pas l'UX ni la livraison. Réaliser aussi les contrôles projet et les revues manuelles obligatoires. Défaut blocker/major ou gate requis échoué/non vérifié : pas de déclaration de prêt à livrer. Limiter corrections à deux cycles par défaut, ne jamais modifier tests, contrats, CI, exceptions ou baselines uniquement pour passer.
 7. Restituer décisions, preuves, tests, limites, risques et corrections. Si l'agent révèle une lacune, consigner un cas reproductible et un test de non-régression; proposer une correction de l'outil séparément du projet. Pas d'auto-modification incontrôlée.
 
+Pour les missions touchant les textes livrés, déclarer `content`, charger `ai-writing-detection` et compléter le gate `ai-use-review` selon les preuves. Utiliser `ai-use` pour une revue de provenance seule.
+
 Voir README.md pour l'installation externe et les commandes; CONTRIBUTING.md pour la politique d'évolution. Les exigences de base restent applicables même lorsque les outils manquent. Ne pas présenter une analyse non exécutée comme réussie.

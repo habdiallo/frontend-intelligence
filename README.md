@@ -33,6 +33,16 @@ python engine/fi.py brief-template /chemin/projet /tmp/fi-plan.json > /tmp/fi-br
 
 Définir l'intention et les tags selon la tâche; ne pas les minimiser pour éviter des gates. Un plan de design (concept) ne réclame pas de preuve runtime. Pour implémentation, garder le plan approuvé séparé de la cible. Un seul plan `fi.plan`, un seul rapport `fi.report` avec `gates`, `brief` et `design_review`. Le plan fixe les critères; le rapport initial est UNVERIFIED. Les références de preuve contiennent `path`, `sha256`, `method`, plus le contexte requis selon leur nature. Les anciens formats sont rejetés; refaire plan/rapport au besoin avec le checkout courant. Les contrats et rapports des différentes disciplines sont complémentaires, non des générations de la suite.
 
+### Détection de rédaction par IA
+
+Une mission taguée `content` exige la revue `ai-use-review` en plus de la revue éditoriale. Pour une revue de provenance seule, planifier avec le tag `ai-use`.
+
+```bash
+python engine/fi.py plan /chemin/projet --mode audit --platform web --risk S ai-use > /tmp/fi-plan.json
+```
+
+L’orchestrateur charge [le skill `ai-writing-detection`](skills/ai-writing-detection/SKILL.md) et peut mandater l’agent `ai-writing-reviewer`. Documenter le verdict et les preuves dans le rapport produit par `draft`. Les commandes `validate` et `assess` bloquent si le gate est en échec ou en attente de vérification. La revue porte sur la provenance des textes livrés et la CLI vérifie le rapport et ses artefacts. Après installation, rendre le nouveau skill et son adaptateur accessibles au runtime utilisé.
+
 ### Tokens et thèmes
 
 ```bash
